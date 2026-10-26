@@ -1,0 +1,59 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev12c class="oracle.dbtools.crest.model.design.storage.oracle.v12c.TableProxyOraclev12c" name="BodyRecord" directorySegmentName="seg_0" id="C907D854-A538-9239-E593-07610619C270">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="bodyRecordId" id="1F5D18CF-2D3C-520F-21AB-02F6F5C87848">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+<defaultValue>body_record_id_seq.NEXTVAL</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="weight" id="2B4A0699-C159-41B7-EEF4-9FA958537629">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="muscleMass" id="78F92D7A-3F93-B646-C87A-946E593BD98E">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="mesureDate" id="940637D8-D2DA-A51D-D78B-E7B82E45339E">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="bodyFatRate" id="A13529F4-F9F0-7D1B-DC54-E64CA5BD7186">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="Account_userId" id="EF72598C-0B8E-3849-AFAD-A494753ABFDD">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="BodyRecord_Account_FK" id="B94721C2-654D-5C44-AEFF-8392B7DC3313">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="BodyRecord_PK" id="DF510697-80D5-C60E-9A91-6E75E5719229">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev12c>

@@ -1,0 +1,58 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev12c class="oracle.dbtools.crest.model.design.storage.oracle.v12c.TableProxyOraclev12c" name="PerformedSet" directorySegmentName="seg_0" id="5C638D8D-D9E9-C1A0-1980-9CD595C7E1D1">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="reps" id="31E7811F-9AAF-FB6C-EF5F-A3DF49848CEB">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="weight" id="6AD344B5-1AA8-61D7-9255-A3F4267D056F">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="ExerciseRecord_exerciseRecordId" id="8ED0FB89-3098-9E55-3216-CD9796465604">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="RoutineItem_RoutineItemeId" id="E1B8F6C3-84C4-43FC-F7A3-51C9795670D5">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="setIdx" id="E44F19F1-8701-0232-6BCD-03815E15416E">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="PerformedSet_RoutineItem_FK" id="2F3318CB-CD55-0560-AACF-088C3019C658">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ForeignKey>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="PerformedSet_ExerciseRecord_FK" id="7D85207E-F56A-D6AB-A488-C798CF0C9806">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="PerformedSet_PK" id="893AC31E-E006-5445-A9F9-203D44C44ABD">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev12c>

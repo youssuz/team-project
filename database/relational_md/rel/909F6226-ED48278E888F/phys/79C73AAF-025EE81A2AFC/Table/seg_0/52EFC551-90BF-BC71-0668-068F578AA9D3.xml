@@ -1,0 +1,38 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev12c class="oracle.dbtools.crest.model.design.storage.oracle.v12c.TableProxyOraclev12c" name="PtMember" directorySegmentName="seg_0" id="52EFC551-90BF-BC71-0668-068F578AA9D3">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="Account_userId" id="211FCB66-1464-198D-CBF5-4C60E367B5FE">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="trainer" id="747DD936-832C-D2E7-D385-75A054D67403">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="PtMember_Account_FK" id="D6102893-D345-7F6B-4F1F-0801839E1DDA">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="PtMember_PK" id="D1CF5C72-049B-1017-C2EE-AF0718BA1577">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev12c>

@@ -1,0 +1,54 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="4219F333-D65E-8768-A0C6-7C4296FB3D82" name="Trainer">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>A977CF7E-B2A0-AF0D-6333-CFC3FFBF62A0</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Account_userId" id="ABBC957D-C720-9AD4-E61F-E6755A2DC737">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>2CC80203-5BDB-42A0-86DA-9303FA290E1E</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeSize>40</dataTypeSize>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="AACF1C82-6516-6F96-20C0-A41956AD6929" referredColumn="5F786915-D80F-8F05-6384-98201F93744F"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="1BE758FA-80CA-F8C2-54DE-6E4C991DD052" name="Trainer_PK">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>53EBB816-81CA-CB69-2FB2-BD4AE772632A</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="ABBC957D-C720-9AD4-E61F-E6755A2DC737"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="14B37CB9-CB8E-8C79-5B66-BC0A9B897C22" name="Trainer_Account_FK">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>98937F52-4357-463E-ED79-75CBAA489147</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="ABBC957D-C720-9AD4-E61F-E6755A2DC737"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>
