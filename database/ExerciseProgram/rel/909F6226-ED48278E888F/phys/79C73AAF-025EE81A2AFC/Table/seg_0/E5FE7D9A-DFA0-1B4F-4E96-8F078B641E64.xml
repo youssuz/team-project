@@ -1,0 +1,43 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev12c class="oracle.dbtools.crest.model.design.storage.oracle.v12c.TableProxyOraclev12c" name="Exercise" directorySegmentName="seg_0" id="E5FE7D9A-DFA0-1B4F-4E96-8F078B641E64">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 10:34:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="description" id="00277F11-E9E5-8652-2AA1-5C07DB49E44A">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 10:34:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="exerciseId" id="1E6EC8C6-28DA-58E0-4798-BED164046E68">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 10:34:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="eName" id="5DAC0DF2-9C9D-181B-6B8C-E05710C47956">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 10:34:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<indexProxies>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="Exercise_UQ_eName" id="8AD1FAF4-414D-A8E8-0017-3557A998B1FE">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 10:34:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</IndexProxy>
+</indexProxies>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="Exercise_PK" id="1D06D3E7-6B08-1C55-3443-1562D409C36F">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 10:34:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev12c>

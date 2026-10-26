@@ -15,15 +15,41 @@
 <minVolumes>0</minVolumes>
 <normalForm>Third</normalForm>
 <attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
-<Attribute name="userId" id="2CC80203-5BDB-42A0-86DA-9303FA290E1E">
-<createdBy>USER</createdBy>
-<createdTime>2026-10-24 03:39:29 UTC</createdTime>
+<Attribute name="trainerId" id="67122766-D0B5-FB84-8997-0F0C6C6D95E3">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:31:08 UTC</createdTime>
 <generatorID>98937F52-4357-463E-ED79-75CBAA489147</generatorID>
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <engineerTo>
 <item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="true"/>
 </engineerTo>
 <referedAttribute>B2BFB592-8AAB-51A4-8049-B63E436A0E68</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="introduction" id="6C585E6B-5894-DAEB-B101-D091DB470BE2">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:29:22 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<engineerTo>
+<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT040</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="career_year" id="EDAB7D90-3428-6F9B-F4A3-BCE69E10A7DE">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:29:33 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<engineerTo>
+<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
@@ -40,7 +66,7 @@
 </engineerTo>
 <pk>true</pk>
 <usedAttributes>
-<attributeRef>2CC80203-5BDB-42A0-86DA-9303FA290E1E</attributeRef>
+<attributeRef>67122766-D0B5-FB84-8997-0F0C6C6D95E3</attributeRef>
 </usedAttributes>
 </identifier>
 </identifiers>

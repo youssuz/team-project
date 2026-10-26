@@ -79,9 +79,9 @@
 <logicalDatatype>LOGDT019</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
-<Attribute name="userId" id="07ECA566-8550-5051-9124-FCAF4796CA7E">
-<createdBy>USER</createdBy>
-<createdTime>2026-10-24 06:43:23 UTC</createdTime>
+<Attribute name="userId" id="B5FCEE40-18BA-2996-A923-D3BFCDEF4F12">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:31:08 UTC</createdTime>
 <generatorID>5B622E5C-F0EC-6A17-10B3-4E2C5EE1526D</generatorID>
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <engineerTo>
@@ -90,7 +90,7 @@
 <referedAttribute>B2BFB592-8AAB-51A4-8049-B63E436A0E68</referedAttribute>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
+<logicalDatatype>LOGDT024</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 </attributes>

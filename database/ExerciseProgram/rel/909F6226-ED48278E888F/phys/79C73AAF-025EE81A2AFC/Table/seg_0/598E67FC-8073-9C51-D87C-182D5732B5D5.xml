@@ -1,0 +1,63 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev12c class="oracle.dbtools.crest.model.design.storage.oracle.v12c.TableProxyOraclev12c" name="Account" directorySegmentName="seg_0" id="598E67FC-8073-9C51-D87C-182D5732B5D5">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 10:34:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="height" id="0317D4A9-CB41-5DE9-23F4-BD10648A81E7">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 10:34:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="email" id="0F9AEC12-8D8A-052D-4E2B-4896394F896B">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 10:34:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="userId" id="15357DF7-AF22-E7E2-BDF8-27BB5876813F">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 10:34:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="password" id="4B27EAA3-E898-1575-3E23-649D6471C387">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 10:34:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="phone" id="7B37731A-A880-02CF-15DE-A7C8667227A7">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 10:34:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="role" id="AE3B273A-4E98-3CD6-FE8B-77308C67EA1B">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 10:34:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="name" id="BE1CBC5F-ACFD-A924-34D4-53C35967F306">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 10:34:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<indexProxies>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="Account__UQ_email" id="82B0C8A2-E00B-36D0-89A1-D88149658808">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 10:34:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</IndexProxy>
+</indexProxies>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="Account_PK" id="749F0965-82F6-820A-7621-DFFA9AF142C7">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 10:34:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev12c>

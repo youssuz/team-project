@@ -1,0 +1,38 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev12c class="oracle.dbtools.crest.model.design.storage.oracle.v12c.TableProxyOraclev12c" name="BodyPart" directorySegmentName="seg_0" id="0ECD9E7B-42E0-3D20-76DC-71D5CB89C9E6">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 10:34:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="name" id="47094E01-9108-9568-0703-E849041354EC">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 10:34:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="bodyPartId" id="C54AE864-9BB3-46DF-3BC8-144147CD3D6C">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 10:34:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<indexProxies>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="BodyPart_UQ_name" id="CEA844CF-AA44-75EF-EBE3-E40A5FDCC842">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 10:34:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</IndexProxy>
+</indexProxies>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="BodyPart_PK" id="E23F1F24-7559-5A35-8B54-264AB472C5AD">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 10:34:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev12c>
