@@ -1,5 +1,5 @@
--- 생성자 Oracle SQL Developer Data Modeler 24.3.1.347.1153
---   위치:        2026-10-26 19:36:15 KST
+-- 생성자 Oracle SQL Developer Data Modeler 24.3.0.275.2224
+--   위치:        2026-10-27 00:18:48 KST
 --   사이트:      Oracle Database 12cR2
 --   유형:      Oracle Database 12cR2
 
@@ -37,13 +37,13 @@ DROP TABLE routineitem CASCADE CONSTRAINTS;
 
 DROP TABLE trainer CASCADE CONSTRAINTS;
 
-DROP SEQUENCE pt_sequence;
+DROP SEQUENCE seq_common;
 
 -- predefined type, no DDL - MDSYS.SDO_GEOMETRY
 
 -- predefined type, no DDL - XMLTYPE
 
-CREATE SEQUENCE pt_sequence START WITH 1 INCREMENT BY 1;
+CREATE SEQUENCE seq_common START WITH 1 INCREMENT BY 1;
 
 CREATE TABLE account (
     userid   VARCHAR2(40) NOT NULL,
@@ -80,7 +80,7 @@ ALTER TABLE bodypart ADD CONSTRAINT bodypart_pk PRIMARY KEY ( bodypartid );
 
 CREATE TABLE bodyrecord (
     bodyrecordid   NUMBER(10) NOT NULL,
-    mesuredate     DATE,
+    mesuredate     DATE DEFAULT ON NULL sysdate,
     musclemass     NUMBER(5, 1),
     bodyfatrate    NUMBER(4, 1),
     weight         NUMBER(4, 1),
@@ -93,7 +93,7 @@ ALTER TABLE bodyrecord ADD CONSTRAINT bodyrecord_pk PRIMARY KEY ( bodyrecordid )
 CREATE TABLE dietrecord (
     dietrecordid   NUMBER(10) NOT NULL,
     eattime        VARCHAR2(10) NOT NULL,
-    mealdate       DATE NOT NULL,
+    mealdate       DATE DEFAULT ON NULL sysdate NOT NULL,
     foodname       VARCHAR2(100) NOT NULL,
     amount         NUMBER(6, 1),
     memo           VARCHAR2(500),
@@ -131,7 +131,7 @@ ALTER TABLE exercise_target ADD CONSTRAINT exercise_target_pk PRIMARY KEY ( exer
 CREATE TABLE exerciserecord (
     exerciserecordid NUMBER(10) NOT NULL,
     routinetype      VARCHAR2(50) NOT NULL,
-    exercisedate     DATE NOT NULL,
+    exercisedate     DATE DEFAULT sysdate NOT NULL,
     duration         NUMBER(5, 1),
     amount           VARCHAR2(100),
     memo             VARCHAR2(500),
@@ -145,7 +145,7 @@ CREATE TABLE goal (
     goalid         NUMBER(10) NOT NULL,
     targetweight   NUMBER(4, 1),
     targetbodyfat  NUMBER(4, 1),
-    startdate      DATE,
+    startdate      DATE DEFAULT ON NULL sysdate,
     enddate        DATE,
     account_userid VARCHAR2(40) NOT NULL
 )
@@ -162,21 +162,26 @@ CREATE TABLE performedset (
 )
 LOGGING;
 
+ALTER TABLE performedset ADD CHECK ( setidx BETWEEN 1 AND 50 );
+
+ALTER TABLE performedset ADD CHECK ( weight BETWEEN 1 AND 300 );
+
+ALTER TABLE performedset ADD CHECK ( reps BETWEEN 1 AND 100 );
+
 ALTER TABLE performedset
     ADD CONSTRAINT performedset_pk PRIMARY KEY ( setidx,
                                                  routineitem_itemid,
                                                  exerciserecord_recordid );
 
 CREATE TABLE personaltraining (
-    personaltrainingid  NUMBER(10) NOT NULL,
-    membershipstartdate DATE,
-    membershipenddate   DATE,
-    dayoftheweek        VARCHAR2(10),
-    trainingtime        VARCHAR2(10) DEFAULT '18:00',
-    status              VARCHAR2(20),
-    trainer_trainerid   VARCHAR2(40) NOT NULL,
-    account_userid      VARCHAR2(40) NOT NULL,
-    notes               VARCHAR2(1000)
+    personaltrainingid     NUMBER(10) NOT NULL,
+    membershipstartdate    DATE DEFAULT ON NULL sysdate,
+    membershipenddate      DATE,
+    dayoftheweek           VARCHAR2(10),
+    trainingtime           VARCHAR2(10),
+    notes                  VARCHAR2(1000),
+    trainer_account_userid VARCHAR2(40) NOT NULL,
+    account_userid         VARCHAR2(40) NOT NULL
 )
 LOGGING;
 
@@ -185,7 +190,7 @@ ALTER TABLE personaltraining ADD CONSTRAINT personaltraining_pk PRIMARY KEY ( pe
 CREATE TABLE routine (
     routineid                     NUMBER(10) NOT NULL,
     routinename                   VARCHAR2(40) NOT NULL,
-    createddate                   DATE,
+    createddate                   DATE DEFAULT sysdate,
     notes                         VARCHAR2(1000),
     personaltraining_membershipid NUMBER(10) NOT NULL
 )
@@ -204,7 +209,16 @@ CREATE TABLE routineitem (
 )
 LOGGING;
 
+ALTER TABLE routineitem ADD CHECK ( defaultweight BETWEEN 1 AND 300 );
+
+ALTER TABLE routineitem ADD CHECK ( defaultreps BETWEEN 1 AND 100 );
+
+ALTER TABLE routineitem ADD CHECK ( defaultsets BETWEEN 1 AND 50 );
+
 ALTER TABLE routineitem ADD CONSTRAINT routineitem_pk PRIMARY KEY ( itemid );
+
+ALTER TABLE routineitem ADD CONSTRAINT uq_routineitem UNIQUE ( routine_routineid,
+                                                               itemsequence );
 
 CREATE TABLE trainer (
     account_userid VARCHAR2(40) NOT NULL,
@@ -271,7 +285,7 @@ ALTER TABLE personaltraining
 
 ALTER TABLE personaltraining
     ADD CONSTRAINT personaltraining_trainer_fk
-        FOREIGN KEY ( trainer_trainerid )
+        FOREIGN KEY ( trainer_account_userid )
             REFERENCES trainer ( account_userid )
             NOT DEFERRABLE;
 
@@ -352,7 +366,7 @@ FROM
 -- 
 -- CREATE TABLE                            13
 -- CREATE INDEX                             3
--- ALTER TABLE                             27
+-- ALTER TABLE                             34
 -- CREATE VIEW                              2
 -- ALTER VIEW                               0
 -- CREATE PACKAGE                           0

@@ -19,6 +19,12 @@
 <dataTypePrecision>3</dataTypePrecision>
 <ownDataTypeParameters>,3,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>1</beginValue>
+<endValue>50</endValue>
+</rangeDef>
+</listOfRanges>
 </Column>
 <Column name="RoutineItem_itemId" id="3FB0099C-FF76-0848-E175-3A4AC3C886C8">
 <createdBy>DWU</createdBy>
@@ -65,6 +71,12 @@
 <dataTypeScale>1</dataTypeScale>
 <ownDataTypeParameters>,4,1</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>1</beginValue>
+<endValue>300</endValue>
+</rangeDef>
+</listOfRanges>
 </Column>
 <Column name="reps" id="51DEB026-54C6-72D3-1A2E-6CD8B6456A96">
 <createdBy>DWU</createdBy>
@@ -78,6 +90,12 @@
 <dataTypePrecision>3</dataTypePrecision>
 <ownDataTypeParameters>,3,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>1</beginValue>
+<endValue>100</endValue>
+</rangeDef>
+</listOfRanges>
 </Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">

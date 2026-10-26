@@ -14,7 +14,7 @@
 <createdTime>2026-10-26 10:34:29 UTC</createdTime>
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 </ColumnProxy>
-<ColumnProxy name="Trainer_trainerId" id="2CEDD9F2-089E-41EA-5A33-225272EDDD62">
+<ColumnProxy name="Trainer_Account_userId" id="2CEDD9F2-089E-41EA-5A33-225272EDDD62">
 <createdBy>DWU</createdBy>
 <createdTime>2026-10-26 10:34:29 UTC</createdTime>
 <ownerDesignName>ExerciseProgram</ownerDesignName>
@@ -33,7 +33,6 @@
 <createdBy>DWU</createdBy>
 <createdTime>2026-10-26 10:34:29 UTC</createdTime>
 <ownerDesignName>ExerciseProgram</ownerDesignName>
-<defaultValue>18:00</defaultValue>
 </ColumnProxy>
 <ColumnProxy name="membershipEndDate" id="5E45B75E-AC76-A40A-D1B8-9747E9F04EF9">
 <createdBy>DWU</createdBy>
@@ -41,11 +40,6 @@
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 </ColumnProxy>
 <ColumnProxy name="dayOfTheWeek" id="ACA38206-BF8E-80A6-3165-28FEF170A703">
-<createdBy>DWU</createdBy>
-<createdTime>2026-10-26 10:34:29 UTC</createdTime>
-<ownerDesignName>ExerciseProgram</ownerDesignName>
-</ColumnProxy>
-<ColumnProxy name="status" id="C1BF1D6E-89B0-776A-8C99-23910522FD0D">
 <createdBy>DWU</createdBy>
 <createdTime>2026-10-26 10:34:29 UTC</createdTime>
 <ownerDesignName>ExerciseProgram</ownerDesignName>

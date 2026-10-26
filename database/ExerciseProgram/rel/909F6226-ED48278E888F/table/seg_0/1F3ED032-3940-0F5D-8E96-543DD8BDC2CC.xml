@@ -45,6 +45,12 @@
 <dataTypeScale>1</dataTypeScale>
 <ownDataTypeParameters>,4,1</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>1</beginValue>
+<endValue>300</endValue>
+</rangeDef>
+</listOfRanges>
 </Column>
 <Column name="defaultReps" id="C3E0FE51-D040-E631-AC03-89E9A2232EB6">
 <createdBy>DWU</createdBy>
@@ -58,6 +64,12 @@
 <dataTypePrecision>3</dataTypePrecision>
 <ownDataTypeParameters>,3,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>1</beginValue>
+<endValue>100</endValue>
+</rangeDef>
+</listOfRanges>
 </Column>
 <Column name="defaultSets" id="E8EF02E5-07B4-2FB7-0BAA-61C63824E986">
 <createdBy>DWU</createdBy>
@@ -71,6 +83,12 @@
 <dataTypePrecision>3</dataTypePrecision>
 <ownDataTypeParameters>,3,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>1</beginValue>
+<endValue>50</endValue>
+</rangeDef>
+</listOfRanges>
 </Column>
 <Column name="Routine_routineId" id="AF33E95A-91EF-496C-B394-D6B59347ABCB">
 <createdBy>DWU</createdBy>
@@ -117,6 +135,17 @@
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
 <colUsage columnID="4D88B9B3-A5E7-2AE6-F2C3-584F050253E5"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="767B095B-1FAD-F714-4A5C-BF9EB70ED3AD" name="UQ_RoutineItem">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-26 14:50:22 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="AF33E95A-91EF-496C-B394-D6B59347ABCB"/>
+<colUsage columnID="70CE796E-6C5B-242D-2071-380927D58A32"/>
 </indexColumnUsage>
 </ind_PK_UK>
 <ind_PK_UK id="E8FCC92D-E9B9-8DDD-7BC7-93921BC59A0A" name="RoutineItem_Exercise_FK">

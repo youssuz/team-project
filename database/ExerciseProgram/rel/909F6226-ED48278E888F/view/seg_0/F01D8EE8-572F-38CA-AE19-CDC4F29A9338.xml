@@ -38,11 +38,10 @@ FROM
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
-<dataType>NUMBER</dataType>
+<dataType>NUMBER (10)</dataType>
 <headerAlias>personaltrainingid</headerAlias>
 <reference>false</reference>
-<referencedColumn>3AAFCC57-A413-FC25-1A7D-2AE70E7517DC</referencedColumn>
-<table>4A467295-248A-D41A-F9B8-415E22E7BCFD</table>
+<referencedColumn>430A86FE-6F85-1178-0314-459515DC47AF</referencedColumn>
 <viewID>F01D8EE8-572F-38CA-AE19-CDC4F29A9338</viewID>
 </viewElement>
 <viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="membershipstartdate" id="0F681D42-23C4-612D-81F8-01F94B2E7EE4">
@@ -54,8 +53,7 @@ FROM
 <dataType>DATE</dataType>
 <headerAlias>membershipstartdate</headerAlias>
 <reference>false</reference>
-<referencedColumn>CAB5B28C-94F3-13DE-B1C7-D185B39D3224</referencedColumn>
-<table>4A467295-248A-D41A-F9B8-415E22E7BCFD</table>
+<referencedColumn>CB1DF69C-6B5B-ED20-698E-01D590290904</referencedColumn>
 <viewID>F01D8EE8-572F-38CA-AE19-CDC4F29A9338</viewID>
 </viewElement>
 <viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="membershipenddate" id="97AE146B-FCD7-B8B6-CF9F-2AE5A95F8C52">
@@ -67,8 +65,7 @@ FROM
 <dataType>DATE</dataType>
 <headerAlias>membershipenddate</headerAlias>
 <reference>false</reference>
-<referencedColumn>E60D4CA7-32F1-56CD-502B-20BECD7E2897</referencedColumn>
-<table>4A467295-248A-D41A-F9B8-415E22E7BCFD</table>
+<referencedColumn>5E45B75E-AC76-A40A-D1B8-9747E9F04EF9</referencedColumn>
 <viewID>F01D8EE8-572F-38CA-AE19-CDC4F29A9338</viewID>
 </viewElement>
 <viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="dayoftheweek" id="52E9869F-FF43-0A55-0608-E284FFE02D9B">
@@ -77,11 +74,10 @@ FROM
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
-<dataType>VARCHAR2</dataType>
+<dataType>VARCHAR2 (10)</dataType>
 <headerAlias>dayoftheweek</headerAlias>
 <reference>false</reference>
-<referencedColumn>22A729A8-FA1D-D99A-E081-0B07559019AB</referencedColumn>
-<table>4A467295-248A-D41A-F9B8-415E22E7BCFD</table>
+<referencedColumn>ACA38206-BF8E-80A6-3165-28FEF170A703</referencedColumn>
 <viewID>F01D8EE8-572F-38CA-AE19-CDC4F29A9338</viewID>
 </viewElement>
 <viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="trainingtime" id="F821B471-606A-D56C-5026-D02F29742D85">
@@ -90,11 +86,10 @@ FROM
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
-<dataType>NUMBER</dataType>
+<dataType>VARCHAR2 (10)</dataType>
 <headerAlias>trainingtime</headerAlias>
 <reference>false</reference>
-<referencedColumn>40C8DE4B-23B7-E564-14F5-B578E6DD2441</referencedColumn>
-<table>4A467295-248A-D41A-F9B8-415E22E7BCFD</table>
+<referencedColumn>5C5DFA3B-F315-F0F9-4792-DA8BF55123A8</referencedColumn>
 <viewID>F01D8EE8-572F-38CA-AE19-CDC4F29A9338</viewID>
 </viewElement>
 <viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="notes" id="8ECB07E9-48EF-3FD4-0091-09575CB84407">
@@ -106,8 +101,7 @@ FROM
 <dataType>VARCHAR2 (1000)</dataType>
 <headerAlias>notes</headerAlias>
 <reference>false</reference>
-<referencedColumn>DB6FFE76-D311-A93B-D4AD-71A6FD6933F1</referencedColumn>
-<table>4A467295-248A-D41A-F9B8-415E22E7BCFD</table>
+<referencedColumn>51B7534D-EC82-6E05-2293-CB832613D951</referencedColumn>
 <viewID>F01D8EE8-572F-38CA-AE19-CDC4F29A9338</viewID>
 </viewElement>
 <viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="&quot;status&quot;" id="D9BBA8EC-26E9-B8EA-F69B-E67FA8A2C3ED">
@@ -196,4 +190,62 @@ FROM
 <viewID>F01D8EE8-572F-38CA-AE19-CDC4F29A9338</viewID>
 </viewElement>
 </viewElements>
+<usedObjects>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="DE265929-A790-FDAE-A522-18E644C6A90A">
+<container>true</container>
+<tableName>PersonalTraining</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="598E67FC-8073-9C51-D87C-182D5732B5D5">
+<container>true</container>
+<tableName>Account</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="3730E1B9-F9C9-A1B0-C4D7-DBA99F2B8B94">
+<container>true</container>
+<tableName>Trainer</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="430A86FE-6F85-1178-0314-459515DC47AF">
+<columnName>personalTrainingId</columnName>
+<tableName>PersonalTraining</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="CB1DF69C-6B5B-ED20-698E-01D590290904">
+<columnName>membershipStartDate</columnName>
+<tableName>PersonalTraining</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="5E45B75E-AC76-A40A-D1B8-9747E9F04EF9">
+<columnName>membershipEndDate</columnName>
+<tableName>PersonalTraining</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="ACA38206-BF8E-80A6-3165-28FEF170A703">
+<columnName>dayOfTheWeek</columnName>
+<tableName>PersonalTraining</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="5C5DFA3B-F315-F0F9-4792-DA8BF55123A8">
+<columnName>trainingTime</columnName>
+<tableName>PersonalTraining</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="51B7534D-EC82-6E05-2293-CB832613D951">
+<columnName>notes</columnName>
+<tableName>PersonalTraining</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="2CEDD9F2-089E-41EA-5A33-225272EDDD62">
+<columnName>Trainer_Account_userId</columnName>
+<tableName>PersonalTraining</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="BE1CBC5F-ACFD-A924-34D4-53C35967F306">
+<columnName>name</columnName>
+<tableName>Account</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="15357DF7-AF22-E7E2-BDF8-27BB5876813F">
+<columnName>userId</columnName>
+<tableName>Account</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="7B37731A-A880-02CF-15DE-A7C8667227A7">
+<columnName>phone</columnName>
+<tableName>Account</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="03131189-8C76-FF2B-AE48-122D68FA5C6F">
+<columnName>Account_userId</columnName>
+<tableName>Trainer</tableName>
+</UsedObject>
+</usedObjects>
 </TableView>

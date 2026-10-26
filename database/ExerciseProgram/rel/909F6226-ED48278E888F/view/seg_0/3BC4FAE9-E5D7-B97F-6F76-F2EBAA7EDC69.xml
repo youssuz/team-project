@@ -3,7 +3,6 @@
 <createdBy>DWU</createdBy>
 <createdTime>2026-10-26 10:03:41 UTC</createdTime>
 <ownerDesignName>ExerciseProgram</ownerDesignName>
-<ordsAlias>view_1</ordsAlias>
 <userDefined>true</userDefined>
 <userDefinedSQL><![CDATA[SELECT
     r.routineid,
@@ -32,8 +31,7 @@ FROM
 <dataType>NUMBER (10)</dataType>
 <headerAlias>routineid</headerAlias>
 <reference>false</reference>
-<referencedColumn>FBA482F8-61F6-2EB0-613A-B74087A4F034</referencedColumn>
-<table>E9B869F5-A91D-A1B5-C41A-D7BFE23CFEF5</table>
+<referencedColumn>F476066F-3A7F-E48A-C5EE-E1781C692B28</referencedColumn>
 <viewID>3BC4FAE9-E5D7-B97F-6F76-F2EBAA7EDC69</viewID>
 </viewElement>
 <viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="routinename" id="C2EA7327-07B9-1329-3622-699B353C0743">
@@ -45,8 +43,7 @@ FROM
 <dataType>VARCHAR2 (40)</dataType>
 <headerAlias>routinename</headerAlias>
 <reference>false</reference>
-<referencedColumn>BAC3F047-8481-843E-1410-CC717909CDF4</referencedColumn>
-<table>E9B869F5-A91D-A1B5-C41A-D7BFE23CFEF5</table>
+<referencedColumn>8A096ED9-342E-FF81-1423-DF2197F0E890</referencedColumn>
 <viewID>3BC4FAE9-E5D7-B97F-6F76-F2EBAA7EDC69</viewID>
 </viewElement>
 <viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="createddate" id="34B5EF69-62C3-DDB2-EA92-B002E82672B4">
@@ -58,8 +55,7 @@ FROM
 <dataType>DATE</dataType>
 <headerAlias>createddate</headerAlias>
 <reference>false</reference>
-<referencedColumn>BF3529AB-3F55-F8A6-AF1A-20714FFB36F9</referencedColumn>
-<table>E9B869F5-A91D-A1B5-C41A-D7BFE23CFEF5</table>
+<referencedColumn>88B7229D-A2B2-6AD4-1A9C-11A3A810E93C</referencedColumn>
 <tableAlias>r</tableAlias>
 <viewID>3BC4FAE9-E5D7-B97F-6F76-F2EBAA7EDC69</viewID>
 </viewElement>
@@ -72,8 +68,7 @@ FROM
 <dataType>NUMBER (3)</dataType>
 <headerAlias>itemsequence</headerAlias>
 <reference>false</reference>
-<referencedColumn>1A0D6102-97E2-CA6A-1E10-C828554CF775</referencedColumn>
-<table>46C46569-4AFD-6996-5A2A-D750C3992218</table>
+<referencedColumn>70CE796E-6C5B-242D-2071-380927D58A32</referencedColumn>
 <viewID>3BC4FAE9-E5D7-B97F-6F76-F2EBAA7EDC69</viewID>
 </viewElement>
 <viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="defaultweight" id="B2B92F49-20C5-A100-B508-AC183551FB50">
@@ -85,8 +80,7 @@ FROM
 <dataType>NUMBER (4,1)</dataType>
 <headerAlias>defaultweight</headerAlias>
 <reference>false</reference>
-<referencedColumn>634E6E9B-9DCA-2137-CF4E-74F79BCCC20C</referencedColumn>
-<table>46C46569-4AFD-6996-5A2A-D750C3992218</table>
+<referencedColumn>FA8AEB09-F129-25AA-7EB0-DCD69F1214BE</referencedColumn>
 <viewID>3BC4FAE9-E5D7-B97F-6F76-F2EBAA7EDC69</viewID>
 </viewElement>
 <viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="defaultreps" id="F387289C-FA95-074B-ABD1-D3A81E088EAC">
@@ -98,8 +92,7 @@ FROM
 <dataType>NUMBER (3)</dataType>
 <headerAlias>defaultreps</headerAlias>
 <reference>false</reference>
-<referencedColumn>9BD740B2-D1FF-2273-794E-3D08FE639F57</referencedColumn>
-<table>46C46569-4AFD-6996-5A2A-D750C3992218</table>
+<referencedColumn>C3E0FE51-D040-E631-AC03-89E9A2232EB6</referencedColumn>
 <viewID>3BC4FAE9-E5D7-B97F-6F76-F2EBAA7EDC69</viewID>
 </viewElement>
 <viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="defaultsets" id="6379FA27-9669-1192-EE5E-1159C024D377">
@@ -111,8 +104,7 @@ FROM
 <dataType>NUMBER (3)</dataType>
 <headerAlias>defaultsets</headerAlias>
 <reference>false</reference>
-<referencedColumn>41C1E6E8-A51B-DA24-E2EA-3382D2082F51</referencedColumn>
-<table>46C46569-4AFD-6996-5A2A-D750C3992218</table>
+<referencedColumn>E8EF02E5-07B4-2FB7-0BAA-61C63824E986</referencedColumn>
 <viewID>3BC4FAE9-E5D7-B97F-6F76-F2EBAA7EDC69</viewID>
 </viewElement>
 <viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="exerciseName" id="FCECB49C-EBBF-FD22-4A3A-294FA61D6A1A">
@@ -140,4 +132,86 @@ FROM
 <viewID>3BC4FAE9-E5D7-B97F-6F76-F2EBAA7EDC69</viewID>
 </viewElement>
 </viewElements>
+<usedObjects>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="78986BAD-F456-BB31-34B0-4583FC6A48DA">
+<container>true</container>
+<tableName>Routine</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="1F3ED032-3940-0F5D-8E96-543DD8BDC2CC">
+<container>true</container>
+<tableName>RoutineItem</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="E5FE7D9A-DFA0-1B4F-4E96-8F078B641E64">
+<container>true</container>
+<tableName>Exercise</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="BFDB171F-1C4A-1D8F-3413-B24B6D66B30E">
+<container>true</container>
+<tableName>exercise_target</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="0ECD9E7B-42E0-3D20-76DC-71D5CB89C9E6">
+<container>true</container>
+<tableName>BodyPart</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="F476066F-3A7F-E48A-C5EE-E1781C692B28">
+<columnName>routineId</columnName>
+<tableName>Routine</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="8A096ED9-342E-FF81-1423-DF2197F0E890">
+<columnName>routineName</columnName>
+<tableName>Routine</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="88B7229D-A2B2-6AD4-1A9C-11A3A810E93C">
+<columnName>createdDate</columnName>
+<tableName>Routine</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="70CE796E-6C5B-242D-2071-380927D58A32">
+<columnName>itemSequence</columnName>
+<tableName>RoutineItem</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="FA8AEB09-F129-25AA-7EB0-DCD69F1214BE">
+<columnName>defaultWeight</columnName>
+<tableName>RoutineItem</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="C3E0FE51-D040-E631-AC03-89E9A2232EB6">
+<columnName>defaultReps</columnName>
+<tableName>RoutineItem</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="E8EF02E5-07B4-2FB7-0BAA-61C63824E986">
+<columnName>defaultSets</columnName>
+<tableName>RoutineItem</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="5DAC0DF2-9C9D-181B-6B8C-E05710C47956">
+<columnName>eName</columnName>
+<tableName>Exercise</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="47094E01-9108-9568-0703-E849041354EC">
+<columnName>name</columnName>
+<tableName>BodyPart</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="28CBEC7A-49BA-D012-6A12-73B8124D58DC">
+<columnName>Exercise_exerciseId</columnName>
+<tableName>RoutineItem</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="556337DD-A800-942D-13D1-0385CBDCFC0F">
+<columnName>BodyPart_bodyPartId</columnName>
+<tableName>exercise_target</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="E97F67AD-551D-ED1F-3632-9909970CC509">
+<columnName>Exercise_exerciseId</columnName>
+<tableName>exercise_target</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="1E6EC8C6-28DA-58E0-4798-BED164046E68">
+<columnName>exerciseId</columnName>
+<tableName>Exercise</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="C54AE864-9BB3-46DF-3BC8-144147CD3D6C">
+<columnName>bodyPartId</columnName>
+<tableName>BodyPart</tableName>
+</UsedObject>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="AF33E95A-91EF-496C-B394-D6B59347ABCB">
+<columnName>Routine_routineId</columnName>
+<tableName>RoutineItem</tableName>
+</UsedObject>
+</usedObjects>
 </TableView>

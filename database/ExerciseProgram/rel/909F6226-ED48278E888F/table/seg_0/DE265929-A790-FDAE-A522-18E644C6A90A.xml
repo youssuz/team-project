@@ -29,7 +29,9 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT007</logicalDatatype>
+<defaultValue>SYSDATE</defaultValue>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
+<defaultOntNull>true</defaultOntNull>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
 <Column name="membershipEndDate" id="5E45B75E-AC76-A40A-D1B8-9747E9F04EF9">
@@ -67,24 +69,22 @@
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
 <dataTypeSize>10</dataTypeSize>
-<defaultValue>18:00</defaultValue>
 <ownDataTypeParameters>10,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
-<Column name="status" id="C1BF1D6E-89B0-776A-8C99-23910522FD0D">
+<Column name="notes" id="51B7534D-EC82-6E05-2293-CB832613D951">
 <createdBy>DWU</createdBy>
-<createdTime>2026-10-26 08:40:59 UTC</createdTime>
-<generatorID>666BA3D8-C08F-F760-A9DA-799766EBBA09</generatorID>
+<createdTime>2026-10-26 09:51:59 UTC</createdTime>
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
-<dataTypeSize>20</dataTypeSize>
-<ownDataTypeParameters>20,,</ownDataTypeParameters>
+<dataTypeSize>1000</dataTypeSize>
+<ownDataTypeParameters>1000,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
-<Column name="Trainer_trainerId" id="2CEDD9F2-089E-41EA-5A33-225272EDDD62">
+<Column name="Trainer_Account_userId" id="2CEDD9F2-089E-41EA-5A33-225272EDDD62">
 <createdBy>DWU</createdBy>
 <createdTime>2026-10-26 08:40:59 UTC</createdTime>
 <generatorID>FC621820-AEC5-ECA0-B107-6D19FEF016F6</generatorID>
@@ -115,18 +115,6 @@
 <associations>
 <colAssociation fkAssociation="A4FAC29A-45C9-E525-9792-C7ECC2536FF4" referredColumn="15357DF7-AF22-E7E2-BDF8-27BB5876813F"/>
 </associations>
-</Column>
-<Column name="notes" id="51B7534D-EC82-6E05-2293-CB832613D951">
-<createdBy>DWU</createdBy>
-<createdTime>2026-10-26 09:51:59 UTC</createdTime>
-<ownerDesignName>ExerciseProgram</ownerDesignName>
-<nullsAllowed>true</nullsAllowed>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT024</logicalDatatype>
-<dataTypeSize>1000</dataTypeSize>
-<ownDataTypeParameters>1000,,</ownDataTypeParameters>
-<autoIncrementCycle>false</autoIncrementCycle>
 </Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
