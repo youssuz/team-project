@@ -1,0 +1,79 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev12c class="oracle.dbtools.crest.model.design.storage.oracle.v12c.TableProxyOraclev12c" name="PersonalTraining" directorySegmentName="seg_0" id="DE265929-A790-FDAE-A522-18E644C6A90A">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 09:53:15 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="Account_userId" id="115125BE-5CD9-6114-2180-993C337062E2">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 09:53:15 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="Trainer_trainerId" id="2CEDD9F2-089E-41EA-5A33-225272EDDD62">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 09:53:15 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="personalTrainingId" id="430A86FE-6F85-1178-0314-459515DC47AF">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 09:53:15 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="notes" id="51B7534D-EC82-6E05-2293-CB832613D951">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 09:53:15 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="trainingTime" id="5C5DFA3B-F315-F0F9-4792-DA8BF55123A8">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 09:53:15 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<defaultValue>18:00</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="membershipEndDate" id="5E45B75E-AC76-A40A-D1B8-9747E9F04EF9">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 09:53:15 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="dayOfTheWeek" id="ACA38206-BF8E-80A6-3165-28FEF170A703">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 09:53:15 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="status" id="C1BF1D6E-89B0-776A-8C99-23910522FD0D">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 09:53:15 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="membershipStartDate" id="CB1DF69C-6B5B-ED20-698E-01D590290904">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 09:53:15 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="PersonalTraining_Trainer_FK" id="641A17BF-8970-9C12-2573-032646C2A5FE">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 09:53:15 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ForeignKey>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="PersonalTraining_Account_FK" id="CB9F905B-91B3-0C0C-7315-D3C537EC0D7E">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 09:53:15 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="PersonalTraining_PK" id="CCBABDC6-AA3A-1F97-0B55-C3D3DDA8F65E">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 09:53:15 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev12c>

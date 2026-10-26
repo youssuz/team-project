@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="membership_member" directorySegmentName="seg_0" id="C5A2BAF4-6003-A1BC-280B-B0B374C9E920">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:36:49 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<engineerTo>
+<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="true"/>
+</engineerTo>
+<sourcePk>7228FBE2-0067-B8E3-0BF9-0BB77B29022C</sourcePk>
+<identifying>false</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>FBEFA5AD-A2F0-BC36-7B05-DC38FE0EADF2</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>518B1D71-A006-F8C1-A47D-019CA2A6EE3B</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

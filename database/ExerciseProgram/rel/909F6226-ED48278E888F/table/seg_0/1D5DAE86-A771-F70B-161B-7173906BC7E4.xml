@@ -1,0 +1,128 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="1D5DAE86-A771-F70B-161B-7173906BC7E4" name="ExerciseRecord">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:58 UTC</createdTime>
+<generatorID>127D0BF4-4C99-FDA1-606B-86DA56034455</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="exerciseRecordId" id="A672D8AB-08A1-47C8-AB01-DA33E5E1C583">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:58 UTC</createdTime>
+<generatorID>3516CF5D-F6BF-10EF-B0F6-4CDF28F70D6B</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="routineType" id="B77E26BE-A196-D9C9-FA85-156449C99FD4">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:58 UTC</createdTime>
+<generatorID>910FB91C-A7B8-3E49-9F13-77E0B771088E</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50</dataTypeSize>
+<ownDataTypeParameters>50,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="exerciseDate" id="C6D9BC03-AC63-3621-A950-52F32CA8A870">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:58 UTC</createdTime>
+<generatorID>6BECA038-A85E-1F9F-CB4F-131D9F0FF754</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="duration" id="6F2377E1-8A97-BC49-EF90-2A4417E384E6">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:58 UTC</createdTime>
+<generatorID>A998D1A8-2DC1-579F-84FA-E71C5A10C18F</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>5</dataTypePrecision>
+<dataTypeScale>1</dataTypeScale>
+<ownDataTypeParameters>,5,1</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="amount" id="5A7755C8-97E7-42F2-DD51-E367411BB927">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:58 UTC</createdTime>
+<generatorID>56FFF58F-D485-059A-9968-25B44BFCA92E</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="memo" id="76E8D262-6755-0657-80BB-CB9CA48972C3">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:58 UTC</createdTime>
+<generatorID>80FC24D9-FA3E-AF1B-C3A1-3FCB6FEB8452</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>500</dataTypeSize>
+<ownDataTypeParameters>500,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Account_userId" id="094408CC-17EA-49AA-6E4D-AA77495879CE">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:58 UTC</createdTime>
+<generatorID>F415CBBF-BA19-E98D-6872-6CB6496E8C0D</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>40</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="89EA791E-EA5D-A896-D558-AC778EB6297E" referredColumn="15357DF7-AF22-E7E2-BDF8-27BB5876813F"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="14F6AEBA-59E6-FC9C-1308-2F97874572B4" name="ExerciseRecord_PK">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:58 UTC</createdTime>
+<generatorID>F415CAA2-1E0B-C973-B78B-030FF2241EBA</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="A672D8AB-08A1-47C8-AB01-DA33E5E1C583"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="CF8A5FED-57F7-CE3B-3A99-F90BEBC24388" name="ExerciseRecord_Account_FK">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:59 UTC</createdTime>
+<generatorID>88C85465-B034-F862-06DB-7772746F2941</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="094408CC-17EA-49AA-6E4D-AA77495879CE"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>
