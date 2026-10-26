@@ -1,0 +1,111 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="16CFD5B0-3328-CB22-543C-48B33C6381B1" name="Goal">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 06:00:06 UTC</createdTime>
+<ownerDesignName>final</ownerDesignName>
+<engineerTo>
+<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="goalId" id="448ED148-5345-C6DB-8531-8492A45CEBF8">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 06:00:13 UTC</createdTime>
+<ownerDesignName>final</ownerDesignName>
+<engineerTo>
+<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="targetWeight" id="3FBFD3B7-19AA-58FD-51C5-B2794CC87B97">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 06:00:16 UTC</createdTime>
+<ownerDesignName>final</ownerDesignName>
+<engineerTo>
+<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="targetBodyFat" id="6D3E0722-3F2E-4C9F-5EAB-B98A6EAD5A18">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 06:00:23 UTC</createdTime>
+<ownerDesignName>final</ownerDesignName>
+<engineerTo>
+<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="startDate" id="E73BCF6F-6D9E-597D-2257-6910FD8A8D6D">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 06:00:27 UTC</createdTime>
+<ownerDesignName>final</ownerDesignName>
+<engineerTo>
+<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="endDate" id="7E8C165D-70E0-17E9-D728-70172FEE468D">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 06:00:32 UTC</createdTime>
+<ownerDesignName>final</ownerDesignName>
+<engineerTo>
+<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="userId" id="85BD1936-863C-CC4C-02D8-50698E5AD7F6">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:31:08 UTC</createdTime>
+<generatorID>12A98764-C41D-198D-05EE-FFE775CE235F</generatorID>
+<ownerDesignName>final</ownerDesignName>
+<engineerTo>
+<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="true"/>
+</engineerTo>
+<referedAttribute>B2BFB592-8AAB-51A4-8049-B63E436A0E68</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="F0478E38-9A8E-8EF0-300A-E0DF32EAEC32" name="Goal PK">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 06:00:39 UTC</createdTime>
+<ownerDesignName>final</ownerDesignName>
+<engineerTo>
+<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>448ED148-5345-C6DB-8531-8492A45CEBF8</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

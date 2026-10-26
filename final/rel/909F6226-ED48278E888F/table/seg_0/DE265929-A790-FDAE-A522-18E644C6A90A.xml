@@ -1,0 +1,151 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="DE265929-A790-FDAE-A522-18E644C6A90A" name="PersonalTraining">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:59 UTC</createdTime>
+<generatorID>518B1D71-A006-F8C1-A47D-019CA2A6EE3B</generatorID>
+<ownerDesignName>final</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="personalTrainingId" id="430A86FE-6F85-1178-0314-459515DC47AF">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:59 UTC</createdTime>
+<generatorID>356B7659-17FA-A7C1-CCEB-EC65A1EE2FA4</generatorID>
+<ownerDesignName>final</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="membershipStartDate" id="CB1DF69C-6B5B-ED20-698E-01D590290904">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:59 UTC</createdTime>
+<generatorID>D0C1D15C-0CD4-C2B3-60C7-CBB25520FAB5</generatorID>
+<ownerDesignName>final</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="membershipEndDate" id="5E45B75E-AC76-A40A-D1B8-9747E9F04EF9">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:59 UTC</createdTime>
+<generatorID>6549311E-AAC2-108F-BD20-58ECDEF2FA36</generatorID>
+<ownerDesignName>final</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="dayOfTheWeek" id="ACA38206-BF8E-80A6-3165-28FEF170A703">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:59 UTC</createdTime>
+<generatorID>55D0FCCA-7882-E2DE-C9E9-DCE3F6366E42</generatorID>
+<ownerDesignName>final</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="trainingTime" id="5C5DFA3B-F315-F0F9-4792-DA8BF55123A8">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:59 UTC</createdTime>
+<generatorID>2B2B99DA-D0AB-74D4-5C08-3856E5156986</generatorID>
+<ownerDesignName>final</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="status" id="C1BF1D6E-89B0-776A-8C99-23910522FD0D">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:59 UTC</createdTime>
+<generatorID>666BA3D8-C08F-F760-A9DA-799766EBBA09</generatorID>
+<ownerDesignName>final</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Trainer_trainerId" id="2CEDD9F2-089E-41EA-5A33-225272EDDD62">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:59 UTC</createdTime>
+<generatorID>FC621820-AEC5-ECA0-B107-6D19FEF016F6</generatorID>
+<ownerDesignName>final</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>40</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="EA9F2715-F89A-54B2-DB07-6371EC643E40" referredColumn="03131189-8C76-FF2B-AE48-122D68FA5C6F"/>
+</associations>
+</Column>
+<Column name="Account_userId" id="115125BE-5CD9-6114-2180-993C337062E2">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:59 UTC</createdTime>
+<generatorID>769B22FE-9CD6-AF4A-CA53-60512455C9EB</generatorID>
+<ownerDesignName>final</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>40</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="A4FAC29A-45C9-E525-9792-C7ECC2536FF4" referredColumn="15357DF7-AF22-E7E2-BDF8-27BB5876813F"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="CCBABDC6-AA3A-1F97-0B55-C3D3DDA8F65E" name="PersonalTraining_PK">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:59 UTC</createdTime>
+<generatorID>3FBB18C9-E28D-09BB-5778-BEE06C352CA6</generatorID>
+<ownerDesignName>final</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="430A86FE-6F85-1178-0314-459515DC47AF"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="CB9F905B-91B3-0C0C-7315-D3C537EC0D7E" name="PersonalTraining_Account_FK">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:59 UTC</createdTime>
+<generatorID>C5A2BAF4-6003-A1BC-280B-B0B374C9E920</generatorID>
+<ownerDesignName>final</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="115125BE-5CD9-6114-2180-993C337062E2"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="641A17BF-8970-9C12-2573-032646C2A5FE" name="PersonalTraining_Trainer_FK">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:59 UTC</createdTime>
+<generatorID>B8CD6856-35BD-2CA1-0EB3-6B2D7AB4E01C</generatorID>
+<ownerDesignName>final</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="2CEDD9F2-089E-41EA-5A33-225272EDDD62"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

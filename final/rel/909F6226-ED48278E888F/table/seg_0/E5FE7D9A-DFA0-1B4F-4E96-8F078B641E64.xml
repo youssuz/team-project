@@ -1,0 +1,73 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="E5FE7D9A-DFA0-1B4F-4E96-8F078B641E64" name="Exercise">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:58 UTC</createdTime>
+<generatorID>0787E382-46AA-56FE-ED51-3671A5DAA1A7</generatorID>
+<ownerDesignName>final</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="exerciseId" id="1E6EC8C6-28DA-58E0-4798-BED164046E68">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:58 UTC</createdTime>
+<generatorID>464E26F6-34C6-00BA-F91A-4EA7F4E47BB0</generatorID>
+<ownerDesignName>final</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="eName" id="5DAC0DF2-9C9D-181B-6B8C-E05710C47956">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:58 UTC</createdTime>
+<generatorID>4BF9B829-29CF-3FB6-AB3E-60791732FB7D</generatorID>
+<ownerDesignName>final</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>60</dataTypeSize>
+<ownDataTypeParameters>60,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="description" id="00277F11-E9E5-8652-2AA1-5C07DB49E44A">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:58 UTC</createdTime>
+<generatorID>C3AD3D79-7329-8527-20B8-81161D190130</generatorID>
+<ownerDesignName>final</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1000</dataTypeSize>
+<ownDataTypeParameters>1000,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="1D06D3E7-6B08-1C55-3443-1562D409C36F" name="Exercise_PK">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:40:58 UTC</createdTime>
+<generatorID>A429C0B7-2CF4-40B7-B33C-632FFF418F34</generatorID>
+<ownerDesignName>final</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="1E6EC8C6-28DA-58E0-4798-BED164046E68"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="8AD1FAF4-414D-A8E8-0017-3557A998B1FE" name="Exercise_UQ_eName">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 09:04:25 UTC</createdTime>
+<ownerDesignName>final</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="5DAC0DF2-9C9D-181B-6B8C-E05710C47956"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>
