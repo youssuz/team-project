@@ -1,8 +1,0 @@
-<?xml version = '1.0' encoding = 'UTF-8'?>
-<SequenceOraclev10g class="oracle.dbtools.crest.model.design.storage.oracle.v10g.SequenceOraclev10g" name="pt_sequence" directorySegmentName="seg_0" id="12002CDE-AF4B-65BE-6059-4819E6A7AEEA">
-<createdBy>DWU</createdBy>
-<createdTime>2026-10-26 09:54:05 UTC</createdTime>
-<ownerDesignName>ExerciseProgram</ownerDesignName>
-<incrementBy>1</incrementBy>
-<startWith>1</startWith>
-</SequenceOraclev10g>
