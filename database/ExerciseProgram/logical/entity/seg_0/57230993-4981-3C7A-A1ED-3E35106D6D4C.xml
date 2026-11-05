@@ -5,7 +5,7 @@
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="ED267803-6142-B5BE-C89A-AAF6CB644524" value="false"/>
 </engineerTo>
 <adequatelyNormalized>NO</adequatelyNormalized>
 <expectedVolumes>0</expectedVolumes>
@@ -16,13 +16,26 @@
 <minVolumes>0</minVolumes>
 <normalForm>Third</normalForm>
 <attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="bodyPartId" id="78AC0DC9-91D5-712A-7041-37ED0AAD7F54">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:19:38 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="ED267803-6142-B5BE-C89A-AAF6CB644524" value="false"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
 <Attribute name="name" id="557C7097-96D0-B2BE-8D94-619751876695">
 <createdBy>USER</createdBy>
 <createdTime>2026-10-24 04:23:02 UTC</createdTime>
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="ED267803-6142-B5BE-C89A-AAF6CB644524" value="false"/>
 </engineerTo>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
@@ -31,17 +44,17 @@
 </Attribute>
 </attributes>
 <identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
-<identifier id="CFA2492D-D208-3479-E602-AB0FBEC93CB6" name="Target PK">
+<identifier id="CFA2492D-D208-3479-E602-AB0FBEC93CB6" name="BodyPart PK">
 <createdBy>USER</createdBy>
 <createdTime>2026-10-24 04:23:23 UTC</createdTime>
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="ED267803-6142-B5BE-C89A-AAF6CB644524" value="false"/>
 </engineerTo>
 <pk>true</pk>
 <usedAttributes>
-<attributeRef>557C7097-96D0-B2BE-8D94-619751876695</attributeRef>
+<attributeRef>78AC0DC9-91D5-712A-7041-37ED0AAD7F54</attributeRef>
 </usedAttributes>
 </identifier>
 </identifiers>

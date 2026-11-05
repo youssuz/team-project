@@ -5,7 +5,7 @@
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="139D5E1C-8211-959D-02B9-BB719DE92CE2" value="false"/>
 </engineerTo>
 <adequatelyNormalized>NO</adequatelyNormalized>
 <expectedVolumes>0</expectedVolumes>
@@ -23,7 +23,7 @@
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="139D5E1C-8211-959D-02B9-BB719DE92CE2" value="false"/>
 </engineerTo>
 <referedAttribute>B2BFB592-8AAB-51A4-8049-B63E436A0E68</referedAttribute>
 <useDomainConstraints>false</useDomainConstraints>
@@ -37,7 +37,7 @@
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="139D5E1C-8211-959D-02B9-BB719DE92CE2" value="false"/>
 </engineerTo>
 <nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
@@ -45,13 +45,13 @@
 <logicalDatatype>LOGDT040</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
-<Attribute name="career_year" id="EDAB7D90-3428-6F9B-F4A3-BCE69E10A7DE">
+<Attribute name="careerYear" id="EDAB7D90-3428-6F9B-F4A3-BCE69E10A7DE">
 <createdBy>DWU</createdBy>
 <createdTime>2026-10-26 08:29:33 UTC</createdTime>
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="139D5E1C-8211-959D-02B9-BB719DE92CE2" value="false"/>
 </engineerTo>
 <nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
@@ -67,7 +67,7 @@
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="139D5E1C-8211-959D-02B9-BB719DE92CE2" value="false"/>
 </engineerTo>
 <pk>true</pk>
 <usedAttributes>

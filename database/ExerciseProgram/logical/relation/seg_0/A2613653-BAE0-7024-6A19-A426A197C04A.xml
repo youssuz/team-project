@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="assignRoutine" directorySegmentName="seg_0" id="A2613653-BAE0-7024-6A19-A426A197C04A">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 09:20:38 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<engineerTo>
+<item key="ED267803-6142-B5BE-C89A-AAF6CB644524" value="true"/>
+</engineerTo>
+<sourcePk>623E4900-EB60-260D-2736-3BD4D4077C41</sourcePk>
+<identifying>true</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>468701C6-F20A-0639-F52B-6231C08A49B8</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>58D365FD-3E72-23B6-C43E-64B8345880E2</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

@@ -5,7 +5,7 @@
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="139D5E1C-8211-959D-02B9-BB719DE92CE2" value="false"/>
 </engineerTo>
 <adequatelyNormalized>NO</adequatelyNormalized>
 <expectedVolumes>0</expectedVolumes>
@@ -22,7 +22,7 @@
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="139D5E1C-8211-959D-02B9-BB719DE92CE2" value="false"/>
 </engineerTo>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
@@ -36,7 +36,7 @@
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="139D5E1C-8211-959D-02B9-BB719DE92CE2" value="false"/>
 </engineerTo>
 <referedAttribute>3516CF5D-F6BF-10EF-B0F6-4CDF28F70D6B</referedAttribute>
 <useDomainConstraints>false</useDomainConstraints>
@@ -44,14 +44,14 @@
 <logicalDatatype>LOGDT019</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
-<Attribute name="exerciseRoutineId" id="AAF5C2F3-9BE1-6B45-E22F-B1E780EA8D69">
+<Attribute name="routineItemId" id="AAF5C2F3-9BE1-6B45-E22F-B1E780EA8D69">
 <createdBy>USER</createdBy>
 <createdTime>2026-10-24 07:19:45 UTC</createdTime>
 <generatorID>C0A0164F-5F93-F594-BB27-4A0089C10ECC</generatorID>
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="139D5E1C-8211-959D-02B9-BB719DE92CE2" value="false"/>
 </engineerTo>
 <referedAttribute>FCF8AE85-FABC-3368-9E10-F3C38252E32D</referedAttribute>
 <useDomainConstraints>false</useDomainConstraints>
@@ -65,7 +65,7 @@
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="139D5E1C-8211-959D-02B9-BB719DE92CE2" value="false"/>
 </engineerTo>
 <nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
@@ -79,7 +79,7 @@
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="139D5E1C-8211-959D-02B9-BB719DE92CE2" value="false"/>
 </engineerTo>
 <nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
@@ -95,7 +95,7 @@
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="139D5E1C-8211-959D-02B9-BB719DE92CE2" value="false"/>
 </engineerTo>
 <pk>true</pk>
 <usedAttributes>

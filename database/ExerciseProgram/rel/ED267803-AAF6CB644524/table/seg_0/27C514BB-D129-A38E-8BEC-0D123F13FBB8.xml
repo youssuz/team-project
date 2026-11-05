@@ -1,0 +1,141 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="27C514BB-D129-A38E-8BEC-0D123F13FBB8" name="ExerciseRecord">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>127D0BF4-4C99-FDA1-606B-86DA56034455</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="exerciseRecordId" id="8912EFCE-B114-78DB-90E3-E589B4B7E927">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>3516CF5D-F6BF-10EF-B0F6-4CDF28F70D6B</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="routineType" id="C934FE25-1758-6600-C25B-4945D55A7DB0">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>910FB91C-A7B8-3E49-9F13-77E0B771088E</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>5</dataTypeSize>
+<ownDataTypeParameters>5,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="exerciseDate" id="DFB3ED59-B98E-D6F4-DEA8-17205503FC60">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>6BECA038-A85E-1F9F-CB4F-131D9F0FF754</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<defaultValue>SYSDATE</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<defaultOntNull>true</defaultOntNull>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="duration" id="1CF354E7-796C-E4D0-B9FD-57DD0A6E185F">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>A998D1A8-2DC1-579F-84FA-E71C5A10C18F</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>5</dataTypePrecision>
+<dataTypeScale>1</dataTypeScale>
+<ownDataTypeParameters>,5,1</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="amount" id="DB88F773-0934-ECEB-12C8-D75F0AE2CFBC">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>56FFF58F-D485-059A-9968-25B44BFCA92E</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>100</dataTypePrecision>
+<ownDataTypeParameters>,100,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="memo" id="EBDDB637-3071-6FDA-CE62-48A7EF1FD3AF">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>80FC24D9-FA3E-AF1B-C3A1-3FCB6FEB8452</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>500</dataTypeSize>
+<ownDataTypeParameters>500,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="userId" id="6A48B495-ACEA-A732-4F09-A9BC185E3088">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>F415CBBF-BA19-E98D-6872-6CB6496E8C0D</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>40</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="CE1C064D-C456-335F-9C3D-524D576EA77F" referredColumn="F2349504-A5C9-9837-A7F6-7F6A4694EEF9"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="105B1D96-B7C8-4B39-A29D-10E888FA1B0F" name="ExerciseRecord_PK">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>F415CAA2-1E0B-C973-B78B-030FF2241EBA</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="8912EFCE-B114-78DB-90E3-E589B4B7E927"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="831F30B4-4478-53C0-050B-9EE369A39D07" name="ExerciseRecord__IDX">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:43:36 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="6A48B495-ACEA-A732-4F09-A9BC185E3088"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="64006E66-6402-5486-1F1A-BB2F8D252BA0" name="ExerciseRecord_Account_FK">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>88C85465-B034-F862-06DB-7772746F2941</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="6A48B495-ACEA-A732-4F09-A9BC185E3088"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

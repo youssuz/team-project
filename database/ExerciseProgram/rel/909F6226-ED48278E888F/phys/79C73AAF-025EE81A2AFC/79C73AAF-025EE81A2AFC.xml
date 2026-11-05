@@ -1,6 +1,0 @@
-<?xml version = '1.0' encoding = 'UTF-8'?>
-<StorageDesignOraclev12cR2 class="oracle.dbtools.crest.model.design.storage.oracle.v12cr2.StorageDesignOraclev12cR2" name="Oracle Database 12cR2" id="31CBC49A-A9A6-6397-AF5E-C15991915D63" siteID="79C73AAF-E1A7-E669-7DF0-025EE81A2AFC" siteName="Oracle Database 12cR2" siteType="14">
-<createdBy>DWU</createdBy>
-<createdTime>2026-10-26 10:34:29 UTC</createdTime>
-<ownerDesignName>ExerciseProgram</ownerDesignName>
-</StorageDesignOraclev12cR2>

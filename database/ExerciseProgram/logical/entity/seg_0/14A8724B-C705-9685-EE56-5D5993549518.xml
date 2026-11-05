@@ -5,7 +5,7 @@
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="ED267803-6142-B5BE-C89A-AAF6CB644524" value="false"/>
 </engineerTo>
 <adequatelyNormalized>NO</adequatelyNormalized>
 <expectedVolumes>0</expectedVolumes>
@@ -22,7 +22,7 @@
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="ED267803-6142-B5BE-C89A-AAF6CB644524" value="false"/>
 </engineerTo>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
@@ -35,7 +35,7 @@
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="ED267803-6142-B5BE-C89A-AAF6CB644524" value="false"/>
 </engineerTo>
 <nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
@@ -49,7 +49,7 @@
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="ED267803-6142-B5BE-C89A-AAF6CB644524" value="false"/>
 </engineerTo>
 <nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
@@ -57,13 +57,13 @@
 <logicalDatatype>LOGDT007</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
-<Attribute name="notes" id="77EC41AB-3A54-285A-5995-062941B7EFDD">
+<Attribute name="note" id="77EC41AB-3A54-285A-5995-062941B7EFDD">
 <createdBy>USER</createdBy>
 <createdTime>2026-10-24 04:18:40 UTC</createdTime>
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="ED267803-6142-B5BE-C89A-AAF6CB644524" value="false"/>
 </engineerTo>
 <nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
@@ -71,19 +71,18 @@
 <logicalDatatype>LOGDT024</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
-<Attribute name="personalTrainingId" id="31EE3E97-D187-E432-E764-7594FDB7C1E5">
+<Attribute name="userId" id="1992E9EE-0B1F-6770-F223-69A54FB2CB4C">
 <createdBy>USER</createdBy>
-<createdTime>2026-10-24 06:20:31 UTC</createdTime>
-<generatorID>0DA5C699-F022-8067-41CE-C8C78C99FA6B</generatorID>
+<createdTime>2026-11-03 09:06:02 UTC</createdTime>
+<generatorID>6ACD19EE-A847-3C51-C3CB-174A9CEBA3FE</generatorID>
 <ownerDesignName>ExerciseProgram</ownerDesignName>
-<shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="ED267803-6142-B5BE-C89A-AAF6CB644524" value="true"/>
 </engineerTo>
-<referedAttribute>356B7659-17FA-A7C1-CCEB-EC65A1EE2FA4</referedAttribute>
+<referedAttribute>B2BFB592-8AAB-51A4-8049-B63E436A0E68</referedAttribute>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
+<logicalDatatype>LOGDT024</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 </attributes>
@@ -94,7 +93,7 @@
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="ED267803-6142-B5BE-C89A-AAF6CB644524" value="false"/>
 </engineerTo>
 <pk>true</pk>
 <usedAttributes>

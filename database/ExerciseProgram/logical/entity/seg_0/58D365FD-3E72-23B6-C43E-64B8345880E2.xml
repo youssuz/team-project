@@ -1,0 +1,106 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="58D365FD-3E72-23B6-C43E-64B8345880E2" name="RoutineItemPlan">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 09:16:07 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="ED267803-6142-B5BE-C89A-AAF6CB644524" value="false"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="routineItemId" id="FE1FFCDE-CAEA-99EA-2545-B6628C73843E">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 09:20:38 UTC</createdTime>
+<generatorID>A2613653-BAE0-7024-6A19-A426A197C04A</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<engineerTo>
+<item key="ED267803-6142-B5BE-C89A-AAF6CB644524" value="true"/>
+</engineerTo>
+<referedAttribute>FCF8AE85-FABC-3368-9E10-F3C38252E32D</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="targetWeight" id="D8357E8B-9DEA-04EF-D398-D0A6396FA7B5">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 09:16:47 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="ED267803-6142-B5BE-C89A-AAF6CB644524" value="false"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="targetReps" id="37D380FA-CCB7-3EB0-5A31-80B8F5591BFA">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 09:17:02 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="ED267803-6142-B5BE-C89A-AAF6CB644524" value="false"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="targetSets" id="EE6CF78A-3E1C-699C-B362-A088A648D777">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 09:17:05 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="ED267803-6142-B5BE-C89A-AAF6CB644524" value="false"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="personalTrainingId" id="A7D87F09-7CE0-B1B0-F3F2-2CFA0DD8DD50">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 09:26:40 UTC</createdTime>
+<generatorID>AA00EA58-23A6-C088-CBBA-DD403098E71A</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<engineerTo>
+<item key="ED267803-6142-B5BE-C89A-AAF6CB644524" value="true"/>
+</engineerTo>
+<referedAttribute>356B7659-17FA-A7C1-CCEB-EC65A1EE2FA4</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="69076B05-AFE0-20F0-0538-07268398D802" name="RoutinePlan PK">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 09:20:38 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="ED267803-6142-B5BE-C89A-AAF6CB644524" value="false"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>FE1FFCDE-CAEA-99EA-2545-B6628C73843E</attributeRef>
+<attributeRef>A7D87F09-7CE0-B1B0-F3F2-2CFA0DD8DD50</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

@@ -1,11 +1,11 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="exercise_log" directorySegmentName="seg_0" id="C0A0164F-5F93-F594-BB27-4A0089C10ECC">
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="exerciseLog_detail" directorySegmentName="seg_0" id="C0A0164F-5F93-F594-BB27-4A0089C10ECC">
 <createdBy>USER</createdBy>
 <createdTime>2026-10-24 07:16:37 UTC</createdTime>
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
-<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="false"/>
+<item key="139D5E1C-8211-959D-02B9-BB719DE92CE2" value="false"/>
 </engineerTo>
 <sourcePk>623E4900-EB60-260D-2736-3BD4D4077C41</sourcePk>
 <identifying>true</identifying>
