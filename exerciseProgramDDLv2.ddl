@@ -5,10 +5,10 @@
 
 
 
-DROP VIEW "membershipDetail" CASCADE CONSTRAINTS 
+DROP VIEW "MembershipDetail" CASCADE CONSTRAINTS 
 ;
 
-DROP VIEW "routineDetail" CASCADE CONSTRAINTS 
+DROP VIEW "RoutineDetail" CASCADE CONSTRAINTS 
 ;
 
 DROP TABLE "Account" CASCADE CONSTRAINTS;
@@ -45,7 +45,7 @@ DROP SEQUENCE "comm_seq";
 
 -- predefined type, no DDL - "XMLTYPE"
 
-CREATE SEQUENCE "comm_seq" START WITH 0000 INCREMENT BY 1;
+CREATE SEQUENCE "comm_seq" START WITH 1 INCREMENT BY 1;
 
 CREATE TABLE "Account" (
     "userId"   VARCHAR2(40) NOT NULL,
@@ -127,7 +127,7 @@ CREATE TABLE "ExerciseRecord" (
     "routineType"      VARCHAR2(5),
     "exerciseDate"     DATE DEFAULT ON NULL sysdate,
     "duration"         NUMBER(5, 1),
-    "amount"           NUMBER(100),
+    "amount"           VARCHAR2(100),
     "memo"             VARCHAR2(500),
     "userId"           VARCHAR2(40) NOT NULL
 )
@@ -374,52 +374,53 @@ ALTER TABLE "Trainer"
             REFERENCES "Account" ( "userId" )
             NOT DEFERRABLE;
 
-CREATE OR REPLACE VIEW "membershipDetail" ( "personaltrainingid", "dayoftheweek", "trainingtime", "note", "status", "trainerId", "trainerName", "trainerPhone", "memberId", "memberName", "memberPhone", "memberHeight" ) AS
+CREATE OR REPLACE VIEW "MembershipDetail" ( "personalTrainingId", "dayOfTheWeek", "trainingTime", "note", "status", "trainerId", "trainerName", "trainerPhone", "memberId", "memberName", "memberPhone", "memberHeight" ) AS
 SELECT
-    personaltraining.personaltrainingid,
-    personaltraining.dayoftheweek,
-    personaltraining.trainingtime,
-    personaltraining.note,
+    pt."personalTrainingId",
+    pt."dayOfTheWeek",
+    pt."trainingTime",
+    pt."note",
     CASE
-        WHEN sysdate BETWEEN personaltraining.membershipstartdate AND personaltraining.membershipenddate THEN
+        WHEN sysdate BETWEEN pt."membershipStartDate" AND pt."membershipEndDate" THEN
             'ACTIVE'
         ELSE
             'EXPIRED'
     END       AS "status",
-    ta.userid AS "trainerId",
-    ta.name   AS "trainerName",
-    ta.phone  AS "trainerPhone",
-    ma.userid AS "memberId",
-    ma.name   AS "memberName",
-    ma.phone  AS "memberPhone",
-    ma.height AS "memberHeight"
+    ta."userId" AS "trainerId",
+    ta."name"   AS "trainerName",
+    ta."phone"  AS "trainerPhone",
+    ma."userId" AS "memberId",
+    ma."name"   AS "memberName",
+    ma."phone"  AS "memberPhone",
+    ma."height" AS "memberHeight"
 FROM
-         personaltraining
-    INNER JOIN account ta ON ta.userid = personaltraining.trainerid
-    INNER JOIN account ma ON ma.userid = personaltraining.memberid 
+         "PersonalTraining" pt
+    INNER JOIN "Account" ta ON ta."userId" = pt."trainerId"
+    INNER JOIN "Account" ma ON ma."userId" = pt."memberId"
 ;
 
-CREATE OR REPLACE VIEW "routineDetail" ( "routineid", "routinename", "createddate", "note", "creatorid", "sequence", "exerciseName", "bodypartName", "targetweight", "targetreps", "targetsets", "memberid" ) AS
+CREATE OR REPLACE VIEW "RoutineDetail" ( "routineId", "routineName", "createdDate", "note", "creatorId", "sequence", "exerciseName", "bodypartName", "targetWeight", "targetReps", "targetSets", "memberId" ) AS
 SELECT
-    routine.routineid,
-    routine.routinename,
-    routine.createddate,
-    routine.note,
-    routine.creatorid,
-    routineitem.sequence,
-    exercise.ename AS "exerciseName",
-    bodypart.name  AS "bodypartName",
-    routineitemplan.targetweight,
-    routineitemplan.targetreps,
-    routineitemplan.targetsets,
-    personaltraining.memberid
+    r."routineId",
+    r."routineName",
+    r."createdDate",
+    r."note",
+    r."creatorId",
+    ri."sequence",
+    e."eName" AS "exerciseName",
+    bp."name"  AS "bodypartName",
+    rip."targetWeight",
+    rip."targetReps",
+    rip."targetSets",
+    pt."memberId"
 FROM
-         routine
-    INNER JOIN routineitem ON routine.routineid = routineitem.routineid
-    INNER JOIN routineitemplan ON routineitem.routineitemid = routineitemplan.routineitemid
-    INNER JOIN personaltraining ON personaltraining.personaltrainingid = routineitemplan.personaltrainingid
-    INNER JOIN exercise ON exercise.exerciseid = routineitem.exerciseid,
-    bodypart 
+         "Routine" r
+    INNER JOIN "RoutineItem" ri ON r."routineId" = ri."routineId"
+    INNER JOIN "RoutineItemPlan" rip ON ri."routineItemId" = rip."routineItemId"
+    INNER JOIN "PersonalTraining" pt ON pt."personalTrainingId" = rip."personalTrainingId"
+    INNER JOIN "Exercise" e ON e."exerciseId" = ri."exerciseId"
+    INNER JOIN "ExerciseTarget" et ON e."exerciseId" = et."exerciseId"
+    INNER JOIN "BodyPart" bp ON bp."bodyPartId" = et."bodyPartId"
 ;
 
 

@@ -40,7 +40,7 @@
 </OView>
 <OView class="oracle.dbtools.crest.swingui.relational.TVView" oid="7DD18956-D9A6-24CC-4AEE-05E89CDD64FB" otype="View" vid="BECC19C4-603F-6813-DF92-05EEEDC49EAE">
 <hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
-<bounds x="1069" y="493" width="266" height="286"/>
+<bounds x="1069" y="493" width="266" height="302"/>
 </OView>
 <OView class="oracle.dbtools.crest.swingui.relational.TVTable" oid="8FCA3524-BC79-A951-3B1B-B0B4B89093D3" otype="Table" vid="32C78EB5-1AE1-5940-7EE3-B00D2CC02AAD">
 <hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
