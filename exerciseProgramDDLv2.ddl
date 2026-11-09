@@ -10,6 +10,7 @@ DROP VIEW "MembershipDetail" CASCADE CONSTRAINTS
 
 DROP VIEW "RoutineDetail" CASCADE CONSTRAINTS 
 ;
+DROP VIEW "RoutineItemDetail" CASCADE CONSTRAINTS;
 
 DROP TABLE "Account" CASCADE CONSTRAINTS;
 
@@ -54,7 +55,7 @@ CREATE TABLE "Account" (
     "email"    VARCHAR2(255) NOT NULL,
     "phone"    VARCHAR2(20) NOT NULL,
     "role"     VARCHAR2(20) NOT NULL,
-    "height"   NUMBER(5, 2) NOT NULL
+    "height"   NUMBER(5, 2)
 )
 LOGGING;
 
@@ -399,31 +400,43 @@ FROM
     INNER JOIN "Account" ma ON ma."userId" = pt."memberId"
 ;
 
-CREATE OR REPLACE VIEW "RoutineDetail" ( "routineId", "routineName", "createdDate", "note", "creatorId", "sequence", "exerciseName", "bodypartName", "targetWeight", "targetReps", "targetSets", "memberId" ) AS
-SELECT
-    r."routineId",
-    r."routineName",
-    r."createdDate",
-    r."note",
-    r."creatorId",
-    ri."sequence",
-    e."eName" AS "exerciseName",
-    bp."name"  AS "bodypartName",
-    rip."targetWeight",
-    rip."targetReps",
-    rip."targetSets",
-    pt."memberId"
-FROM
-         "Routine" r
-    INNER JOIN "RoutineItem" ri ON r."routineId" = ri."routineId"
-    INNER JOIN "RoutineItemPlan" rip ON ri."routineItemId" = rip."routineItemId"
-    INNER JOIN "PersonalTraining" pt ON pt."personalTrainingId" = rip."personalTrainingId"
-    INNER JOIN "Exercise" e ON e."exerciseId" = ri."exerciseId"
-    INNER JOIN "ExerciseTarget" et ON e."exerciseId" = et."exerciseId"
-    INNER JOIN "BodyPart" bp ON bp."bodyPartId" = et."bodyPartId"
-;
-
-
+CREATE OR REPLACE VIEW "RoutineDetail" ("routineId", "routineName", "createdDate", "note", 
+    "creatorId", "personalTrainingId", "memberId"
+) AS
+    SELECT
+        r."routineId",
+        r."routineName",
+        r."createdDate",
+        r."note",
+        r."creatorId",
+        pt."personalTrainingId",
+        pt."memberId"
+    FROM
+             "Routine" r
+        INNER JOIN "RoutineItem" ri ON r."routineId" = ri."routineId"
+        INNER JOIN "RoutineItemPlan" rip ON ri."routineItemId" = rip."routineItemId"
+        INNER JOIN "PersonalTraining" pt ON pt."personalTrainingId" = rip."personalTrainingId";
+        
+CREATE OR REPLACE VIEW "RoutineItemDetail" (
+    "routineId", "routineName", "routineItemId", "sequence", "eName", "targetWeight", "targetReps", "targetSets", "name"
+) AS
+    SELECT
+        r."routineId",
+        r."routineName",
+        ri."routineItemId",
+        ri."sequence",
+        e."eName",
+        rip."targetWeight",
+        rip."targetReps",
+        rip."targetSets",
+        bp."name" AS "bpName"
+    FROM
+             "Routine" r
+        INNER JOIN "RoutineItem" ri ON r."routineId" = ri."routineId"
+        INNER JOIN "RoutineItemPlan" rip ON ri."routineItemId" = rip."routineItemId"
+        INNER JOIN "Exercise" e ON e."exerciseId" = ri."exerciseId"
+        INNER JOIN "ExerciseTarget" et ON e."exerciseId" = et."exerciseId"
+        INNER JOIN "BodyPart" bp ON bp."bodyPartId" = et."bodyPartId";
 
 -- Oracle SQL Developer Data Modeler 요약 보고서: 
 -- 

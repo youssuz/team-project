@@ -11,22 +11,13 @@
     routine.createddate,
     routine.note,
     routine.creatorid,
-    routineitem.sequence,
-    routineitemplan.targetweight,
-    routineitemplan.targetreps,
-    routineitemplan.targetsets,
-    personaltraining.memberid,
-    bodypart.name,
-    exercise.ename,
-    exercise.description
+    personaltraining.personaltrainingid,
+    personaltraining.memberid
 FROM
          routine
     INNER JOIN routineitem ON routine.routineid = routineitem.routineid
     INNER JOIN routineitemplan ON routineitem.routineitemid = routineitemplan.routineitemid
-    INNER JOIN personaltraining ON personaltraining.personaltrainingid = routineitemplan.personaltrainingid
-    INNER JOIN exercise ON exercise.exerciseid = routineitem.exerciseid
-    INNER JOIN exercisetarget ON exercise.exerciseid = exercisetarget.exerciseid
-    INNER JOIN bodypart ON bodypart.bodypartid = exercisetarget.bodypartid]]></userDefinedSQL>
+    INNER JOIN personaltraining ON personaltraining.personaltrainingid = routineitemplan.personaltrainingid]]></userDefinedSQL>
 <parsed>true</parsed>
 <viewElements>
 <viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="routineid" id="AAD7C692-C031-B53C-7481-0F228DDD7814">
@@ -89,53 +80,17 @@ FROM
 <referencedColumn>13BCEF2F-A8F6-F20A-DF06-D4001BD86233</referencedColumn>
 <table>406213DC-A3C3-64A5-7E53-40D2CEEAA915</table>
 </viewElement>
-<viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="sequence" id="B3C2C94C-4DB3-E553-8BEF-33889167E76D">
+<viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="personaltrainingid" id="2C9162E1-16EF-AD63-81BB-12877841FB12">
 <createdBy>USER</createdBy>
-<createdTime>2026-11-03 13:10:48 UTC</createdTime>
+<createdTime>2026-11-08 18:11:45 UTC</createdTime>
 <ownerDesignName>ExerciseProgram</ownerDesignName>
 <nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
-<dataType>NUMBER (2)</dataType>
-<headerAlias>sequence</headerAlias>
+<dataType>NUMBER (10)</dataType>
+<headerAlias>personaltrainingid</headerAlias>
 <reference>false</reference>
-<referencedColumn>4A9F5A84-EFBE-2F7B-10CB-3F2E41C10E04</referencedColumn>
-<table>8FCA3524-BC79-A951-3B1B-B0B4B89093D3</table>
-</viewElement>
-<viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="targetweight" id="5543806B-6C1C-23AC-119D-ED204114BF5F">
-<createdBy>USER</createdBy>
-<createdTime>2026-11-03 13:10:48 UTC</createdTime>
-<ownerDesignName>ExerciseProgram</ownerDesignName>
-<nullsAllowed>true</nullsAllowed>
-<useDomainConstraints>false</useDomainConstraints>
-<dataType>NUMBER (4,1)</dataType>
-<headerAlias>targetweight</headerAlias>
-<reference>false</reference>
-<referencedColumn>AD8B948A-EA92-9793-3E4D-076357B457F5</referencedColumn>
-<table>A123ABF4-8243-1DB7-5A62-37511EB9143C</table>
-</viewElement>
-<viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="targetreps" id="24B2E581-BD58-AE6E-A4B2-334600A4C1BE">
-<createdBy>USER</createdBy>
-<createdTime>2026-11-03 13:10:48 UTC</createdTime>
-<ownerDesignName>ExerciseProgram</ownerDesignName>
-<nullsAllowed>true</nullsAllowed>
-<useDomainConstraints>false</useDomainConstraints>
-<dataType>NUMBER (3)</dataType>
-<headerAlias>targetreps</headerAlias>
-<reference>false</reference>
-<referencedColumn>163A1FC3-648B-48F6-B8F9-5A188B68E718</referencedColumn>
-<table>A123ABF4-8243-1DB7-5A62-37511EB9143C</table>
-</viewElement>
-<viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="targetsets" id="5CCA78F9-EE8F-C2E2-5959-2D1E56EBB13D">
-<createdBy>USER</createdBy>
-<createdTime>2026-11-03 13:10:48 UTC</createdTime>
-<ownerDesignName>ExerciseProgram</ownerDesignName>
-<nullsAllowed>true</nullsAllowed>
-<useDomainConstraints>false</useDomainConstraints>
-<dataType>NUMBER (2)</dataType>
-<headerAlias>targetsets</headerAlias>
-<reference>false</reference>
-<referencedColumn>B0B5ADDB-E865-E14E-FD3C-B2123CEA404F</referencedColumn>
-<table>A123ABF4-8243-1DB7-5A62-37511EB9143C</table>
+<referencedColumn>EA675A95-F468-A5C2-6690-FE136FBE365F</referencedColumn>
+<table>D6D4082E-C675-7BCC-2944-8ACF24F3FD06</table>
 </viewElement>
 <viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="memberid" id="776A5B3B-FE2B-FD5B-D59D-83CA4171A49B">
 <createdBy>USER</createdBy>
@@ -148,42 +103,6 @@ FROM
 <reference>false</reference>
 <referencedColumn>106F7BEE-3B2B-922B-85FA-39FAB832CCAE</referencedColumn>
 <table>D6D4082E-C675-7BCC-2944-8ACF24F3FD06</table>
-</viewElement>
-<viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="name" id="58DE160A-53A5-A4BB-A64D-B8825D6C6A70">
-<createdBy>USER</createdBy>
-<createdTime>2026-11-05 17:10:17 UTC</createdTime>
-<ownerDesignName>ExerciseProgram</ownerDesignName>
-<nullsAllowed>true</nullsAllowed>
-<useDomainConstraints>false</useDomainConstraints>
-<dataType>VARCHAR2 (30)</dataType>
-<headerAlias>name</headerAlias>
-<reference>false</reference>
-<referencedColumn>2A6D55F2-08E8-23BD-4A42-015A4BBEC2E4</referencedColumn>
-<table>9F87552F-D0D8-FED9-8018-695E2A44387E</table>
-</viewElement>
-<viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="ename" id="CE44B126-D532-98B9-10C2-29FAD187CA03">
-<createdBy>USER</createdBy>
-<createdTime>2026-11-05 17:10:17 UTC</createdTime>
-<ownerDesignName>ExerciseProgram</ownerDesignName>
-<nullsAllowed>true</nullsAllowed>
-<useDomainConstraints>false</useDomainConstraints>
-<dataType>VARCHAR2 (50)</dataType>
-<headerAlias>ename</headerAlias>
-<reference>false</reference>
-<referencedColumn>1D6D3F94-5ACF-850A-65D5-7A71372D8ECC</referencedColumn>
-<table>6C60BDD2-1696-545C-356A-B6D898C4F89D</table>
-</viewElement>
-<viewElement class="oracle.dbtools.crest.model.design.relational.ColumnView" name="description" id="39702B4C-8194-8C38-BD9E-C607EDC418A4">
-<createdBy>USER</createdBy>
-<createdTime>2026-11-05 17:10:17 UTC</createdTime>
-<ownerDesignName>ExerciseProgram</ownerDesignName>
-<nullsAllowed>true</nullsAllowed>
-<useDomainConstraints>false</useDomainConstraints>
-<dataType>VARCHAR2 (500)</dataType>
-<headerAlias>description</headerAlias>
-<reference>false</reference>
-<referencedColumn>EEB00D29-EACF-46E7-820B-1703E43F95A8</referencedColumn>
-<table>6C60BDD2-1696-545C-356A-B6D898C4F89D</table>
 </viewElement>
 </viewElements>
 <usedObjects>
@@ -202,18 +121,6 @@ FROM
 <UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="D6D4082E-C675-7BCC-2944-8ACF24F3FD06">
 <container>true</container>
 <tableName>PersonalTraining</tableName>
-</UsedObject>
-<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="6C60BDD2-1696-545C-356A-B6D898C4F89D">
-<container>true</container>
-<tableName>Exercise</tableName>
-</UsedObject>
-<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="0D7457D8-82F2-C8DD-06A5-F78CD65812D0">
-<container>true</container>
-<tableName>ExerciseTarget</tableName>
-</UsedObject>
-<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="9F87552F-D0D8-FED9-8018-695E2A44387E">
-<container>true</container>
-<tableName>BodyPart</tableName>
 </UsedObject>
 <UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="B9A7B901-F38A-E7E9-E948-BFB6BE3566C4">
 <columnName>routineId</columnName>
@@ -235,57 +142,13 @@ FROM
 <columnName>creatorId</columnName>
 <tableName>Routine</tableName>
 </UsedObject>
-<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="4A9F5A84-EFBE-2F7B-10CB-3F2E41C10E04">
-<columnName>sequence</columnName>
-<tableName>RoutineItem</tableName>
-</UsedObject>
-<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="AD8B948A-EA92-9793-3E4D-076357B457F5">
-<columnName>targetWeight</columnName>
-<tableName>RoutineItemPlan</tableName>
-</UsedObject>
-<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="163A1FC3-648B-48F6-B8F9-5A188B68E718">
-<columnName>targetReps</columnName>
-<tableName>RoutineItemPlan</tableName>
-</UsedObject>
-<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="B0B5ADDB-E865-E14E-FD3C-B2123CEA404F">
-<columnName>targetSets</columnName>
-<tableName>RoutineItemPlan</tableName>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="EA675A95-F468-A5C2-6690-FE136FBE365F">
+<columnName>personalTrainingId</columnName>
+<tableName>PersonalTraining</tableName>
 </UsedObject>
 <UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="106F7BEE-3B2B-922B-85FA-39FAB832CCAE">
 <columnName>memberId</columnName>
 <tableName>PersonalTraining</tableName>
-</UsedObject>
-<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="2A6D55F2-08E8-23BD-4A42-015A4BBEC2E4">
-<columnName>name</columnName>
-<tableName>BodyPart</tableName>
-</UsedObject>
-<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="1D6D3F94-5ACF-850A-65D5-7A71372D8ECC">
-<columnName>eName</columnName>
-<tableName>Exercise</tableName>
-</UsedObject>
-<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="EEB00D29-EACF-46E7-820B-1703E43F95A8">
-<columnName>description</columnName>
-<tableName>Exercise</tableName>
-</UsedObject>
-<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="91DB3509-2C5B-84FD-A530-E743D196FEC5">
-<columnName>exerciseId</columnName>
-<tableName>RoutineItem</tableName>
-</UsedObject>
-<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="28A15837-81FF-C97C-E1E8-EB4161562D48">
-<columnName>routineItemId</columnName>
-<tableName>RoutineItemPlan</tableName>
-</UsedObject>
-<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="4D8434DD-5303-E4CE-8EE4-C6B16316EFD7">
-<columnName>bodyPartId</columnName>
-<tableName>BodyPart</tableName>
-</UsedObject>
-<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="D34420C5-76F0-0877-3B2C-CB92D684C3E1">
-<columnName>exerciseId</columnName>
-<tableName>Exercise</tableName>
-</UsedObject>
-<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="3E2C7EC7-B6CE-46BC-0EF6-EED91B917137">
-<columnName>exerciseId</columnName>
-<tableName>ExerciseTarget</tableName>
 </UsedObject>
 <UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="2506E753-0549-405A-6AF9-BCE843876336">
 <columnName>routineId</columnName>
@@ -295,13 +158,9 @@ FROM
 <columnName>routineItemId</columnName>
 <tableName>RoutineItem</tableName>
 </UsedObject>
-<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="EA675A95-F468-A5C2-6690-FE136FBE365F">
-<columnName>personalTrainingId</columnName>
-<tableName>PersonalTraining</tableName>
-</UsedObject>
-<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="9C2279F9-B97B-0E50-6247-6568B5FA9BDF">
-<columnName>bodyPartId</columnName>
-<tableName>ExerciseTarget</tableName>
+<UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="28A15837-81FF-C97C-E1E8-EB4161562D48">
+<columnName>routineItemId</columnName>
+<tableName>RoutineItemPlan</tableName>
 </UsedObject>
 <UsedObject class="oracle.dbtools.crest.swingui.editor.viewbuilder.SQLNameHelper" id="57050E4D-A598-2E62-64C9-4FD9F537E5F1">
 <columnName>personalTrainingId</columnName>

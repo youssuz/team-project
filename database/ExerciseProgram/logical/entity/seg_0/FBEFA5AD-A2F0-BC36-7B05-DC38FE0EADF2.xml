@@ -102,6 +102,7 @@
 <engineerTo>
 <item key="ED267803-6142-B5BE-C89A-AAF6CB644524" value="false"/>
 </engineerTo>
+<nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
