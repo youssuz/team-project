@@ -1,0 +1,130 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="99B4E060-F779-B55B-5E34-5ACFE0BA0DA3" name="BodyRecord">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>BE347E71-FD4F-5B3B-FB72-8224591D24F6</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="bodyRecordId" id="D584710F-B395-F5F6-D61C-69274FFEA453">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>7AA9BE5D-20F2-B154-4087-989A4C759A29</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="mesureDate" id="EE2CA9A0-3DC9-5152-3E8C-ED27BBF78733">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>E7E46415-467C-670D-B28A-0F507E8B8E88</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<defaultValue>SYSDATE</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<defaultOntNull>true</defaultOntNull>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="muscleMass" id="8EBCD137-AD69-F159-6280-361930AE2B4E">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>98B40985-487B-D78E-2DF9-2214F70E09E0</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>5</dataTypePrecision>
+<dataTypeScale>1</dataTypeScale>
+<ownDataTypeParameters>,5,1</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="bodyFatRate" id="7129F943-AE53-3179-77A9-2183F18FE7C0">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>AEECDA46-D202-2D5C-29E9-CA184D56E9C5</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>4</dataTypePrecision>
+<dataTypeScale>1</dataTypeScale>
+<ownDataTypeParameters>,4,1</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="weight" id="0BB29603-36AC-E5E2-D94D-754F4C3AAF2B">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>D47CEEC4-3E4C-19D6-A133-DDCE08029282</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>4</dataTypePrecision>
+<dataTypeScale>1</dataTypeScale>
+<ownDataTypeParameters>,4,1</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="userId" id="3257190E-462E-3731-A2CF-7DEC01B077D3">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>B5FCEE40-18BA-2996-A923-D3BFCDEF4F12</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>40</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="6DE0FF44-B0A8-FCA0-6754-0ACB4022DBF1" referredColumn="F2349504-A5C9-9837-A7F6-7F6A4694EEF9"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="EC8CEA47-1CA2-68C2-7C83-632FF47E7826" name="BodyRecord_PK">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>E9DF46BC-F5D3-5D66-4629-CD4B6E2AC5D4</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D584710F-B395-F5F6-D61C-69274FFEA453"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="392DDAB2-952C-326A-4171-E102E834B4C0" name="BodyRecord__IDX">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:43:29 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="3257190E-462E-3731-A2CF-7DEC01B077D3"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="CB37BE09-2A22-A4DB-8457-7459A10DDCE0" name="BodyRecord_Account_FK">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>5B622E5C-F0EC-6A17-10B3-4E2C5EE1526D</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="3257190E-462E-3731-A2CF-7DEC01B077D3"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

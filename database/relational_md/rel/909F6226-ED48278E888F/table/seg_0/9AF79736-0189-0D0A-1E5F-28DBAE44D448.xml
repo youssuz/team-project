@@ -1,0 +1,119 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="9AF79736-0189-0D0A-1E5F-28DBAE44D448" name="Goal">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>16CFD5B0-3328-CB22-543C-48B33C6381B1</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="goalId" id="BC14011A-D2AF-DD7E-7EC1-FE9D776DA7C3">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>448ED148-5345-C6DB-8531-8492A45CEBF8</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<defaultValue>goal_id_seq.NEXTVAL</defaultValue>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="targetWeight" id="4F294008-91B6-A5E6-352B-F8992456A02A">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>3FBFD3B7-19AA-58FD-51C5-B2794CC87B97</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>4</dataTypePrecision>
+<dataTypeScale>1</dataTypeScale>
+<ownDataTypeParameters>,4,1</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="targetBodyFat" id="D87537D8-C9A0-680B-EE1C-E81F52B8A9F9">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>6D3E0722-3F2E-4C9F-5EAB-B98A6EAD5A18</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>4</dataTypePrecision>
+<dataTypeScale>1</dataTypeScale>
+<ownDataTypeParameters>,4,1</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="startDate" id="DE40407E-3516-70AC-D7B6-1E65E9341B8F">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>E73BCF6F-6D9E-597D-2257-6910FD8A8D6D</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="endDate" id="FF767284-97E1-C1C3-72EC-A9AFCF304DC8">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>7E8C165D-70E0-17E9-D728-70172FEE468D</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Account_userId" id="B0D30A58-5DE3-44FA-F4A7-B2015B9B6FD9">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>0B96091C-0358-B01A-FC05-6EBCC4264498</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeSize>40</dataTypeSize>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="8E4526D6-2F73-9A96-1DA6-ACD2DE93156C" referredColumn="5F786915-D80F-8F05-6384-98201F93744F"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="1CF6841E-29B7-782F-E8EB-849413BEBDD7" name="Goal_PK">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>F0478E38-9A8E-8EF0-300A-E0DF32EAEC32</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="BC14011A-D2AF-DD7E-7EC1-FE9D776DA7C3"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="786D5DFC-E325-1198-9A2A-CE440C0EF097" name="Goal_Account_FK">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>12A98764-C41D-198D-05EE-FFE775CE235F</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="B0D30A58-5DE3-44FA-F4A7-B2015B9B6FD9"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

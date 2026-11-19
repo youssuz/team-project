@@ -1,0 +1,140 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="C4C49F2F-1279-2895-B1F3-185AA9A08F12" name="DietRecord">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>74BAE6F1-62BD-2F43-EFB9-98A01B628D2F</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="dietRecordId" id="A20AE9AC-8F05-5533-AE10-09DAE6454221">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>B6D40BDA-F340-80C8-FB49-86D84258099B</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="eatTime" id="A0687F9B-600E-E7E5-0D4F-84BE31E9E2C7">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>06296218-765E-2CBB-46B2-6477F2DACF37</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT014</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="mealDate" id="0F366E8E-4BC7-215B-8CFB-FE8031EAD21B">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>1E57C50D-6D87-25E7-A934-A6D39AA9CA83</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<defaultValue>SYSDATE</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<defaultOntNull>true</defaultOntNull>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="foodName" id="95F0628E-576A-7D43-E21A-C3C3EBF563CF">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>EE879688-8764-D8CC-1B1D-F23B11D6DF04</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="amount" id="9C46AA3C-3B48-EF86-71A7-D7BC21A5C450">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>92FDFF39-E5DD-95FB-5D27-D8C58D073378</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>6</dataTypePrecision>
+<dataTypeScale>1</dataTypeScale>
+<ownDataTypeParameters>,6,1</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="memo" id="F46DBDA2-3F35-FB58-1812-2FA5608C3C4D">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>09D75CFF-AD90-8711-E090-7B18AA818F29</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>500</dataTypeSize>
+<ownDataTypeParameters>500,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="userId" id="D6FFFF56-9D31-3488-B09B-F60D086A2EBA">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>9731C562-99B4-1737-42C3-D23F0B033EFB</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>40</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="59FDCB92-3498-6F8D-30BB-0761B5FE4058" referredColumn="F2349504-A5C9-9837-A7F6-7F6A4694EEF9"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="32007FE7-7532-CCE4-608E-CE1924A8DDB6" name="DietRecord_PK">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>8820179F-3B74-5F2C-632A-B492E86169B6</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="A20AE9AC-8F05-5533-AE10-09DAE6454221"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="433A299E-DE0F-B664-7F12-C4428643C47E" name="DietRecord__IDX">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:43:22 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D6FFFF56-9D31-3488-B09B-F60D086A2EBA"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="8DEF5E10-27F7-8F8B-E1B2-BDEBEEED210E" name="Dietrecord_Account_FK">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>F288DEEB-ADB4-3D43-883D-7CCEF43B29C0</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D6FFFF56-9D31-3488-B09B-F60D086A2EBA"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

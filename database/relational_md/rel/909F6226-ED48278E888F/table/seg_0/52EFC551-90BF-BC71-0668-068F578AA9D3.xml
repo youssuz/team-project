@@ -1,0 +1,67 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="52EFC551-90BF-BC71-0668-068F578AA9D3" name="PtMember">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>C9FF8832-A582-0B70-6ECA-3FE1E199BB12</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="Account_userId" id="211FCB66-1464-198D-CBF5-4C60E367B5FE">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>6BCA76D6-A8FD-84CF-9F32-785B47DF6C27</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeSize>40</dataTypeSize>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="17A38D85-6A59-A191-2F1D-3283A6ACE7F0" referredColumn="5F786915-D80F-8F05-6384-98201F93744F"/>
+</associations>
+</Column>
+<Column name="trainer" id="747DD936-832C-D2E7-D385-75A054D67403">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>8024A593-6282-20F5-5004-D997EF888C9F</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>40</dataTypeSize>
+<ownDataTypeParameters>40,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="D1CF5C72-049B-1017-C2EE-AF0718BA1577" name="PtMember_PK">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>392A3444-97B6-840B-F22A-10D722316B5D</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="211FCB66-1464-198D-CBF5-4C60E367B5FE"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="D6102893-D345-7F6B-4F1F-0801839E1DDA" name="PtMember_Account_FK">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>B50EC6BF-6695-36A4-2345-C47DAD1E9CB3</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="211FCB66-1464-198D-CBF5-4C60E367B5FE"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

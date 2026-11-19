@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<SequenceOraclev10g class="oracle.dbtools.crest.model.design.storage.oracle.v10g.SequenceOraclev10g" name="comm_seq" directorySegmentName="seg_0" id="B0EA44B4-81A6-F669-6585-EAEE6D89F7E5">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:14:13 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<incrementBy>1</incrementBy>
+<startWith>1</startWith>
+</SequenceOraclev10g>

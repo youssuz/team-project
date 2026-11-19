@@ -1,0 +1,131 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="FFE8EF6E-683D-AEFC-1A01-7881FAAB8480" name="Account">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>FBEFA5AD-A2F0-BC36-7B05-DC38FE0EADF2</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="userId" id="F2349504-A5C9-9837-A7F6-7F6A4694EEF9">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>B2BFB592-8AAB-51A4-8049-B63E436A0E68</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>40</dataTypeSize>
+<ownDataTypeParameters>40,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="password" id="3FE00E14-A1E4-4719-BB58-629CA59E8EEC">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>3497F256-E19F-C910-D1FD-3F09468B10C9</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255</dataTypeSize>
+<ownDataTypeParameters>255,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="name" id="9D8EF88C-5E40-C2E9-661A-70AAF86B095F">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>3F535CD7-73DD-F439-F754-D69679728984</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50</dataTypeSize>
+<ownDataTypeParameters>50,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="email" id="9B35E405-123B-04EE-1363-AAE5D8AC0B90">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>1619C456-9DEB-367C-8E83-460EE21E45E8</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255</dataTypeSize>
+<ownDataTypeParameters>255,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="phone" id="EEAFEDA3-E132-3DE9-0360-F45703376063">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>FAE1A5F9-3FE7-E459-E997-809D8D3683FB</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="role" id="1C7D10F0-5125-623D-2374-BAFED3243A87">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>650E70C9-C806-D35C-DBD8-427E4755E91A</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="height" id="84EE09CF-682E-1664-309C-5DB0EE74725D">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>DA9B2A77-E978-F748-D1A0-B9E208FF1130</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>5</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,5,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="037390A1-5B32-01A8-BC24-7059E70ADDF5" name="Account_PK">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:09 UTC</createdTime>
+<generatorID>7228FBE2-0067-B8E3-0BF9-0BB77B29022C</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="F2349504-A5C9-9837-A7F6-7F6A4694EEF9"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="29C11A07-54C8-FE31-B6FB-CC09A8639C6A" name="Account_UQ_email">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:44:44 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="9B35E405-123B-04EE-1363-AAE5D8AC0B90"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="6AF6211F-D225-756D-F108-B6AE0217CF4F" name="Account_UQ_phone">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:52:00 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="EEAFEDA3-E132-3DE9-0360-F45703376063"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

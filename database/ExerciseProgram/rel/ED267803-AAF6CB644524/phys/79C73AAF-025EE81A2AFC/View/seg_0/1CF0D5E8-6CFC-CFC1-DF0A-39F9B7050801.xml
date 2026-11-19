@@ -1,0 +1,6 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableViewProxyOraclev10g class="oracle.dbtools.crest.model.design.storage.oracle.v10g.TableViewProxyOraclev10g" name="RoutineItemDetail" directorySegmentName="seg_0" id="1CF0D5E8-6CFC-CFC1-DF0A-39F9B7050801">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-08 18:03:21 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</TableViewProxyOraclev10g>
