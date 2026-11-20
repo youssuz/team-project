@@ -20,7 +20,7 @@ public class JDBCUtil {
 	{
 		InputStream input = null;
 		try {
-			input = getClass().getResourceAsStream("/dbinfo.properties");
+		    input = getClass().getResourceAsStream("/jdbc/dbinfo.properties");
 			prop.load(input);			// load the properties file
 		} catch (IOException ex) {
 			ex.printStackTrace();
@@ -76,7 +76,8 @@ public class JDBCUtil {
 
 	// sql 변수 setter
 	public void setSql(String sql) {
-		this.sql = sql;
+		this.sql = sql; 
+		this.parameters = null;
 	}
 
 	// Object[] 변수 setter

@@ -5,6 +5,7 @@
   <artifactId>PTManager</artifactId>
   <version>0.0.1-SNAPSHOT</version>
   <name>PT Manager System</name>
+  <packaging>war</packaging>
   <properties>
    		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<java.version>21</java.version>
