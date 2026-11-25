@@ -80,7 +80,7 @@ ALTER TABLE bodypart ADD CONSTRAINT bodypart_pk PRIMARY KEY ( bodypartid );
 
 CREATE TABLE bodyrecord (
     bodyrecordid   NUMBER(10) NOT NULL,
-    mesuredate     DATE DEFAULT ON NULL sysdate,
+    measuredate     DATE DEFAULT ON NULL sysdate,
     musclemass     NUMBER(5, 1),
     bodyfatrate    NUMBER(4, 1),
     weight         NUMBER(4, 1),

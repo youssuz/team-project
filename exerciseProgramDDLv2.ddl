@@ -77,7 +77,7 @@ ALTER TABLE "BodyPart" ADD CONSTRAINT "BodyPart_UQ_name" UNIQUE ( "name" );
 
 CREATE TABLE "BodyRecord" (
     "bodyRecordId" NUMBER(10) NOT NULL,
-    "mesureDate"   DATE DEFAULT ON NULL sysdate,
+    "measureDate"   DATE DEFAULT ON NULL sysdate,
     "muscleMass"   NUMBER(5, 1),
     "bodyFatRate"  NUMBER(4, 1),
     "weight"       NUMBER(4, 1),

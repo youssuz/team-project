@@ -22,7 +22,7 @@ public class BodyRecordDAO {
 		jdbcUtil = new JDBCUtil(); // JDBCUtil 객체 생성
 	}
 
-	private static final String DATE_NAME = "mesureDate";            // DDL 오타있어서 날짜 따로 빼둠
+	private static final String DATE_NAME = "measureDate";
 	private static final String DATE_COL = "\"" + DATE_NAME + "\""; 
 	private static final String COLUMNS = "\"bodyRecordId\", \"userId\", " + DATE_COL + ", \"weight\", \"muscleMass\", \"bodyFatRate\" ";
 
