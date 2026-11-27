@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration
+  PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+	<settings>
+		<setting name="logImpl" value="SLF4J" />
+	</settings>
+	<typeAliases>
+		<typeAlias type="service.dto.RoutineDTO" alias="RoutineDTO"/>
+		<typeAlias type="service.dto.RoutineItemDTO" alias="RoutineItemDTO"/>
+		<typeAlias type="service.dto.RoutinePlanDTO" alias="RoutinePlanDTO"/>
+		<typeAlias type="service.dto.PtContractDTO" alias="PtContractDTO"/>
+	</typeAliases>
+	<environments default="development">
+		<environment id="development">
+			<transactionManager type="JDBC" />
+			<dataSource type="POOLED">
+				<property name="driver" value="oracle.jdbc.driver.OracleDriver" />
+				<property name="url" value="jdbc:oracle:thin:@dblab.dongduk.ac.kr:1521/orclpdb" />
+				<property name="username" value="dbp260101" />
+				<property name="password" value="24913" />
+			</dataSource>
+		</environment>
+	</environments>
+	<mappers>
+		<mapper resource="mybatis/mapper/RoutineMapper.xml" />
+		<mapper resource="mybatis/mapper/PtContractMapper.xml" />
+	</mappers>
+</configuration>
