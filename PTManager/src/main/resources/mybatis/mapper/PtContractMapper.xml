@@ -28,4 +28,10 @@
 			</choose>
 		</where>
 	</select>
+	
+	<select id="countPtRelation" resultType="int">
+		SELECT COUNT(*) 
+		FROM "PersonalTraining" 
+		WHERE "trainerId" = #{trainerId} AND "memberId" = #{memberId}
+	</select>
 </mapper>

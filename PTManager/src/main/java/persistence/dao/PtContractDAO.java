@@ -1,130 +1,60 @@
 package persistence.dao;
+import java.io.IOException;
+import java.io.InputStream;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.apache.ibatis.io.Resources;
+import org.apache.ibatis.session.SqlSession;
+import org.apache.ibatis.session.SqlSessionFactory;
+import org.apache.ibatis.session.SqlSessionFactoryBuilder;
+
 import service.dto.PtContractDTO;
-import persistence.util.JDBCUtil;
+import persistence.mybatis.PtContractMapper;
 
 public class PtContractDAO {
-    private JDBCUtil jdbcUtil = null;   // JDBCUtil 필드 선언
     
-    public PtContractDAO() {               // 생성자 
-        jdbcUtil = new JDBCUtil();      // JDBCUtil 객체 생성
+    private SqlSessionFactory sqlSessionFactory = createSqlSessionFactory();
+    
+    private SqlSessionFactory createSqlSessionFactory() {
+        String resource = "mybatis/config/mybatis-config.xml"; 
+        InputStream inputStream;
+        try {
+            inputStream = Resources.getResourceAsStream(resource);
+        } catch (IOException e) {
+            throw new IllegalArgumentException(e);
+        }
+        return new SqlSessionFactoryBuilder().build(inputStream);
     }
-    /* pt 정보 */
+
     public PtContractDTO findPtContractById(int ptContractId) {
-    	StringBuffer query = new StringBuffer();
-        query.append("SELECT \"personalTrainingId\" AS \"ptContractId\", \"dayOfTheWeek\", \"trainingAt\", \"note\", \"status\", ");
-        query.append("\"tName\", \"tPhone\", \"mName\", \"mPhone\" ");
-        query.append("FROM \"PtContractDetail\" ");
-        query.append("WHERE \"personalTrainingId\" = ?");
-        
-     // jdbcUtil.setSqlAndParameters(...);       // JDBCUtil에 질의문과 파라미터 설정   
-        jdbcUtil.setSqlAndParameters(query.toString(), new Object[] {ptContractId});
+        SqlSession sqlSession = sqlSessionFactory.openSession();
         
         try {
-            ResultSet rs = jdbcUtil.executeQuery();
-//            if (!rs.next())
-//				해당 ptContract가 테이블에 존재하지 않습니다.
-            PtContractDTO pt = new PtContractDTO();
-            // 검색 결과 존재
-            if (rs.next()) {
-            	pt.setPtContractId(rs.getInt("ptContractId"));
-            	pt.setDayOfTheWeek(rs.getString("dayOfTheWeek"));
-            	pt.setTrainingAt(rs.getTimestamp("trainingAt").toLocalDateTime());
-            	pt.setNote(rs.getString("note"));
-            	pt.setStatus(rs.getString("status"));
-            	pt.setTName(rs.getString("tName"));
-            	pt.setTPhone(rs.getString("tPhone"));
-            	pt.setMName(rs.getString("mName"));
-            	pt.setMPhone(rs.getString("mPhone"));
-            }
-            	
-            return pt;
-        } catch (Exception ex) {
-            ex.printStackTrace();
-        } finally {
-            jdbcUtil.close();
-        }
-        return null;
+            // mapped statement에 parameter setting 질의 실행, 결과 객체 생성, 반환
+            return sqlSession.getMapper(PtContractMapper.class)
+                    .findPtContractById(ptContractId);
+        }finally {sqlSession.close();}
+    }
+
+    public List<PtContractDTO> getAllContractsByRole(String userId, String role) {
+        SqlSession sqlSession = sqlSessionFactory.openSession();
+        
+        try {
+            // mapped statement에 parameter setting 질의 실행, 결과 객체 생성, 반환
+            return sqlSession.getMapper(PtContractMapper.class)
+                    .getAllContractsByRole(userId, role);
+        }finally {sqlSession.close();}
     }
     
-    /* 트레이너의 pt 리스트 */
-    public List<PtContractDTO> getAllContractsByTrainer(String trainerId) {
-    	StringBuffer query = new StringBuffer();
-        query.append("SELECT \"personalTrainingId\" AS \"ptContractId\", \"dayOfTheWeek\", \"trainingAt\", \"note\", \"status\", ");
-        query.append("\"tName\", \"tPhone\", \"mName\", \"mPhone\" ");
-        query.append("FROM \"PtContractDetail\" ");
-        query.append("WHERE \"trainerId\" = ?");
-        // jdbcUtil.setSqlAndParameters(...);       // JDBCUtil에 질의문과 파라미터 설정   
-        jdbcUtil.setSqlAndParameters(query.toString(), new Object[] {trainerId});
+    public int countPtRelation(String trainerId, String memberId) {
+        SqlSession sqlSession = sqlSessionFactory.openSession();
         
         try {
-            ResultSet rs = jdbcUtil.executeQuery();
-//          if (!rs.next())
-//				해당 trainer의 ptContract가 테이블에 존재하지 않습니다.
-            List<PtContractDTO> contractList = new ArrayList<>();
-            while (rs.next()) {
-                PtContractDTO pt = new PtContractDTO();
-            	pt.setPtContractId(rs.getInt("ptContractId"));
-            	pt.setDayOfTheWeek(rs.getString("dayOfTheWeek"));
-            	pt.setTrainingAt(rs.getTimestamp("trainingAt").toLocalDateTime());
-            	pt.setNote(rs.getString("note"));
-            	pt.setStatus(rs.getString("status"));
-            	pt.setTName(rs.getString("tName"));
-            	pt.setTPhone(rs.getString("tPhone"));
-            	pt.setMName(rs.getString("mName"));
-            	pt.setMPhone(rs.getString("mPhone"));
-            	
-            	contractList.add(pt);
-            }
-
-            return contractList;
-        } catch (Exception ex) {
-            ex.printStackTrace();
-        } finally {
-            jdbcUtil.close();
-        }
-        return null;
+            int result = sqlSession.getMapper(PtContractMapper.class)
+                    .countPtRelation(trainerId, memberId);
+            return result;
+        } finally {sqlSession.close();}
     }
-    /* member의 pt 리스트 */
-    public List<PtContractDTO> getAllContractsByMember(String memberId) {
-    	StringBuffer query = new StringBuffer();
-        query.append("SELECT \"personalTrainingId\" AS \"ptContractId\", \"dayOfTheWeek\", \"trainingAt\", \"note\", \"status\", ");
-        query.append("\"tName\", \"tPhone\", \"mName\", \"mPhone\" ");
-        query.append("FROM \"PtContractDetail\" ");
-        query.append("WHERE \"memberId\" = ?");
-        // jdbcUtil.setSqlAndParameters(...);       // JDBCUtil에 질의문과 파라미터 설정   
-        jdbcUtil.setSqlAndParameters(query.toString(), new Object[] {memberId});
-        
-        try {
-            ResultSet rs = jdbcUtil.executeQuery();
-//          if (!rs.next())
-//				해당 member의 ptContract가 테이블에 존재하지 않습니다.
-            List<PtContractDTO> contractList = new ArrayList<>();
-            while (rs.next()) {
-                PtContractDTO pt = new PtContractDTO();
-            	pt.setPtContractId(rs.getInt("ptContractId"));
-            	pt.setDayOfTheWeek(rs.getString("dayOfTheWeek"));
-            	pt.setTrainingAt(rs.getTimestamp("trainingAt").toLocalDateTime());
-            	pt.setNote(rs.getString("note"));
-            	pt.setStatus(rs.getString("status"));
-            	pt.setTName(rs.getString("tName"));
-            	pt.setTPhone(rs.getString("tPhone"));
-            	pt.setMName(rs.getString("mName"));
-            	pt.setMPhone(rs.getString("mPhone"));
-            	
-            	contractList.add(pt);
-            }
-
-            return contractList;
-        } catch (Exception ex) {
-            ex.printStackTrace();
-        } finally {
-            jdbcUtil.close();
-        }
-        return null;
-    }
-
 }
