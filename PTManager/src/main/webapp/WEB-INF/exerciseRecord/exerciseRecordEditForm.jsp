@@ -48,7 +48,6 @@
 							<label for="amount" class="form-label fw-bold">운동량</label>
 							<input type="text" id="amount" name="amount" class="form-control" maxlength="100"
 								value="<ptc:out value='${updateFailed ? param.amount : exerciseRecord.amount}' />">
-							<div class="form-text">최대 100바이트 (한글 약 33자)</div>
 						</div>
 						<div class="mb-3">
 							<label for="routineType" class="form-label fw-bold">수행한 루틴</label>
@@ -68,7 +67,6 @@
 						<div class="mb-4">
 							<label for="memo" class="form-label fw-bold">메모</label>
 							<textarea id="memo" name="memo" class="form-control" rows="4" maxlength="500"><ptc:out value="${updateFailed ? param.memo : exerciseRecord.memo}" /></textarea>
-							<div class="form-text">최대 500바이트 (한글 약 166자)</div>
 						</div>
 						<div class="d-flex gap-2">
 							<button type="submit" class="btn btn-dark px-4">저장</button>

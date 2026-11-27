@@ -11,6 +11,10 @@ import java.time.format.DateTimeParseException;
 /**
  * 운동/식단 기록 Controller에서 쓰는 파라미터 검사, 변환 메소드 모음
  * 값이 이상하면 화면에 띄울 메시지 넣어서 IllegalArgumentException 던짐
+ *
+ * 운동, 식단 컨트롤러 10개에서 parseInt, Date.valueOf 같은 변환이랑 빈 값 검사가
+ * 계속 똑같이 반복돼서 여기로 모아둠
+ * (검사 기준 바꿀 때도 여기 한 군데만 고치면 됨)
  */
 public class RecordParamUtils {
 
@@ -35,8 +39,7 @@ public class RecordParamUtils {
 	// DB 컬럼 크기(바이트) 넘는지 검사, 한글은 한 글자에 3바이트
 	public static String checkBytes(String value, int maxBytes, String label) {
 		if (value != null && value.getBytes(StandardCharsets.UTF_8).length > maxBytes) {
-			throw new IllegalArgumentException(label + "이(가) 너무 깁니다. (최대 " + maxBytes
-					+ "바이트, 한글 약 " + (maxBytes / 3) + "자)");
+			throw new IllegalArgumentException(label + "이(가) 너무 깁니다.");
 		}
 		return value;
 	}

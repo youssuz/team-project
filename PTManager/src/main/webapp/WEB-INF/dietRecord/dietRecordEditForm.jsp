@@ -49,7 +49,6 @@
 							<label for="foodName" class="form-label fw-bold">음식 이름</label>
 							<input type="text" id="foodName" name="foodName" class="form-control" required maxlength="100"
 								value="<ptc:out value='${updateFailed ? param.foodName : dietRecord.foodName}' />">
-							<div class="form-text">최대 100바이트 (한글 약 33자)</div>
 						</div>
 						<div class="mb-3">
 							<label for="amount" class="form-label fw-bold">섭취량</label>
@@ -59,7 +58,6 @@
 						<div class="mb-4">
 							<label for="memo" class="form-label fw-bold">메모</label>
 							<textarea id="memo" name="memo" class="form-control" rows="4" maxlength="500"><ptc:out value="${updateFailed ? param.memo : dietRecord.memo}" /></textarea>
-							<div class="form-text">최대 500바이트 (한글 약 166자)</div>
 						</div>
 						<div class="d-flex gap-2">
 							<button type="submit" class="btn btn-dark px-4">저장</button>
