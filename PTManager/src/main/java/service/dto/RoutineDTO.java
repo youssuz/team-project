@@ -1,6 +1,7 @@
 package service.dto;
 
 import java.sql.Date;
+import java.util.List;
 
 public class RoutineDTO {
 	private int routineId = 0;
@@ -8,7 +9,10 @@ public class RoutineDTO {
 	private Date createdDate = null;
 	private String creatorName = null;
 	private String note = null;
-	
+
+    private List<RoutineItemDTO> items;
+    private List<RoutinePlanDTO> plans;
+    
 	public RoutineDTO() {
 		super();
 		// TODO Auto-generated constructor stub
@@ -62,6 +66,22 @@ public class RoutineDTO {
 	public void setNote(String note) {
 		this.note = note;
 	}
+
+   public List<RoutineItemDTO> getItems() {
+        return items;
+    }
+
+    public void setItems(List<RoutineItemDTO> items) {
+        this.items = items;
+    }
+
+    public List<RoutinePlanDTO> getPlans() {
+        return plans;
+    }
+
+    public void setPlans(List<RoutinePlanDTO> plans) {
+        this.plans = plans;
+    }
 
 	@Override
 	public String toString() {
