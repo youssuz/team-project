@@ -13,4 +13,7 @@ public interface PtContractMapper {
     List<PtContractDTO> getAllContractsByRole(
             @Param("userId") String userId,
             @Param("role") String role);
+    int countPtRelation (
+            @Param("trainerId") String trainerId, 
+            @Param("memberId") String memberId);
 }
