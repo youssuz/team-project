@@ -1,4 +1,4 @@
-package persistence.mybatis;
+package model.mybatis;
 
 import java.util.List;
 

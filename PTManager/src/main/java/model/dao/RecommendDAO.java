@@ -1,4 +1,4 @@
-package persistence.dao;
+package model.dao;
 
 public class RecommendDAO {
 

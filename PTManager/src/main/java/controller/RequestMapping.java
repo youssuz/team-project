@@ -6,6 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import controller.routine.ListRoutineController;
+import controller.routine.ViewRoutineController;
 
 public class RequestMapping {
     private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.class);
@@ -14,11 +15,11 @@ public class RequestMapping {
     private Map<String, Controller> mappings = new HashMap<String, Controller>();
 
     public void initMapping() {
-    	// 각 uri에 대응되는 controller 객체를 생성 및 저장
-        // mappings.put("/", new ForwardController("index.jsp"));        
+    	// 각 uri에 대응되는 controller 객체를 생성 및 저장        
         // mappings.put("/user/login/form", new ForwardController("/user/loginForm.jsp"));  // 아래의 요청으로 통합
         mappings.put("/", new ForwardController("index.jsp"));
-        mappings.put("/routine/list", new ListRoutineController());   
+        mappings.put("/routine/list", new ListRoutineController()); 
+        mappings.put("/routine/view", new ViewRoutineController()); 
 
         logger.info("Initialized Request Mapping!");
     }

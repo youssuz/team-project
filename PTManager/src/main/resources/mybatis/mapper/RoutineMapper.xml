@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
 	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="persistence.mybatis.RoutineMapper">
+<mapper namespace="model.mybatis.RoutineMapper">
 
 	<select id="findRoutineById" parameterType="int" resultType="RoutineDTO">
-		SELECT "routineId", 
+		SELECT DISTINCT "routineId", 
 		"routineName", 
 		"createdDate", 
 		"creatorName", 
@@ -40,7 +40,7 @@
 	</select>
 	
 	<select id="getAllRoutinesByRole" resultType="RoutineDTO">
-		SELECT "routineId", "routineName", "createdDate", "creatorName", "note"
+		SELECT DISTINCT "routineId", "routineName", "createdDate", "creatorName", "note"
 		FROM "RoutineDetail"
 		<where>
 			<choose>
@@ -50,6 +50,7 @@
 					"creatorId" = #{userId}</when>
 			</choose>
 		</where>
+		ORDER BY "routineId"
 	</select>
 	
 	<select id="getAllRoutineItemsByIds">
@@ -70,6 +71,12 @@
 		</foreach>
         GROUP BY ri."routineId", ri."routineItemId", ri."sequence", e."eName"
         ORDER BY ri."routineId", ri."sequence", ri."routineItemId" ASC
+	</select>
+	
+	<select id="getRoutineMembers" resultType="String">
+		SELECT m."name"
+		FROM "RoutineDetail" r JOIN "Account" m ON r."memberId" = m."userId"
+		WHERE "routineId" = #{routineId}
 	</select>
 	
 </mapper>
