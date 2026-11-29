@@ -81,14 +81,11 @@
 								<p class="text-muted text-center py-4 mb-0">루틴에 등록된 운동이 없습니다.</p>
 							</ptc:when>
 							<ptc:otherwise>
-								<ptc:if test="${not empty setSaveError}">
-									<div class="alert alert-danger py-2">세트를 저장하지 못했습니다. <ptc:out value="${setSaveError}" /></div>
-								</ptc:if>
-								<ptc:if test="${setSaved}">
-									<div class="alert alert-success py-2">세트를 저장했습니다.</div>
+								<ptc:if test="${param.setFailed}">
+									<div class="alert alert-danger py-2">세트를 저장하지 못했습니다. 무게(1~500kg)와 횟수(1~200회)를 확인하세요.</div>
 								</ptc:if>
 
-								<%-- 운동마다: 이름, 부위, 목표 / 그 아래에 실제로 한 세트 --%>
+								<%-- 운동마다 이름, 부위, 목표, 세트 --%>
 								<ptc:forEach var="item" items="${routineDetail}" varStatus="st">
 									<div class="${st.first ? '' : 'border-top'} py-3">
 										<div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
@@ -100,69 +97,47 @@
 												</ptc:forEach>
 											</div>
 											<ptc:if test="${item.hasTarget}">
-												<span class="small text-muted">목표 ${empty item.targetWeight ? '-' : item.targetWeight += 'kg'} × ${empty item.targetReps ? '-' : item.targetReps += '회'} × ${empty item.targetSets ? '-' : item.targetSets += '세트'}</span>
+												<span class="small text-muted">
+													목표
+													<ptc:choose><ptc:when test="${empty item.targetWeight}">-</ptc:when><ptc:otherwise>${item.targetWeight}kg</ptc:otherwise></ptc:choose>
+													×
+													<ptc:choose><ptc:when test="${empty item.targetReps}">-</ptc:when><ptc:otherwise>${item.targetReps}회</ptc:otherwise></ptc:choose>
+													×
+													<ptc:choose><ptc:when test="${empty item.targetSets}">-</ptc:when><ptc:otherwise>${item.targetSets}세트</ptc:otherwise></ptc:choose>
+												</span>
 											</ptc:if>
 										</div>
+
 										<div class="mt-2">
-											<ptc:choose>
-												<ptc:when test="${empty item.sets}">
-													<span class="small text-muted">아직 입력한 세트가 없습니다.</span>
-												</ptc:when>
-												<ptc:otherwise>
-													<ptc:forEach var="set" items="${item.sets}">
-														<span class="badge text-bg-dark fw-normal me-1 mb-1">${set.setIdx}세트 <fmt:formatNumber value="${set.weight}" pattern="#,##0.#" />kg × ${set.reps}회</span>
-													</ptc:forEach>
-												</ptc:otherwise>
-											</ptc:choose>
+											<ptc:if test="${empty item.sets}">
+												<span class="small text-muted">아직 입력한 세트가 없습니다.</span>
+											</ptc:if>
+											<%-- x 누르면 삭제 --%>
+											<ptc:forEach var="set" items="${item.sets}" varStatus="ss">
+												<form method="post" action="<ptc:url value='/exerciseRecord/sets/delete' />" class="d-inline">
+													<input type="hidden" name="recordId" value="${exerciseRecord.exerciseRecordId}">
+													<input type="hidden" name="routineItemId" value="${item.routineItemId}">
+													<input type="hidden" name="setIdx" value="${set.setIdx}">
+													<span class="badge text-bg-dark fw-normal me-1 mb-1">
+														${ss.count}세트 <fmt:formatNumber value="${set.weight}" pattern="#,##0.#" />kg × ${set.reps}회
+														<button type="submit" class="btn-close btn-close-white ms-1 align-middle" style="font-size: .5rem;" aria-label="삭제"></button>
+													</span>
+												</form>
+											</ptc:forEach>
 										</div>
+
+										<%-- 세트 추가 --%>
+										<form method="post" action="<ptc:url value='/exerciseRecord/sets' />" class="input-group input-group-sm mt-2">
+											<input type="hidden" name="recordId" value="${exerciseRecord.exerciseRecordId}">
+											<input type="hidden" name="routineItemId" value="${item.routineItemId}">
+											<input type="number" name="weight" class="form-control" step="0.1" min="1" max="500" placeholder="무게" value="${item.targetWeight}" required>
+											<span class="input-group-text">kg</span>
+											<input type="number" name="reps" class="form-control" min="1" max="200" placeholder="횟수" value="${item.targetReps}" required>
+											<span class="input-group-text">회</span>
+											<button type="submit" class="btn btn-outline-dark">세트 추가</button>
+										</form>
 									</div>
 								</ptc:forEach>
-
-								<%-- 세트 입력 폼 (누르면 펼쳐짐, 저장 실패해서 돌아오면 펼친 채로) --%>
-								<details class="border-top pt-3" ${not empty setSaveError ? 'open' : ''}>
-									<summary class="btn btn-outline-dark btn-sm">세트 기록 입력/수정</summary>
-									<form method="post" action="<ptc:url value='/exerciseRecord/sets' />" class="mt-3">
-										<input type="hidden" name="recordId" value="${exerciseRecord.exerciseRecordId}">
-										<ptc:forEach var="item" items="${routineDetail}" varStatus="st">
-											<input type="hidden" name="itemId" value="${item.routineItemId}">
-											<div class="mb-3">
-												<div class="fw-bold small mb-2">${st.count}. <ptc:out value="${item.exerciseName}" /></div>
-												<div id="sets-${item.routineItemId}">
-													<ptc:choose>
-														<%-- 저장된 세트가 있으면 그 값으로 --%>
-														<ptc:when test="${not empty item.sets}">
-															<ptc:forEach var="set" items="${item.sets}" varStatus="ss">
-																<div class="set-row input-group input-group-sm mb-1">
-																	<span class="input-group-text set-no">${ss.count}세트</span>
-																	<input type="number" name="weight_${item.routineItemId}" class="form-control" step="0.1" min="1" max="500" placeholder="무게" value="${set.weight}">
-																	<span class="input-group-text">kg</span>
-																	<input type="number" name="reps_${item.routineItemId}" class="form-control" min="1" max="200" placeholder="횟수" value="${set.reps}">
-																	<span class="input-group-text">회</span>
-																	<button type="button" class="btn btn-outline-secondary" onclick="removeSetRow(this)">삭제</button>
-																</div>
-															</ptc:forEach>
-														</ptc:when>
-														<%-- 처음이면 목표 세트 수만큼 줄 만들고 목표 값을 미리 채워둠 (목표 없으면 빈 줄 1개) --%>
-														<ptc:otherwise>
-															<ptc:forEach begin="1" end="${empty item.targetSets or item.targetSets < 1 ? 1 : (item.targetSets > 10 ? 10 : item.targetSets)}" varStatus="ss">
-																<div class="set-row input-group input-group-sm mb-1">
-																	<span class="input-group-text set-no">${ss.count}세트</span>
-																	<input type="number" name="weight_${item.routineItemId}" class="form-control" step="0.1" min="1" max="500" placeholder="무게" value="${item.targetWeight}">
-																	<span class="input-group-text">kg</span>
-																	<input type="number" name="reps_${item.routineItemId}" class="form-control" min="1" max="200" placeholder="횟수" value="${item.targetReps}">
-																	<span class="input-group-text">회</span>
-																	<button type="button" class="btn btn-outline-secondary" onclick="removeSetRow(this)">삭제</button>
-																</div>
-															</ptc:forEach>
-														</ptc:otherwise>
-													</ptc:choose>
-												</div>
-												<button type="button" class="btn btn-link btn-sm px-0" onclick="addSetRow(${item.routineItemId})">+ 세트 추가</button>
-											</div>
-										</ptc:forEach>
-										<button type="submit" class="btn btn-dark btn-sm px-4">세트 저장</button>
-									</form>
-								</details>
 							</ptc:otherwise>
 						</ptc:choose>
 					</div>
@@ -172,35 +147,5 @@
 			</div>
 		</main>
 	</div>
-	<script>
-		// 세트 줄 번호 다시 매기기 (1세트, 2세트 ...)
-		function renumberSets(box) {
-			box.querySelectorAll('.set-row').forEach(function (row, i) {
-				row.querySelector('.set-no').textContent = (i + 1) + '세트';
-			});
-		}
-
-		// 마지막 줄 복사해서 빈 줄 하나 추가
-		function addSetRow(itemId) {
-			var box = document.getElementById('sets-' + itemId);
-			var rows = box.querySelectorAll('.set-row');
-			var row = rows[rows.length - 1].cloneNode(true);
-			row.querySelectorAll('input').forEach(function (input) { input.value = ''; });
-			box.appendChild(row);
-			renumberSets(box);
-		}
-
-		// 줄 삭제 (마지막 한 줄은 지우지 않고 값만 비움)
-		function removeSetRow(btn) {
-			var box = btn.closest('[id^="sets-"]');
-			var rows = box.querySelectorAll('.set-row');
-			if (rows.length > 1) {
-				btn.closest('.set-row').remove();
-			} else {
-				rows[0].querySelectorAll('input').forEach(function (input) { input.value = ''; });
-			}
-			renumberSets(box);
-		}
-	</script>
 </body>
 </html>

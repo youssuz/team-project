@@ -5,8 +5,6 @@
 <%-- 처음 열면 DB 값, 수정 실패해서 돌아오면 사용자가 입력했던 값(param) 보여줌 --%>
 <fmt:formatDate var="savedDate" value="${exerciseRecord.exerciseDate}" pattern="yyyy-MM-dd" />
 <ptc:set var="recordId" value="${updateFailed ? param.recordId : exerciseRecord.exerciseRecordId}" />
-<ptc:set var="selRoutine" value="${updateFailed ? param.routineType : exerciseRecord.routineType}" />
-<ptc:set var="selRoutineFound" value="false" />
 <!doctype html>
 <html lang="ko">
 <head>
@@ -40,19 +38,15 @@
 								value="<ptc:out value='${updateFailed ? param.exerciseDate : savedDate}' />">
 						</div>
 						<div class="mb-3">
-							<label for="routineType" class="form-label fw-bold">수행한 루틴</label>
-							<select id="routineType" name="routineType" class="form-select">
-								<option value="">선택 안 함</option>
-								<ptc:forEach var="rt" items="${routineList}">
-									<ptc:set var="isSel" value="${selRoutine eq (rt.routineId += '')}" />
-									<ptc:if test="${isSel}"><ptc:set var="selRoutineFound" value="true" /></ptc:if>
-									<option value="${rt.routineId}" ${isSel ? 'selected' : ''}><ptc:out value="${rt.routineName}" default="(이름 없는 루틴)" /></option>
-								</ptc:forEach>
-								<%-- 저장된 루틴이 지금 목록에 없어도(PT 끝남 등) 선택된 채로 보이게 --%>
-								<ptc:if test="${not empty selRoutine and not selRoutineFound}">
-									<option value="<ptc:out value='${selRoutine}' />" selected><ptc:out value="${exerciseRecord.routineName}" default="(목록에 없는 루틴)" /></option>
-								</ptc:if>
-							</select>
+							<label class="form-label fw-bold">수행한 루틴</label>
+							<%-- 루틴은 수정 X --%>
+							<p class="form-control-plaintext mb-0">
+								<ptc:choose>
+									<ptc:when test="${empty exerciseRecord.routineType}">선택 안 함</ptc:when>
+									<ptc:otherwise><ptc:out value="${exerciseRecord.routineName}" default="(삭제된 루틴)" /></ptc:otherwise>
+								</ptc:choose>
+							</p>
+							<div class="form-text">루틴은 수정할 수 없습니다. 다른 루틴으로 하려면 기록을 새로 등록하세요.</div>
 						</div>
 						<div class="mb-3">
 							<label for="duration" class="form-label fw-bold">운동 시간 (분)</label>

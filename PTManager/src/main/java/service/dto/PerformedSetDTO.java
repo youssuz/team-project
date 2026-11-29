@@ -9,7 +9,8 @@ public class PerformedSetDTO {
 	private Double weight;			// 무게 (kg)
 	private Integer reps;			// 횟수
 
-	public PerformedSetDTO() { }
+	public PerformedSetDTO() {
+	}
 
 	public PerformedSetDTO(int setIdx, long exerciseRecordId, int routineItemId, Double weight, Integer reps) {
 		this.setIdx = setIdx;

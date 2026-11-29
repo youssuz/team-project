@@ -12,26 +12,28 @@ import jakarta.servlet.http.HttpSession;
 import service.DietRecordManager;
 import service.dto.DietRecordDTO;
 
-/* 식단 기록 목록 - GET /dietRecord/list?startDate=&endDate= (날짜는 안 넣어도 됨) */
+/* 식단 기록 목록 - GET /dietRecord/list?startDate=&endDate= */
 public class ListDietRecordController implements Controller {
-
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 		HttpSession session = request.getSession();
 		if (!UserSessionUtils.hasLogined(session)) {
-			return "redirect:/user/login";	// 로그인 안 했으면 로그인 화면으로
+			return "redirect:/user/login";
 		}
 		String userId = UserSessionUtils.getLoginUserId(session);
-		request.setAttribute("curUserId", userId);	// 사이드바에 아이디 표시
+		request.setAttribute("curUserId", userId);
 
 		DietRecordManager manager = DietRecordManager.getInstance();
 		List<DietRecordDTO> dietRecordList;
+
+		String startDateStr = request.getParameter("startDate");
+		String endDateStr = request.getParameter("endDate");
+
 		try {
-			Date startDate = RecordParamUtils.toDate(request.getParameter("startDate"), "시작일", false);
-			Date endDate = RecordParamUtils.toDate(request.getParameter("endDate"), "종료일", false);
+			Date startDate = RecordParamUtils.toDate(startDateStr);
+			Date endDate = RecordParamUtils.toDate(endDateStr);
 			dietRecordList = manager.findDietRecords(userId, startDate, endDate);
 		} catch (IllegalArgumentException e) {
-			// 날짜를 잘못 넣으면 경고 띄우고 전체 목록 보여줌
 			request.setAttribute("searchFailed", true);
 			request.setAttribute("e", e);
 			dietRecordList = manager.findDietRecords(userId, null, null);
