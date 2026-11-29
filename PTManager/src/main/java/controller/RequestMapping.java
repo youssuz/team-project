@@ -5,6 +5,18 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import controller.dietRecord.CreateDietRecordController;
+import controller.dietRecord.DeleteDietRecordController;
+import controller.dietRecord.DetailDietRecordController;
+import controller.dietRecord.ListDietRecordController;
+import controller.dietRecord.UpdateDietRecordController;
+import controller.exerciseRecord.CreateExerciseRecordController;
+import controller.exerciseRecord.DeleteExerciseRecordController;
+import controller.exerciseRecord.DeleteExerciseSetController;
+import controller.exerciseRecord.DetailExerciseRecordController;
+import controller.exerciseRecord.ListExerciseRecordController;
+import controller.exerciseRecord.SaveExerciseSetController;
+import controller.exerciseRecord.UpdateExerciseRecordController;
 import controller.routine.ListRoutineController;
 
 public class RequestMapping {
@@ -19,6 +31,26 @@ public class RequestMapping {
         // mappings.put("/user/login/form", new ForwardController("/user/loginForm.jsp"));  // 아래의 요청으로 통합
         mappings.put("/", new ForwardController("index.jsp"));
         mappings.put("/routine/list", new ListRoutineController());   
+
+        // 운동 기록
+        mappings.put("/exerciseRecord/list", new ListExerciseRecordController());
+        CreateExerciseRecordController createExerciseRecord = new CreateExerciseRecordController();
+        mappings.put("/exerciseRecord/createForm", createExerciseRecord);	// GET: 등록 form
+        mappings.put("/exerciseRecord/create", createExerciseRecord);		// POST: 등록
+        mappings.put("/exerciseRecord/detail", new DetailExerciseRecordController());
+        mappings.put("/exerciseRecord/update", new UpdateExerciseRecordController());	// GET: form, POST: 수정
+        mappings.put("/exerciseRecord/delete", new DeleteExerciseRecordController());
+        mappings.put("/exerciseRecord/sets", new SaveExerciseSetController());	// POST: 세트 하나 추가
+        mappings.put("/exerciseRecord/sets/delete", new DeleteExerciseSetController());	// POST: 세트 하나 삭제
+
+        // 식단 기록
+        mappings.put("/dietRecord/list", new ListDietRecordController());
+        CreateDietRecordController createDietRecord = new CreateDietRecordController();
+        mappings.put("/dietRecord/createForm", createDietRecord);	// GET: 등록 form
+        mappings.put("/dietRecord/create", createDietRecord);		// POST: 등록
+        mappings.put("/dietRecord/detail", new DetailDietRecordController());
+        mappings.put("/dietRecord/update", new UpdateDietRecordController());	// GET: form, POST: 수정
+        mappings.put("/dietRecord/delete", new DeleteDietRecordController());
 
         logger.info("Initialized Request Mapping!");
     }

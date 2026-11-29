@@ -141,13 +141,17 @@
 	<nav class="pt-navigation" aria-label="주 메뉴">
 		<ul>
 			<li><a href="#" class="pt-nav-link">홈 (대시보드)</a></li>
-			<li><a href="#" class="pt-nav-link">운동 기록</a></li>
-			<li><a href="#" class="pt-nav-link">식단 기록</a></li>
+			<li><a href="<ptc:url value='/exerciseRecord/list' />"
+				class="pt-nav-link"
+				aria-current="${activeMenu eq 'exerciseRecord' ? 'page' : 'false'}">운동 기록</a></li>
+			<li><a href="<ptc:url value='/dietRecord/list' />"
+				class="pt-nav-link"
+				aria-current="${activeMenu eq 'dietRecord' ? 'page' : 'false'}">식단 기록</a></li>
 			<li><a href="#" class="pt-nav-link">신체 변화 기록</a></li>
 			<li><a href="#" class="pt-nav-link">루틴 추천</a></li>
 			<li><a href="<ptc:url value='/routine/list' />"
 				class="pt-nav-link"
-				aria-current="${activeMenu eq 'exercise' ? 'false' : 'page'}">루틴
+				aria-current="${activeMenu eq 'exercise' or activeMenu eq 'exerciseRecord' or activeMenu eq 'dietRecord' ? 'false' : 'page'}">루틴
 					관리</a></li>
 			<li><a href="<ptc:url value='/exercise/list' />"
 				class="pt-nav-link"
