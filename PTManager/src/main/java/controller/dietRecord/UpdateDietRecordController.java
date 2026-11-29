@@ -2,8 +2,6 @@ package controller.dietRecord;
 
 import java.sql.Date;
 import java.sql.Timestamp;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
 
 import controller.Controller;
 import controller.RecordParamUtils;
@@ -60,8 +58,7 @@ public class UpdateDietRecordController implements Controller {
 
 			Timestamp eatTime = null;
 			if (mealDate != null && !RecordParamUtils.isEmpty(eatTimeStr)) {
-				LocalTime time = LocalTime.parse(eatTimeStr.trim());
-				eatTime = Timestamp.valueOf(LocalDateTime.of(mealDate.toLocalDate(), time));
+				eatTime = Timestamp.valueOf(mealDate + " " + eatTimeStr.trim() + ":00");
 			}
 
 			dietRecord = new DietRecordDTO();

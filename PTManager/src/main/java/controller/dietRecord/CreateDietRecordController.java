@@ -3,8 +3,6 @@ package controller.dietRecord;
 import java.sql.Date;
 import java.sql.Timestamp;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
 
 import controller.Controller;
 import controller.RecordParamUtils;
@@ -46,8 +44,7 @@ public class CreateDietRecordController implements Controller {
 			// 날짜 + 시간
 			Timestamp eatTime = null;
 			if (mealDate != null && !RecordParamUtils.isEmpty(eatTimeStr)) {
-				LocalTime time = LocalTime.parse(eatTimeStr.trim());
-				eatTime = Timestamp.valueOf(LocalDateTime.of(mealDate.toLocalDate(), time));
+				eatTime = Timestamp.valueOf(mealDate + " " + eatTimeStr.trim() + ":00");
 			}
 
 			dietRecord = new DietRecordDTO();
