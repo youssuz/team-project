@@ -14,6 +14,7 @@ import controller.exerciseRecord.CreateExerciseRecordController;
 import controller.exerciseRecord.DeleteExerciseRecordController;
 import controller.exerciseRecord.DetailExerciseRecordController;
 import controller.exerciseRecord.ListExerciseRecordController;
+import controller.exerciseRecord.SaveExerciseSetController;
 import controller.exerciseRecord.UpdateExerciseRecordController;
 import controller.routine.ListRoutineController;
 
@@ -38,6 +39,7 @@ public class RequestMapping {
         mappings.put("/exerciseRecord/detail", new DetailExerciseRecordController());
         mappings.put("/exerciseRecord/update", new UpdateExerciseRecordController());	// GET: form, POST: 수정
         mappings.put("/exerciseRecord/delete", new DeleteExerciseRecordController());
+        mappings.put("/exerciseRecord/sets", new SaveExerciseSetController());	// POST: 실제로 한 세트 저장
 
         // 식단 기록
         mappings.put("/dietRecord/list", new ListDietRecordController());

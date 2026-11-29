@@ -40,16 +40,6 @@
 								value="<ptc:out value='${updateFailed ? param.exerciseDate : savedDate}' />">
 						</div>
 						<div class="mb-3">
-							<label for="duration" class="form-label fw-bold">운동 시간 (분)</label>
-							<input type="number" id="duration" name="duration" class="form-control" min="1" max="1440"
-								value="<ptc:out value='${updateFailed ? param.duration : exerciseRecord.duration}' />">
-						</div>
-						<div class="mb-3">
-							<label for="amount" class="form-label fw-bold">운동량</label>
-							<input type="text" id="amount" name="amount" class="form-control" maxlength="100"
-								value="<ptc:out value='${updateFailed ? param.amount : exerciseRecord.amount}' />">
-						</div>
-						<div class="mb-3">
 							<label for="routineType" class="form-label fw-bold">수행한 루틴</label>
 							<select id="routineType" name="routineType" class="form-select">
 								<option value="">선택 안 함</option>
@@ -63,6 +53,16 @@
 									<option value="<ptc:out value='${selRoutine}' />" selected><ptc:out value="${exerciseRecord.routineName}" default="(목록에 없는 루틴)" /></option>
 								</ptc:if>
 							</select>
+						</div>
+						<div class="mb-3">
+							<label for="duration" class="form-label fw-bold">운동 시간 (분)</label>
+							<input type="number" id="duration" name="duration" class="form-control" min="1" max="1440"
+								value="<ptc:out value='${updateFailed ? param.duration : exerciseRecord.duration}' />">
+						</div>
+						<div class="mb-3">
+							<label for="amount" class="form-label fw-bold">운동량</label>
+							<input type="text" id="amount" name="amount" class="form-control" maxlength="100"
+								value="<ptc:out value='${updateFailed ? param.amount : exerciseRecord.amount}' />">
 						</div>
 						<div class="mb-4">
 							<label for="memo" class="form-label fw-bold">메모</label>

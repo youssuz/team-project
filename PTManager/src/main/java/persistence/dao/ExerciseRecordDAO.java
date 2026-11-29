@@ -3,11 +3,14 @@ package persistence.dao;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
 import persistence.util.JDBCUtil;
 import service.dto.ExerciseRecordDTO;
+import service.dto.PerformedSetDTO;
+import service.dto.RecordRoutineItemDTO;
 import service.dto.RoutineDTO;
 
 /**
@@ -25,6 +28,11 @@ public class ExerciseRecordDAO {
 			+ "er.\"duration\", er.\"amount\", er.\"memo\", er.\"userId\" "
 			+ "FROM \"ExerciseRecord\" er "
 			+ "LEFT JOIN \"Routine\" r ON TO_CHAR(r.\"routineId\") = er.\"routineType\" ";
+
+	// 기록 하나에 딸린 세트 전부 삭제 (본인 기록일 때만), 수정/삭제/세트 저장에서 같이 씀
+	private static final String DELETE_SETS = "DELETE FROM \"PerformedSet\" WHERE \"exerciseRecordId\" IN "
+			+ "(SELECT \"exerciseRecordId\" FROM \"ExerciseRecord\" "
+			+ "WHERE \"exerciseRecordId\" = ? AND \"userId\" = ?)";
 
 	public ExerciseRecordDAO() {
 		jdbcUtil = new JDBCUtil();	// JDBCUtil 객체 생성
@@ -99,18 +107,26 @@ public class ExerciseRecordDAO {
 		}
 	}
 
-	/* 운동 기록 수정 - 본인 기록만 수정됨, 성공 시 1 */
-	public int update(ExerciseRecordDTO rec) throws SQLException {
-		String sql = "UPDATE \"ExerciseRecord\" "
-				+ "SET \"routineType\" = ?, \"exerciseDate\" = ?, \"duration\" = ?, \"amount\" = ?, \"memo\" = ? "
-				+ "WHERE \"exerciseRecordId\" = ? AND \"userId\" = ?";
-		Object[] param = new Object[] { rec.getRoutineType(), toSqlDate(rec.getExerciseDate()), rec.getDuration(),
-				rec.getAmount(), rec.getMemo(), rec.getExerciseRecordId(), rec.getUserId() };
-		jdbcUtil.setSqlAndParameters(sql, param);
-
+	/*
+	 * 운동 기록 수정 - 본인 기록만 수정됨, 성공 시 1
+	 * clearSets가 true면(루틴 바꾼 경우) 예전 루틴 기준으로 저장된 세트도 같이 지움
+	 */
+	public int update(ExerciseRecordDTO rec, boolean clearSets) throws SQLException {
 		try {
+			if (clearSets) {
+				jdbcUtil.setSqlAndParameters(DELETE_SETS, new Object[] { rec.getExerciseRecordId(), rec.getUserId() });
+				jdbcUtil.executeUpdate();
+			}
+
+			String sql = "UPDATE \"ExerciseRecord\" "
+					+ "SET \"routineType\" = ?, \"exerciseDate\" = ?, \"duration\" = ?, \"amount\" = ?, \"memo\" = ? "
+					+ "WHERE \"exerciseRecordId\" = ? AND \"userId\" = ?";
+			Object[] param = new Object[] { rec.getRoutineType(), toSqlDate(rec.getExerciseDate()), rec.getDuration(),
+					rec.getAmount(), rec.getMemo(), rec.getExerciseRecordId(), rec.getUserId() };
+			jdbcUtil.setSqlAndParameters(sql, param);
 			int result = jdbcUtil.executeUpdate();
-			jdbcUtil.commit();
+
+			jdbcUtil.commit();	// 세트 삭제랑 수정 한번에 commit
 			return result;
 		} catch (Exception ex) {
 			rollback();
@@ -123,13 +139,10 @@ public class ExerciseRecordDAO {
 	/* 운동 기록 삭제 - PerformedSet이 FK로 걸려있어서 그거 먼저 지우고 삭제, 성공 시 1 */
 	public int delete(long recordId, String userId) throws SQLException {
 		try {
-			String sql = "DELETE FROM \"PerformedSet\" WHERE \"exerciseRecordId\" IN "
-					+ "(SELECT \"exerciseRecordId\" FROM \"ExerciseRecord\" "
-					+ "WHERE \"exerciseRecordId\" = ? AND \"userId\" = ?)";
-			jdbcUtil.setSqlAndParameters(sql, new Object[] { recordId, userId });
+			jdbcUtil.setSqlAndParameters(DELETE_SETS, new Object[] { recordId, userId });
 			jdbcUtil.executeUpdate();
 
-			sql = "DELETE FROM \"ExerciseRecord\" WHERE \"exerciseRecordId\" = ? AND \"userId\" = ?";
+			String sql = "DELETE FROM \"ExerciseRecord\" WHERE \"exerciseRecordId\" = ? AND \"userId\" = ?";
 			jdbcUtil.setSqlAndParameters(sql, new Object[] { recordId, userId });
 			int result = jdbcUtil.executeUpdate();
 
@@ -172,23 +185,106 @@ public class ExerciseRecordDAO {
 		}
 	}
 
-	/* 이 회원이 이 루틴을 배정받은 PT 번호 (상세보기에서 목표 무게/세트 가져올 때 씀), 없으면 null */
-	public Integer findPersonalTrainingId(int routineId, String userId) throws SQLException {
-		String sql = "SELECT MAX(pt.\"personalTrainingId\") AS \"ptId\" FROM \"RoutineItem\" ri "
-				+ "JOIN \"RoutineItemPlan\" rip ON rip.\"routineItemId\" = ri.\"routineItemId\" "
-				+ "JOIN \"PersonalTraining\" pt ON pt.\"personalTrainingId\" = rip.\"personalTrainingId\" "
-				+ "WHERE ri.\"routineId\" = ? AND pt.\"memberId\" = ?";
-		jdbcUtil.setSqlAndParameters(sql, new Object[] { routineId, userId });
+	/*
+	 * 상세 화면에 띄울 루틴 운동 목록 (운동 이름, 부위, 목표)
+	 * - 부위는 ExerciseTarget + BodyPart에서 쉼표로 이어 붙여 가져옴 (실제 DB 컬럼 이름은 bName)
+	 * - 목표는 이 회원이 PT로 배정받은 RoutineItemPlan에서 가져옴, 배정 없으면 null
+	 */
+	public List<RecordRoutineItemDTO> findRoutineItems(int routineId, String userId) throws SQLException {
+		String sql = "SELECT ri.\"routineItemId\", ri.\"sequence\", e.\"eName\", "
+				+ "(SELECT LISTAGG(bp.\"bName\", ',') WITHIN GROUP (ORDER BY bp.\"bodyPartId\") "
+				+ " FROM \"ExerciseTarget\" et JOIN \"BodyPart\" bp ON bp.\"bodyPartId\" = et.\"bodyPartId\" "
+				+ " WHERE et.\"exerciseId\" = ri.\"exerciseId\") AS \"bNames\", "
+				+ "rip.\"targetWeight\", rip.\"targetReps\", rip.\"targetSets\" "
+				+ "FROM \"RoutineItem\" ri "
+				+ "JOIN \"Exercise\" e ON e.\"exerciseId\" = ri.\"exerciseId\" "
+				+ "LEFT JOIN \"RoutineItemPlan\" rip ON rip.\"routineItemId\" = ri.\"routineItemId\" "
+				+ " AND rip.\"personalTrainingId\" IN "
+				+ " (SELECT pt.\"personalTrainingId\" FROM \"PersonalTraining\" pt WHERE pt.\"memberId\" = ?) "
+				+ "WHERE ri.\"routineId\" = ? "
+				+ "ORDER BY ri.\"sequence\", ri.\"routineItemId\"";
+		jdbcUtil.setSqlAndParameters(sql, new Object[] { userId, routineId });
 
 		try {
 			ResultSet rs = jdbcUtil.executeQuery();
-			if (rs.next()) {
-				int ptId = rs.getInt("ptId");
-				return rs.wasNull() ? null : ptId;	// MAX라서 배정 없으면 null 한 줄 나옴
+			List<RecordRoutineItemDTO> list = new ArrayList<RecordRoutineItemDTO>();
+			while (rs.next()) {
+				RecordRoutineItemDTO item = new RecordRoutineItemDTO();
+				item.setRoutineItemId(rs.getInt("routineItemId"));
+				item.setSequence(rs.getInt("sequence"));
+				item.setExerciseName(rs.getString("eName"));
+				String bNames = rs.getString("bNames");
+				item.setBodyPartList(bNames == null ? new ArrayList<String>() : Arrays.asList(bNames.split(",")));
+				double weight = rs.getDouble("targetWeight");
+				item.setTargetWeight(rs.wasNull() ? null : weight);
+				int reps = rs.getInt("targetReps");
+				item.setTargetReps(rs.wasNull() ? null : reps);
+				int sets = rs.getInt("targetSets");
+				item.setTargetSets(rs.wasNull() ? null : sets);
+				list.add(item);
 			}
-			return null;
+			return list;
 		} catch (Exception ex) {
-			throw new SQLException("PT 정보를 불러오지 못했습니다.", ex);
+			throw new SQLException("루틴 정보를 불러오지 못했습니다.", ex);
+		} finally {
+			jdbcUtil.close();
+		}
+	}
+
+	/* 실제로 한 세트 목록 (본인 기록만), 운동별 → 세트 순서 */
+	public List<PerformedSetDTO> findSets(long recordId, String userId) throws SQLException {
+		String sql = "SELECT ps.\"setIdx\", ps.\"exerciseRecordId\", ps.\"routineItemId\", ps.\"weight\", ps.\"reps\" "
+				+ "FROM \"PerformedSet\" ps "
+				+ "JOIN \"ExerciseRecord\" er ON er.\"exerciseRecordId\" = ps.\"exerciseRecordId\" "
+				+ "WHERE ps.\"exerciseRecordId\" = ? AND er.\"userId\" = ? "
+				+ "ORDER BY ps.\"routineItemId\", ps.\"setIdx\"";
+		jdbcUtil.setSqlAndParameters(sql, new Object[] { recordId, userId });
+
+		try {
+			ResultSet rs = jdbcUtil.executeQuery();
+			List<PerformedSetDTO> list = new ArrayList<PerformedSetDTO>();
+			while (rs.next()) {
+				PerformedSetDTO set = new PerformedSetDTO();
+				set.setSetIdx(rs.getInt("setIdx"));
+				set.setExerciseRecordId(rs.getLong("exerciseRecordId"));
+				set.setRoutineItemId(rs.getInt("routineItemId"));
+				double weight = rs.getDouble("weight");
+				set.setWeight(rs.wasNull() ? null : weight);
+				int reps = rs.getInt("reps");
+				set.setReps(rs.wasNull() ? null : reps);
+				list.add(set);
+			}
+			return list;
+		} catch (Exception ex) {
+			throw new SQLException("세트 기록을 불러오지 못했습니다.", ex);
+		} finally {
+			jdbcUtil.close();
+		}
+	}
+
+	/*
+	 * 세트 저장 - 기존 세트 다 지우고 새로 넣음 (화면에서 세트 추가/삭제한 걸 그대로 반영하려고)
+	 * 중간에 하나라도 실패하면 전부 rollback
+	 */
+	public int replaceSets(long recordId, String userId, List<PerformedSetDTO> sets) throws SQLException {
+		try {
+			jdbcUtil.setSqlAndParameters(DELETE_SETS, new Object[] { recordId, userId });
+			jdbcUtil.executeUpdate();
+
+			String sql = "INSERT INTO \"PerformedSet\" (\"setIdx\", \"exerciseRecordId\", \"routineItemId\", \"weight\", \"reps\") "
+					+ "VALUES (?, ?, ?, ?, ?)";
+			int count = 0;
+			for (PerformedSetDTO set : sets) {
+				jdbcUtil.setSqlAndParameters(sql, new Object[] { set.getSetIdx(), recordId,
+						set.getRoutineItemId(), set.getWeight(), set.getReps() });
+				count += jdbcUtil.executeUpdate();
+			}
+
+			jdbcUtil.commit();	// 삭제 + insert 한번에 commit
+			return count;
+		} catch (Exception ex) {
+			rollback();
+			throw new SQLException("세트 기록을 저장하지 못했습니다. " + ex.getMessage(), ex);
 		} finally {
 			jdbcUtil.close();
 		}

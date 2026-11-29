@@ -61,9 +61,9 @@
 									<thead>
 										<tr>
 											<th scope="col">날짜</th>
+											<th scope="col">수행한 루틴</th>
 											<th scope="col">운동 시간</th>
 											<th scope="col">운동량</th>
-											<th scope="col">루틴</th>
 											<th scope="col">메모</th>
 										</tr>
 									</thead>
@@ -73,14 +73,14 @@
 												<td><a href="<ptc:url value='/exerciseRecord/detail?recordId=${r.exerciseRecordId}' />"
 													class="fw-bold text-decoration-none"><fmt:formatDate value="${r.exerciseDate}" pattern="yyyy-MM-dd" /></a></td>
 												<td><ptc:choose>
+														<ptc:when test="${empty r.routineType}">-</ptc:when>
+														<ptc:otherwise><ptc:out value="${r.routineName}" default="(삭제된 루틴)" /></ptc:otherwise>
+													</ptc:choose></td>
+												<td><ptc:choose>
 														<ptc:when test="${empty r.duration}">-</ptc:when>
 														<ptc:otherwise>${r.duration}분</ptc:otherwise>
 													</ptc:choose></td>
 												<td><ptc:out value="${r.amount}" default="-" /></td>
-												<td><ptc:choose>
-														<ptc:when test="${empty r.routineType}">-</ptc:when>
-														<ptc:otherwise><ptc:out value="${r.routineName}" default="(삭제된 루틴)" /></ptc:otherwise>
-													</ptc:choose></td>
 												<td class="text-muted text-truncate" style="max-width: 280px;"><ptc:out value="${r.memo}" /></td>
 											</tr>
 										</ptc:forEach>

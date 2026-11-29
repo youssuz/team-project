@@ -33,16 +33,6 @@
 								value="<ptc:out value='${createFailed ? param.exerciseDate : today}' />">
 						</div>
 						<div class="mb-3">
-							<label for="duration" class="form-label fw-bold">운동 시간 (분)</label>
-							<input type="number" id="duration" name="duration" class="form-control" min="1" max="1440"
-								placeholder="예: 60" value="<ptc:out value='${param.duration}' />">
-						</div>
-						<div class="mb-3">
-							<label for="amount" class="form-label fw-bold">운동량</label>
-							<input type="text" id="amount" name="amount" class="form-control" maxlength="100"
-								placeholder="예: 벤치프레스 60kg 5x5, 러닝 5km" value="<ptc:out value='${param.amount}' />">
-						</div>
-						<div class="mb-3">
 							<label for="routineType" class="form-label fw-bold">수행한 루틴</label>
 							<select id="routineType" name="routineType" class="form-select">
 								<option value="">선택 안 함</option>
@@ -54,6 +44,16 @@
 							<ptc:if test="${empty routineList}">
 								<div class="form-text">선택할 수 있는 루틴이 없습니다. 루틴을 배정받으면 여기에 나타납니다.</div>
 							</ptc:if>
+						</div>
+						<div class="mb-3">
+							<label for="duration" class="form-label fw-bold">운동 시간 (분)</label>
+							<input type="number" id="duration" name="duration" class="form-control" min="1" max="1440"
+								placeholder="예: 60" value="<ptc:out value='${param.duration}' />">
+						</div>
+						<div class="mb-3">
+							<label for="amount" class="form-label fw-bold">운동량</label>
+							<input type="text" id="amount" name="amount" class="form-control" maxlength="100"
+								placeholder="예: 벤치프레스 60kg 5x5, 러닝 5km" value="<ptc:out value='${param.amount}' />">
 						</div>
 						<div class="mb-4">
 							<label for="memo" class="form-label fw-bold">메모</label>
