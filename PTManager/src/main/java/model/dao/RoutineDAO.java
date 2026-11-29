@@ -1,4 +1,4 @@
-package persistence.dao;
+package model.dao;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -13,7 +13,7 @@ import org.apache.ibatis.session.SqlSessionFactoryBuilder;
 import service.dto.RoutineDTO;
 import service.dto.RoutineItemDTO;
 import service.dto.RoutinePlanDTO;
-import persistence.mybatis.RoutineMapper;
+import model.mybatis.RoutineMapper;
 
 public class RoutineDAO {
     private SqlSessionFactory sqlSessionFactory = createSqlSessionFactory();
@@ -73,9 +73,17 @@ public class RoutineDAO {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         
         try {
-            // mapped statement에 parameter setting 질의 실행, 결과 객체 생성, 반환
                 return sqlSession.getMapper(RoutineMapper.class)
                         .getAllRoutineItemsByIds(routineIds);
+            }finally {sqlSession.close();}
+    }
+    
+    public List<String> getRoutineMembers(int routineId) {
+        SqlSession sqlSession = sqlSessionFactory.openSession();
+        
+        try {
+                 return sqlSession.getMapper(RoutineMapper.class)
+                        .getRoutineMembers(routineId);
             }finally {sqlSession.close();}
     }
 }

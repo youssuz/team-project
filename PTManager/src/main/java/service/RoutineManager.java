@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-import persistence.dao.RoutineDAO;
+import model.dao.RoutineDAO;
 import service.dto.RoutineDTO;
 import service.dto.RoutineItemDTO;
 import service.dto.RoutinePlanDTO;
@@ -43,8 +43,12 @@ public class RoutineManager {
 //    public int update(Routine routine) throws SQLException, UserNotFoundException
 //    public int delete(String routineId) throws SQLException, UserNotFoundException
     
-    public RoutineDTO findRoutine(int routineId) throws SQLException {
-        return routineDAO.findRoutineById(routineId);
+    public RoutineDTO findRoutine(int routineId) throws SQLException, RoutineNotFoundException {
+        RoutineDTO routine = routineDAO.findRoutineById(routineId);
+        if (routine == null) {
+            throw new RoutineNotFoundException(routineId + "는 존재하지 않는 루틴 아이디입니다.");
+        }   
+        return routine;
     }    
     
     // 역할에 따라 생성 혹은 배정 루틴 조회
@@ -62,18 +66,21 @@ public class RoutineManager {
     public List<RoutineItemDTO> findRoutineItems(int routineId) throws SQLException {
         List<RoutineItemDTO>items = routineDAO.getAllRoutineItems(routineId);
         for (RoutineItemDTO item : items) {
-            if (item.getBNames() != null)
-                item.setBodyPartList(Arrays.asList(item.getBNames().split(",")));
+            if (item.getbNames() != null)
+                item.setBodyPartList(Arrays.asList(item.getbNames().split(",")));
         }
         return items;
     }
     public List<RoutinePlanDTO> findRoutinePlans(int routineId, int personalTrainingId) throws SQLException {
         List<RoutinePlanDTO> plans = routineDAO.getAllRoutinePlans(routineId, personalTrainingId);
         for (RoutinePlanDTO plan : plans) {
-            if (plan.getBNames() != null)
-                plan.setBodyPartList(Arrays.asList(plan.getBNames().split(",")));
+            if (plan.getbNames() != null)
+                plan.setBodyPartList(Arrays.asList(plan.getbNames().split(",")));
         }
         return plans;
+    }
+    public List<String> findRoutineMembers(int routineId) {
+        return routineDAO.getRoutineMembers(routineId);
     }
 
 }

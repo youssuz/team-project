@@ -52,7 +52,6 @@ public class ListRoutineController implements Controller{
             List<RoutineItemDTO> items = routine.getItems();
             if (items == null)
                 continue;
-            
             itemCounts.put(routineId, items.size());
             
             Set<String> bodyParts = new LinkedHashSet<>();
@@ -62,7 +61,6 @@ public class ListRoutineController implements Controller{
             }
             bodyPartsByRoutine.put(routineId, List.copyOf(bodyParts));
         }
-        
 
         // userList 객체와 현재 로그인한 사용자 ID를 request에 저장하여 전달
         request.setAttribute("routineList", routineList);
@@ -72,8 +70,8 @@ public class ListRoutineController implements Controller{
 //        request.setAttribute("curUserId", 
 //                UserSessionUtils.getLoginUserId(request.getSession()));     
 
-        // 사용자 리스트 화면으로 이동(forwarding)
-        return "/routine/routineList.jsp";        
+        // 루틴 리스트 화면으로 이동(forwarding)
+        return "/routine/routineList.jsp";
     }
 
 }

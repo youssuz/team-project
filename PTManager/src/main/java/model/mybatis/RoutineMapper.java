@@ -1,4 +1,4 @@
-package persistence.mybatis;
+package model.mybatis;
 
 import java.util.List;
 import java.util.Map;
@@ -24,6 +24,6 @@ public interface RoutineMapper {
             @Param("userId") String userId, 
             @Param("role") String role);
 
-
     Map<Integer, List<RoutineItemDTO>> getAllRoutineItemsByIds(List<Integer> routineIds);
+    List<String> getRoutineMembers(int routineId);
 }

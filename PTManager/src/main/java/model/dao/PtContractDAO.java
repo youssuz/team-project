@@ -1,4 +1,4 @@
-package persistence.dao;
+package model.dao;
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.*;
@@ -11,7 +11,7 @@ import org.apache.ibatis.session.SqlSessionFactory;
 import org.apache.ibatis.session.SqlSessionFactoryBuilder;
 
 import service.dto.PtContractDTO;
-import persistence.mybatis.PtContractMapper;
+import model.mybatis.PtContractMapper;
 
 public class PtContractDAO {
     
