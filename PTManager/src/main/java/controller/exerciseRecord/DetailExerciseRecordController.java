@@ -1,0 +1,57 @@
+package controller.exerciseRecord;
+
+import java.util.List;
+
+import controller.Controller;
+import controller.UserSessionUtils;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import service.ExerciseRecordManager;
+import service.RecordNotFoundException;
+import service.dto.ExerciseRecordDTO;
+import service.dto.RecordRoutineItemDTO;
+
+// 운동 기록 상세
+public class DetailExerciseRecordController implements Controller {
+	@Override
+	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
+		HttpSession session = request.getSession();
+		if (!UserSessionUtils.hasLogined(session)) {
+			return "redirect:/user/login";
+		}
+		String userId = UserSessionUtils.getLoginUserId(session);
+		request.setAttribute("curUserId", userId);
+
+		ExerciseRecordManager manager = ExerciseRecordManager.getInstance();
+
+		ExerciseRecordDTO exerciseRecord;
+		try {
+			long recordId = Long.parseLong(request.getParameter("recordId"));
+			exerciseRecord = manager.getExerciseRecord(recordId, userId);
+			request.setAttribute("exerciseRecord", exerciseRecord);
+		} catch (RecordNotFoundException e) {
+			return "redirect:/exerciseRecord/list";
+		} catch (NumberFormatException e) {
+			return "redirect:/exerciseRecord/list";
+		}
+
+		// 루틴 운동 목록 + 세트
+		try {
+			List<RecordRoutineItemDTO> routineDetail = manager.findRoutineDetail(exerciseRecord);
+			request.setAttribute("routineDetail", routineDetail);
+
+			boolean hasTarget = false;	// 목표 있는지
+			for (RecordRoutineItemDTO item : routineDetail) {
+				if (item.isHasTarget()) {
+					hasTarget = true;
+				}
+			}
+			request.setAttribute("routineHasTarget", hasTarget);
+		} catch (Exception e) {
+			request.setAttribute("routineDetailFailed", true);
+		}
+
+		return "/exerciseRecord/exerciseRecordDetailView.jsp";
+	}
+}
