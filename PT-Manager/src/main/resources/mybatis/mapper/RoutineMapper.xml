@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="model.dao.mybatis.mapper.RoutineMapper">
+
+	<select id="findRoutineById" parameterType="int" resultType="RoutineDTO">
+		SELECT "routineId", 
+		"routineName", 
+		"createdDate", 
+		"creatorName", 
+		"note"
+		FROM "RoutineDetail"
+		WHERE "routineId" = #{routineId}
+	</select>
+
+	<select id="getAllRoutineItems" resultType="RoutineItemDTO">
+		SELECT ri."routineItemId", 
+		"eName", 
+		LISTAGG("bName", ',') WITHIN GROUP(ORDER BY "bName") AS "bNames"
+		FROM "RoutineItem" ri
+		JOIN "Exercise" e ON ri."exerciseId" = e."exerciseId" 
+		LEFT JOIN "ExerciseTarget" et ON ri."exerciseId" = et."exerciseId"
+		LEFT JOIN "BodyPart" bp ON et."bodyPartId" = bp."bodyPartId"
+		WHERE "routineId" = #{routineId}
+		GROUP BY ri."routineItemId", "sequence", "eName" ORDER BY "sequence"
+	</select>
+	
+	<select id="getAllRoutinePlans" resultType="RoutinePlanDTO">
+		SELECT ri."routineItemId", 
+		"eName", 
+		LISTAGG("bName", ',') WITHIN GROUP(ORDER BY "bName") AS "bNames" , 
+		rip."targetWeight", rip."targetReps", rip."targetSets" 
+		FROM "RoutineItem" ri JOIN "Exercise" e ON ri."exerciseId" = e."exerciseId" 
+		JOIN "RoutineItemPlan" rip ON ri."routineItemId" = rip."routineItemId" 
+		LEFT JOIN "ExerciseTarget" et ON ri."exerciseId" = et."exerciseId" 
+		LEFT JOIN "BodyPart" bp ON et."bodyPartId" = bp."bodyPartId" 
+		WHERE "routineId" = #{routineId} AND "personalTrainingId" = #{personalTrainingId}
+		GROUP BY ri."routineItemId", "sequence", "eName", rip."targetWeight", rip."targetReps", rip."targetSets" 
+		ORDER BY ri."sequence" ASC
+	</select>
+	
+	<select id="getAllRoutinesByRole" resultType="RoutineDTO">
+		SELECT "routineId", "routineName", "createdDate", "creatorName", "note"
+		FROM "RoutineDetail"
+		<where>
+			<choose>
+				<when test="role == 'member'">
+					"memberId" = #{userId}</when>
+				<when test="role == 'trainer' or role == 'user'">
+					"creatorId" = #{userId}</when>
+			</choose>
+		</where>
+	</select>
+	
+	<select id="getAllRoutineItemsByIds">
+		SELECT ri."routineId", 
+		e."eName", 
+		LISTAGG(bp."bName", ',') WITHIN GROUP(ORDER BY bp."bName") AS "bNames"
+        FROM "RoutineItem" ri
+        JOIN "Exercise" e ON ri."exerciseId" = e."exerciseId"
+        LEFT JOIN "ExerciseTarget" et ON e."exerciseId" = et."exerciseId"
+        LEFT JOIN "BodyPart" bp ON et."bodyPartId" = bp."bodyPartId"
+        WHERE ri."routineId" IN
+		<foreach collection="routineIds"
+			item="id"
+			open="("
+			separator=","
+			close=")">
+			#{id}
+		</foreach>
+        GROUP BY ri."routineId", ri."routineItemId", ri."sequence", e."eName"
+        ORDER BY ri."routineId", ri."sequence", ri."routineItemId" ASC
+	</select>
+	
+</mapper>
