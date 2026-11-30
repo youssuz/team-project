@@ -7,9 +7,8 @@ import model.dto.PtContractDTO;
 public interface PtContractMapper {
     PtContractDTO findPtContractById(int ptContractId);
 
-    List<PtContractDTO> getAllContractsByRole(
-            @Param("userId") String userId,
-            @Param("role") String role);
+    List<PtContractDTO> getAllContracts(String userId);
+    
     int countPtRelation (
             @Param("trainerId") String trainerId, 
             @Param("memberId") String memberId);
