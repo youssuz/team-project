@@ -15,11 +15,11 @@
 	    </a>
 	    <hr>
 	    <ul class="nav nav-pills flex-column mb-auto">
-	        <li><a href="#" class="nav-link active">홈 (대시보드)</a></li>
+	        <li><a href="#" class="nav-link ${activeMenu eq 'exerciseRecord' or activeMenu eq 'dietRecord' ? 'text-white' : 'active'}">홈 (대시보드)</a></li>
 	        <li><a href="/routine/list" class="nav-link text-white">루틴 관리</a></li>
 	        <li><a href="#" class="nav-link text-white">루틴 추천</a></li>
-	        <li><a href="${pageContext.request.contextPath}/exerciseRecord/list" class="nav-link text-white">운동 기록</a></li>
-	        <li><a href="${pageContext.request.contextPath}/dietRecord/list" class="nav-link text-white">식단 기록</a></li>
+	        <li><a href="${pageContext.request.contextPath}/exerciseRecord/list" class="nav-link ${activeMenu eq 'exerciseRecord' ? 'active' : 'text-white'}">운동 기록</a></li>
+	        <li><a href="${pageContext.request.contextPath}/dietRecord/list" class="nav-link ${activeMenu eq 'dietRecord' ? 'active' : 'text-white'}">식단 기록</a></li>
 	        <li><a href="#" class="nav-link text-white">신체 변화 기록</a></li>
 	    </ul>
 	    <div class="dropdown mt-auto">
