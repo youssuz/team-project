@@ -13,11 +13,12 @@
     </a>
     <hr>
     <ul class="nav nav-pills flex-column mb-auto">
-        <li><a href="<c:url value='/main/memberMain' />"
+		<li><a href="<c:url value='/main/memberMain' />"
                class="nav-link ${fn:startsWith(uri, ctx.concat('/main/')) ? 'active' : 'text-white'}">홈 (대시보드)</a></li>
         <li><a href="<c:url value='/routine/list' />"
                class="nav-link ${fn:startsWith(uri, ctx.concat('/routine/')) ? 'active' : 'text-white'}">루틴 관리</a></li>
-        <li><a href="<c:url value='/routine/recommend' />" class="nav-link text-white">루틴 추천</a></li>
+        <li><a href="<c:url value='/routine/recommend'/>" 
+        		   class="nav-link ${fn:startsWith(uri, ctx.concat('/recommend/')) ? 'active' : 'text-white'}">루틴 추천</a></li>
         <li><a href="<c:url value='/exerciseRecord/list' />"
                class="nav-link ${fn:startsWith(uri, ctx.concat('/exerciseRecord/')) ? 'active' : 'text-white'}">운동 기록</a></li>
         <li><a href="<c:url value='/dietRecord/list' />"

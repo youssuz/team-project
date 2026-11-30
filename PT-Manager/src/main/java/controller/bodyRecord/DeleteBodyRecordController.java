@@ -40,7 +40,7 @@ public class DeleteBodyRecordController implements Controller {
             }
             req.setAttribute("deleteFailed", true);
             req.setAttribute("exception", e);
-            return "/WEB-INF/bodyRecord/bodyRecordDetailView.jsp";
+            return "/bodyRecord/bodyRecordDetailView.jsp";
         }
     }
 }

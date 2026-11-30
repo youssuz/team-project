@@ -22,7 +22,7 @@ public class ViewBodyRecordController implements Controller {
 
         try {
             req.setAttribute("bodyRecord", manager.findBodyRecord(bodyId, userId));
-            return "/WEB-INF/bodyRecord/bodyRecordDetailView.jsp";
+            return "/bodyRecord/bodyRecordDetailView.jsp";
         } catch (BodyRecordNotFoundException e) {
             // 없는 기록이거나 남의 기록 → 목록으로
             return "redirect:/bodyRecord/list";
