@@ -16,7 +16,7 @@
         <hr>
         <ul class="nav nav-pills flex-column mb-auto">
 	        <li><a href="#" class="nav-link active">홈 (대시보드)</a></li>
-	        <li><a href="#" class="nav-link text-white">담당 회원 관리</a></li>
+	        <li><a href="${pageContext.request.contextPath}/ptContract/list" class="nav-link text-white">담당 회원 관리</a></li>
 	        <li><a href="#" class="nav-link text-white">오늘의 PT 일정</a></li>
 	        <li><a href="${pageContext.request.contextPath}/routine/list" class="nav-link text-white">루틴 관리</a></li>
 	        <li><a href="#" class="nav-link text-white">루틴 템플릿</a></li>

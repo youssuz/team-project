@@ -1,6 +1,7 @@
 package model.dto;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class PtContractDTO {
 	private int ptContractId = 0;
@@ -60,29 +61,33 @@ public class PtContractDTO {
 	public void setStatus(String status) {
 		this.status = status;
 	}
-	public String getTName() {
+	public String gettName() {
 		return tName;
 	}
-	public void setTName(String tName) {
+	public void settName(String tName) {
 		this.tName = tName;
 	}
-	public String getTPhone() {
+	public String gettPhone() {
 		return tPhone;
 	}
-	public void setTPhone(String tPhone) {
+	public void settPhone(String tPhone) {
 		this.tPhone = tPhone;
 	}
-	public String getMName() {
+	public String getmName() {
 		return mName;
 	}
-	public void setMName(String mName) {
+	public void setmName(String mName) {
 		this.mName = mName;
 	}
-	public String getMPhone() {
+	public String getmPhone() {
 		return mPhone;
 	}
-	public void setMPhone(String mPhone) {
+	public void setmPhone(String mPhone) {
 		this.mPhone = mPhone;
+	}
+
+	public String getTrainingTime() {
+	    return trainingAt == null ? null : trainingAt.format(DateTimeFormatter.ofPattern("HH:mm"));
 	}
 	@Override
 	public String toString() {
