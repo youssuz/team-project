@@ -114,7 +114,8 @@ public class RoutineDAO {
             List<RoutinePlanDTO> planList = new ArrayList<>();
             while (rs.next()) {
             	RoutinePlanDTO plan = new RoutinePlanDTO();
-            	plan.seteName(rs.getString("eName"));
+                
+            	plan.setEName(rs.getString("eName"));
             	plan.setTargetWeight(rs.getDouble("targetWeight"));
             	plan.setTargetReps(rs.getInt("targetReps"));
             	plan.setTargetSets(rs.getInt("targetSets"));

@@ -15,7 +15,7 @@ import model.dto.RoutineDTO;
 import model.dto.RoutineItemDTO;
 import model.service.RoutineManager;
 
-public class ListRoutineController implements Controller{
+public class ListRoutineController implements Controller {
     // private static final int countPerPage = 100; // 한 화면에 출력할 사용자 수
 
     @Override
@@ -26,6 +26,7 @@ public class ListRoutineController implements Controller{
             // return "redirect:/user/login/form";      
             return "redirect:/user/login";      // login form 요청으로 redirect
         }
+
         String userId = (String) UserSessionUtils.getLoginUserId(session);
         String role = (String) session.getAttribute("role");  
 

@@ -16,40 +16,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>신체 변화 기록</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+	<style>
+		*{box-sizing:border-box;margin:0;font-family:'Pretendard',-apple-system,'Noto Sans KR',sans-serif}
+		body{color:var(--d);background:#fff}a{text-decoration:none;color:inherit}
+	</style>
 </head>
 <body>
 <div class="d-flex min-vh-100">
-
-    <!-- 사이드바 -->
-    <div class="d-flex flex-column flex-shrink-0 p-3 text-bg-dark" style="width: 280px;">
-        <a href="${ctx}/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
-            <span class="fs-4 fw-bold">PT Manager</span>
-        </a>
-        <hr>
-        <ul class="nav nav-pills flex-column mb-auto">
-            <li class="nav-item"><a href="${ctx}/user/main" class="nav-link text-white">홈 (대시보드)</a></li>
-            <li><a href="${ctx}/exerciseRecord/list" class="nav-link text-white">운동 기록</a></li>
-            <li><a href="${ctx}/dietRecord/list" class="nav-link text-white">식단 기록</a></li>
-            <li><a href="${ctx}/bodyRecord/list" class="nav-link active" aria-current="page">신체 변화 기록</a></li>
-            <li><a href="${ctx}/routine/recommend" class="nav-link text-white">루틴 추천</a></li>
-        </ul>
-        <hr>
-        <div class="dropdown">
-            <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                <strong><c:out value="${empty sessionScope.userId ? '회원' : sessionScope.userId}" /></strong>
-            </a>
-            <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
-                <li><a class="dropdown-item" href="#">프로필 설정</a></li>
-                <li><hr class="dropdown-divider"></li>
-                <li>
-                    <form method="post" action="${ctx}/user/logout" class="m-0">
-                        <button type="submit" class="dropdown-item">로그아웃</button>
-                    </form>
-                </li>
-            </ul>
-        </div>
-    </div>
-
+	<c:choose>
+		<c:when test="${sessionScope.role eq 'TRAINER'}">
+			<%@ include file="/WEB-INF/comm/trainerSidebar.jspf" %>
+		</c:when>
+		<c:when test="${sessionScope.role eq 'PTMEMBER'}">
+			<%@ include file="/WEB-INF/comm/ptMemberSidebar.jspf" %>
+		</c:when>
+		<c:otherwise>
+			<%@ include file="/WEB-INF/comm/memberSidebar.jspf" %> 
+		</c:otherwise>
+	</c:choose>
 	<!-- 내용 -->
 	<div class="flex-grow-1 p-4 overflow-auto bg-light">
 

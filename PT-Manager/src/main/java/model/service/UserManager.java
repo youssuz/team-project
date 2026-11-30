@@ -41,6 +41,10 @@ public class UserManager {
 		return accRepo.updateAccount(account);
 	}
 	
+	public int deleteAccount(String userId) {
+		return accRepo.deleteAccount(userId);
+	}
+	
 	public AccountDTO findAccount(String userId) throws SQLException, UserNotFoundException {
 		AccountDTO account = accRepo.getAccountById(userId);
 		
