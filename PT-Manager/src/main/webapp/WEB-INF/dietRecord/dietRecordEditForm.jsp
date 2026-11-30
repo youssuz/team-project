@@ -17,7 +17,17 @@
 </head>
 <body>
 	<div class="d-flex min-vh-100">
-		<%@ include file="/WEB-INF/comm/sidebar.jspf" %>
+		<c:choose>
+		    <c:when test="${sessionScope.role eq 'MEMBER'}">
+        			<%@ include file="/WEB-INF/comm/memberSidebar.jspf" %>
+		    </c:when>
+		    <c:when test="${sessionScope.role eq 'TRAINER'}">
+        			<%@ include file="/WEB-INF/comm/trainerSidebar.jspf" %>
+		    </c:when>
+		    <c:when test="${sessionScope.role eq 'PTMEMBER'}">
+        			<%@ include file="/WEB-INF/comm/ptMemberSidebar.jspf" %>
+		    </c:when>
+		</c:choose>
 
 		<main class="flex-grow-1 p-4 overflow-auto bg-light">
 			<div class="p-4 mb-4 rounded-4 bg-white shadow-sm">
