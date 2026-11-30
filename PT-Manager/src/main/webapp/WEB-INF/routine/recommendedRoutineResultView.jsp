@@ -16,6 +16,7 @@
 	※ EL 속성명 주의: getEName() → ${x.EName},  getBName() → ${x.BName}  (앞 두 글자가 대문자라 그대로 사용)
 --%>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
+<c:set var="activeMenu" value="recommend" scope="request" />
 <c:set var="res" value="${recommendResult}" />
 <%-- 부위별 막대 길이 계산용 최대값 --%>
 <c:set var="maxCount" value="0" />
@@ -36,35 +37,7 @@
 <div class="d-flex min-vh-100">
 
 	<!-- 사이드바 -->
-    <div class="d-flex flex-column flex-shrink-0 p-3 text-bg-dark" style="width: 280px;">
-        <a href="${ctx}/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
-            <span class="fs-4 fw-bold">PT Manager</span>
-        </a>
-        <hr>
-        <ul class="nav nav-pills flex-column mb-auto">
-            <li class="nav-item"><a href="${ctx}/user/main" class="nav-link text-white">홈 (대시보드)</a></li>
-            <li><a href="${ctx}/exerciseRecord/list" class="nav-link text-white">운동 기록</a></li>
-            <li><a href="${ctx}/dietRecord/list" class="nav-link text-white">식단 기록</a></li>
-            <li><a href="${ctx}/bodyRecord/list" class="nav-link text-white">신체 변화 기록</a></li>
-            <li><a href="${ctx}/routine/recommend" class="nav-link active" aria-current="page">루틴 추천</a></li>
-        </ul>
-        <hr>
-        <div class="dropdown">
-            <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                <strong><c:out value="${empty sessionScope.userId ? '회원' : sessionScope.userId}" /></strong>
-            </a>
-            <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
-                <li><a class="dropdown-item" href="#">프로필 설정</a></li>
-                <li><hr class="dropdown-divider"></li>
-                <li>
-                    <form method="post" action="${ctx}/user/logout" class="m-0">
-                        <button type="submit" class="dropdown-item">로그아웃</button>
-                    </form>
-                </li>
-            </ul>
-        </div>
-    </div>
-
+    <%@ include file="/WEB-INF/comm/sidebar.jspf" %>
 	<!-- 내용 -->
     <div class="flex-grow-1 p-4 overflow-auto bg-light">
 
