@@ -35,10 +35,10 @@ public class PtContractDAO {
             	pt.setTrainingAt(rs.getTimestamp("trainingAt").toLocalDateTime());
             	pt.setNote(rs.getString("note"));
             	pt.setStatus(rs.getString("status"));
-            	pt.setTName(rs.getString("tName"));
-            	pt.setTPhone(rs.getString("tPhone"));
-            	pt.setMName(rs.getString("mName"));
-            	pt.setMPhone(rs.getString("mPhone"));
+            	pt.settName(rs.getString("tName"));
+            	pt.settPhone(rs.getString("tPhone"));
+            	pt.setmName(rs.getString("mName"));
+            	pt.setmPhone(rs.getString("mPhone"));
             }
             	
             return pt;
@@ -72,10 +72,10 @@ public class PtContractDAO {
             	pt.setTrainingAt(rs.getTimestamp("trainingAt").toLocalDateTime());
             	pt.setNote(rs.getString("note"));
             	pt.setStatus(rs.getString("status"));
-            	pt.setTName(rs.getString("tName"));
-            	pt.setTPhone(rs.getString("tPhone"));
-            	pt.setMName(rs.getString("mName"));
-            	pt.setMPhone(rs.getString("mPhone"));
+            	pt.settName(rs.getString("tName"));
+            	pt.settPhone(rs.getString("tPhone"));
+            	pt.setmName(rs.getString("mName"));
+            	pt.setmPhone(rs.getString("mPhone"));
             	
             	contractList.add(pt);
             }
@@ -110,10 +110,10 @@ public class PtContractDAO {
             	pt.setTrainingAt(rs.getTimestamp("trainingAt").toLocalDateTime());
             	pt.setNote(rs.getString("note"));
             	pt.setStatus(rs.getString("status"));
-            	pt.setTName(rs.getString("tName"));
-            	pt.setTPhone(rs.getString("tPhone"));
-            	pt.setMName(rs.getString("mName"));
-            	pt.setMPhone(rs.getString("mPhone"));
+            	pt.settName(rs.getString("tName"));
+            	pt.settPhone(rs.getString("tPhone"));
+            	pt.setmName(rs.getString("mName"));
+            	pt.setmPhone(rs.getString("mPhone"));
             	
             	contractList.add(pt);
             }

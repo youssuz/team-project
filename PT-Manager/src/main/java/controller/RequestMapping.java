@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 import controller.bodyRecord.*;
 import controller.dietRecord.*;
 import controller.exerciseRecord.*;
+import controller.ptContract.ListPtContractController;
 import controller.routine.*;
 import controller.user.*;
 
@@ -57,10 +58,13 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
         mappings.put("/bodyRecord/delete", new DeleteBodyRecordController());     // POST
 
         // 운동 루틴 추천
-        mappings.put("/routine/list", new ListRoutineController());
+        mappings.put("/routine/list", new ListRoutineController());                       // GET
+        mappings.put("/routine/view", new ViewRoutineController());                       // GET
         mappings.put("/routine/recommend", new RecommendRoutineController());             // GET: 폼, POST: 추천
         mappings.put("/routine/recommend/save", new ApplyRecommendedRoutineController()); // POST
 
+        // pt 계약
+        mappings.put("/ptContract/list", new ListPtContractController());
         logger.info("Initialized Request Mapping!");
     }
     
