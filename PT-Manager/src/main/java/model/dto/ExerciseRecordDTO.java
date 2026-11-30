@@ -1,12 +1,11 @@
 package model.dto;
 
-import java.util.Date;
+import java.sql.Date;
 
-//ExerciseRecord 테이블 DTO
-//routineType에는 루틴 이름 말고 routineId를 문자열로 저장함 (VARCHAR2(5)라서 이름은 안 들어감)
-
+// ExerciseRecord 테이블 DTO
+// routineType에는 루틴 이름 말고 routineId를 문자열로 저장함 (VARCHAR2(5)라서 이름은 안 들어감)
 public class ExerciseRecordDTO {
-	private Long exerciseRecordId;	// 기록 번호 (comm_seq로 생성)
+	private long exerciseRecordId;	// 기록 번호 (comm_seq로 생성)
 	private String routineType;		// 수행한 루틴 번호(routineId), 선택 안 하면 null
 	private String routineName;		// 화면에 보여줄 루틴 이름 (조회할 때 조인해서 가져옴, DB에 저장 X)
 	private Date exerciseDate;		// 운동 날짜
@@ -15,9 +14,10 @@ public class ExerciseRecordDTO {
 	private String memo;			// 메모
 	private String userId;			// 작성자 아이디
 
-	public ExerciseRecordDTO() { }
+	public ExerciseRecordDTO() {
+	}
 
-	public ExerciseRecordDTO(Long exerciseRecordId, Date exerciseDate, Integer duration,
+	public ExerciseRecordDTO(long exerciseRecordId, Date exerciseDate, Integer duration,
 			String amount, String memo, String userId) {
 		this.exerciseRecordId = exerciseRecordId;
 		this.exerciseDate = exerciseDate;
@@ -27,11 +27,11 @@ public class ExerciseRecordDTO {
 		this.userId = userId;
 	}
 
-	public Long getExerciseRecordId() {
+	public long getExerciseRecordId() {
 		return exerciseRecordId;
 	}
 
-	public void setExerciseRecordId(Long exerciseRecordId) {
+	public void setExerciseRecordId(long exerciseRecordId) {
 		this.exerciseRecordId = exerciseRecordId;
 	}
 

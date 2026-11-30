@@ -37,7 +37,8 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
         mappings.put("/exerciseRecord/detail", new DetailExerciseRecordController());
         mappings.put("/exerciseRecord/update", new UpdateExerciseRecordController());	// GET: form, POST: 수정
         mappings.put("/exerciseRecord/delete", new DeleteExerciseRecordController());
-        mappings.put("/exerciseRecord/sets", new SaveExerciseSetController());	// POST: 실제로 한 세트 저장
+        mappings.put("/exerciseRecord/sets", new SaveExerciseSetController());	// POST: 세트 하나 추가
+        mappings.put("/exerciseRecord/sets/delete", new DeleteExerciseSetController());	// POST: 세트 하나 삭제
 
         // 식단 기록
         mappings.put("/dietRecord/list", new ListDietRecordController());

@@ -1,21 +1,22 @@
 package controller.dietRecord;
 
+import java.sql.Date;
+import java.sql.Timestamp;
+
 import controller.Controller;
 import controller.utils.RecordParamUtils;
 import controller.utils.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import model.dto.DietRecordDTO;
 import model.service.DietRecordManager;
 import model.service.exception.RecordNotFoundException;
+import model.dto.DietRecordDTO;
 
 /*
  * 식단 기록 수정
- * GET  /dietRecord/update?recordId= : 수정 폼 보여줌
- * POST /dietRecord/update : 수정하고 목록으로 이동, 실패하면 다시 폼으로
-*/
-
+ * GET : 수정 폼, POST : 수정
+ */
 public class UpdateDietRecordController implements Controller {
 	private static final String FORM = "/dietRecord/dietRecordEditForm.jsp";
 
@@ -27,31 +28,55 @@ public class UpdateDietRecordController implements Controller {
 		}
 		String userId = UserSessionUtils.getLoginUserId(session);
 		request.setAttribute("curUserId", userId);
+
 		DietRecordManager manager = DietRecordManager.getInstance();
 
-		if (request.getMethod().equals("GET")) {
+		if (request.getMethod().equals("GET")) {	// GET request
 			try {
-				long recordId = RecordParamUtils.toId(request.getParameter("recordId"));
-				request.setAttribute("dietRecord", manager.getDietRecord(recordId, userId));
-			} catch (RecordNotFoundException | IllegalArgumentException e) {
+				long recordId = Long.parseLong(request.getParameter("recordId"));
+				DietRecordDTO dietRecord = manager.getDietRecord(recordId, userId);
+				request.setAttribute("dietRecord", dietRecord);
+			} catch (RecordNotFoundException e) {
+				return "redirect:/dietRecord/list";
+			} catch (NumberFormatException e) {
 				return "redirect:/dietRecord/list";
 			}
 			return FORM;
 		}
 
-		request.setCharacterEncoding("UTF-8");	// 한글 깨짐 방지
+		// POST request
+		request.setCharacterEncoding("UTF-8");
+
 		DietRecordDTO dietRecord = null;
 		try {
-			long recordId = RecordParamUtils.toId(request.getParameter("recordId"));
-			dietRecord = CreateDietRecordController.fromRequest(request, userId);
+			long recordId = Long.parseLong(request.getParameter("recordId"));
+			Date mealDate = RecordParamUtils.toDate(request.getParameter("mealDate"));
+			String eatTimeStr = request.getParameter("eatTime");
+			String foodName = RecordParamUtils.toText(request.getParameter("foodName"));
+			Double amount = RecordParamUtils.toDouble(request.getParameter("amount"));
+			String memo = RecordParamUtils.toText(request.getParameter("memo"));
+
+			Timestamp eatTime = null;
+			if (mealDate != null && !RecordParamUtils.isEmpty(eatTimeStr)) {
+				eatTime = Timestamp.valueOf(mealDate + " " + eatTimeStr.trim() + ":00");
+			}
+
+			dietRecord = new DietRecordDTO();
 			dietRecord.setDietRecordId(recordId);
+			dietRecord.setMealDate(mealDate);
+			dietRecord.setEatTime(eatTime);
+			dietRecord.setFoodName(foodName);
+			dietRecord.setAmount(amount);
+			dietRecord.setMemo(memo);
+			dietRecord.setUserId(userId);
+
 			manager.updateDietRecord(dietRecord);
 			return "redirect:/dietRecord/list";
 		} catch (RecordNotFoundException e) {
 			return "redirect:/dietRecord/list";
 		} catch (Exception e) {
 			request.setAttribute("updateFailed", true);
-			request.setAttribute("e", e);
+			request.setAttribute("exception", e);
 			request.setAttribute("dietRecord", dietRecord);
 			return FORM;
 		}

@@ -1,20 +1,23 @@
 package model.dto;
 
-import java.util.Date;
+import java.sql.Date;
+import java.sql.Timestamp;
 
-//DietRecord 테이블 DTO
+// DietRecord 테이블 DTO
 public class DietRecordDTO {
-	private Long dietRecordId;		// 기록 번호 (comm_seq로 생성)
+	private long dietRecordId;		// 기록 번호 (comm_seq로 생성)
 	private Date mealDate;			// 식사 날짜
-	private Date eatTime;			// 먹은 시간 (DATE 컬럼이라 날짜+시간 같이 저장됨)
+	private Timestamp eatTime;			// 먹은 시간 (DATE 컬럼이라 날짜+시간 같이 저장됨)
 	private String foodName;		// 음식 이름
 	private Double amount;			// 섭취량
 	private String memo;			// 메모
 	private String userId;			// 작성자 아이디
 
-	public DietRecordDTO() { }
+	public DietRecordDTO() {
+	}
 
-	public DietRecordDTO(Long dietRecordId, Date mealDate, Date eatTime, String foodName,
+	// 조회/수정용
+	public DietRecordDTO(long dietRecordId, Date mealDate, Timestamp eatTime, String foodName,
 			Double amount, String memo, String userId) {
 		this.dietRecordId = dietRecordId;
 		this.mealDate = mealDate;
@@ -25,11 +28,11 @@ public class DietRecordDTO {
 		this.userId = userId;
 	}
 
-	public Long getDietRecordId() {
+	public long getDietRecordId() {
 		return dietRecordId;
 	}
 
-	public void setDietRecordId(Long dietRecordId) {
+	public void setDietRecordId(long dietRecordId) {
 		this.dietRecordId = dietRecordId;
 	}
 
@@ -41,11 +44,11 @@ public class DietRecordDTO {
 		this.mealDate = mealDate;
 	}
 
-	public Date getEatTime() {
+	public Timestamp getEatTime() {
 		return eatTime;
 	}
 
-	public void setEatTime(Date eatTime) {
+	public void setEatTime(Timestamp eatTime) {
 		this.eatTime = eatTime;
 	}
 

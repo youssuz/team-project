@@ -1,17 +1,16 @@
 package controller.dietRecord;
 
 import controller.Controller;
-import controller.utils.RecordParamUtils;
 import controller.utils.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import model.service.DietRecordManager;
 import model.service.exception.RecordNotFoundException;
+import model.dto.DietRecordDTO;
 
-/* 식단 기록 상세 보기 - GET /dietRecord/detail?recordId= */
+// 식단 기록 상세 보기
 public class DetailDietRecordController implements Controller {
-
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 		HttpSession session = request.getSession();
@@ -22,12 +21,16 @@ public class DetailDietRecordController implements Controller {
 		request.setAttribute("curUserId", userId);
 
 		try {
-			long recordId = RecordParamUtils.toId(request.getParameter("recordId"));
-			request.setAttribute("dietRecord",
-					DietRecordManager.getInstance().getDietRecord(recordId, userId));
-		} catch (RecordNotFoundException | IllegalArgumentException e) {
-			return "redirect:/dietRecord/list";	// 없는 기록이거나 남의 기록이면 목록으로
+			long recordId = Long.parseLong(request.getParameter("recordId"));
+			DietRecordManager manager = DietRecordManager.getInstance();
+			DietRecordDTO dietRecord = manager.getDietRecord(recordId, userId);
+			request.setAttribute("dietRecord", dietRecord);
+		} catch (RecordNotFoundException e) {
+			return "redirect:/dietRecord/list";
+		} catch (NumberFormatException e) {
+			return "redirect:/dietRecord/list";
 		}
+
 		return "/dietRecord/dietRecordDetailView.jsp";
 	}
 }

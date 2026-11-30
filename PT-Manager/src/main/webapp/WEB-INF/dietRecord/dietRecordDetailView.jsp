@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib prefix="ptc" uri="jakarta.tags.core"%>
+<%@ taglib prefix="c" uri="jakarta.tags.core"%>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt"%>
-<ptc:set var="activeMenu" value="dietRecord" scope="request" />
+<c:set var="activeMenu" value="dietRecord" scope="request" />
 <!doctype html>
 <html lang="ko">
 <head>
@@ -17,7 +17,7 @@
 
 		<main class="flex-grow-1 p-4 overflow-auto bg-light">
 			<div class="p-4 mb-4 rounded-4 bg-white shadow-sm">
-				<h2 class="fw-bold mb-1"><ptc:out value="${dietRecord.foodName}" /></h2>
+				<h2 class="fw-bold mb-1"><c:out value="${dietRecord.foodName}" /></h2>
 				<p class="mb-0 text-muted"><fmt:formatDate value="${dietRecord.eatTime}" pattern="yyyy년 M월 d일 HH:mm" /></p>
 			</div>
 
@@ -31,23 +31,23 @@
 						<dd class="col-sm-9"><fmt:formatDate value="${dietRecord.eatTime}" pattern="HH:mm" /></dd>
 
 						<dt class="col-sm-3 text-muted fw-normal">음식 이름</dt>
-						<dd class="col-sm-9"><ptc:out value="${dietRecord.foodName}" /></dd>
+						<dd class="col-sm-9"><c:out value="${dietRecord.foodName}" /></dd>
 
 						<dt class="col-sm-3 text-muted fw-normal">섭취량</dt>
-						<dd class="col-sm-9"><ptc:choose>
-								<ptc:when test="${empty dietRecord.amount}">-</ptc:when>
-								<ptc:otherwise><fmt:formatNumber value="${dietRecord.amount}" pattern="#,##0.#" /></ptc:otherwise>
-							</ptc:choose></dd>
+						<dd class="col-sm-9"><c:choose>
+								<c:when test="${empty dietRecord.amount}">-</c:when>
+								<c:otherwise><fmt:formatNumber value="${dietRecord.amount}" pattern="#,##0.#" /></c:otherwise>
+							</c:choose></dd>
 
 						<dt class="col-sm-3 text-muted fw-normal">메모</dt>
-						<dd class="col-sm-9" style="white-space: pre-wrap;"><ptc:out value="${dietRecord.memo}" default="-" /></dd>
+						<dd class="col-sm-9" style="white-space: pre-wrap;"><c:out value="${dietRecord.memo}" default="-" /></dd>
 					</dl>
 
 					<div class="d-flex gap-2 border-top pt-3 mt-3">
-						<a href="<ptc:url value='/dietRecord/list' />" class="btn btn-outline-secondary">목록</a>
-						<a href="<ptc:url value='/dietRecord/update?recordId=${dietRecord.dietRecordId}' />"
+						<a href="<c:url value='/dietRecord/list' />" class="btn btn-outline-secondary">목록</a>
+						<a href="<c:url value='/dietRecord/update?recordId=${dietRecord.dietRecordId}' />"
 							class="btn btn-dark">수정</a>
-						<form method="post" action="<ptc:url value='/dietRecord/delete' />" class="ms-auto"
+						<form method="post" action="<c:url value='/dietRecord/delete' />" class="ms-auto"
 							onsubmit="return confirm('이 식단 기록을 삭제할까요?');">
 							<input type="hidden" name="recordId" value="${dietRecord.dietRecordId}">
 							<button type="submit" class="btn btn-outline-danger">삭제</button>

@@ -9,12 +9,11 @@ import controller.utils.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import model.dto.ExerciseRecordDTO;
 import model.service.ExerciseRecordManager;
+import model.dto.ExerciseRecordDTO;
 
-/* 운동 기록 목록 - GET /exerciseRecord/list?startDate=&endDate= (날짜는 안 넣어도 됨) */
+/* 운동 기록 목록 - GET /exerciseRecord/list?startDate=&endDate= */
 public class ListExerciseRecordController implements Controller {
-
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 		HttpSession session = request.getSession();
@@ -26,14 +25,18 @@ public class ListExerciseRecordController implements Controller {
 
 		ExerciseRecordManager manager = ExerciseRecordManager.getInstance();
 		List<ExerciseRecordDTO> exerciseRecordList;
+
+		String startDateStr = request.getParameter("startDate");
+		String endDateStr = request.getParameter("endDate");
+
 		try {
-			Date startDate = RecordParamUtils.toDate(request.getParameter("startDate"), "시작일", false);
-			Date endDate = RecordParamUtils.toDate(request.getParameter("endDate"), "종료일", false);
+			Date startDate = RecordParamUtils.toDate(startDateStr);
+			Date endDate = RecordParamUtils.toDate(endDateStr);
 			exerciseRecordList = manager.findExerciseRecords(userId, startDate, endDate);
 		} catch (IllegalArgumentException e) {
-			// 날짜를 잘못 넣으면 경고 띄우고 전체 목록 보여줌
+			// 날짜 잘못 넣으면 전체 목록
 			request.setAttribute("searchFailed", true);
-			request.setAttribute("e", e);
+			request.setAttribute("exception", e);
 			exerciseRecordList = manager.findExerciseRecords(userId, null, null);
 		}
 
