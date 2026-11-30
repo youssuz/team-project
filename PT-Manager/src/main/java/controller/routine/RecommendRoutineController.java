@@ -16,11 +16,15 @@ public class RecommendRoutineController implements Controller {
 
     @Override
     public String execute(HttpServletRequest req, HttpServletResponse resp) throws Exception {
-        if (!SessionUtils.isPost(req)) {
+        String userId = SessionUtils.getLoginUserId(req);
+        if (userId == null) {
+            return "redirect:/user/login";
+        }
+        
+    	if (!SessionUtils.isPost(req)) {
             return "/WEB-INF/routine/routineRecommendRequest.jsp";
         }
 
-        String userId = SessionUtils.getLoginUserId(req);
         int periodDays = toInt(req.getParameter("periodDays"), 14);
         int exerciseCount = toInt(req.getParameter("exerciseCount"), 5);
 

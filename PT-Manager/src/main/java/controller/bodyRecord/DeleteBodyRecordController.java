@@ -18,11 +18,15 @@ public class DeleteBodyRecordController implements Controller {
 
     @Override
     public String execute(HttpServletRequest req, HttpServletResponse resp) throws Exception {
-        if (!SessionUtils.isPost(req)) { // 주소창으로 GET 요청하면 삭제하지 않음
+        String userId = SessionUtils.getLoginUserId(req);
+        if (userId == null) {
+            return "redirect:/user/login";
+        }
+        
+    	if (!SessionUtils.isPost(req)) { // 주소창으로 GET 요청하면 삭제하지 않음
             return "redirect:/bodyRecord/list";
         }
 
-        String userId = SessionUtils.getLoginUserId(req);
         int bodyId = BodyRecordParams.toBodyId(req);
 
         try {
