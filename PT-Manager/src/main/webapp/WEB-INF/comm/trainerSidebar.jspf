@@ -15,10 +15,13 @@
     </a>
     <hr>
     <ul class="nav nav-pills flex-column mb-auto">
-        <li><a href="<c:url value='/main/trainerMain' />" class="nav-link ${fn:startsWith(uri, ctx.concat('/main/')) ? 'active' : 'text-white'}">홈 (대시보드)</a></li>
-        <li><a href="<c:url value='/ptContract/list'/>" class="nav-link ${fn:startsWith(uri, ctx.concat('/ptContract/')) ? 'active' : 'text-white'}">담당 회원 관리</a></li>
+		<li><a href="<c:url value='/main/trainerMain' />" 
+			   class="nav-link ${fn:startsWith(uri, ctx.concat('/main/')) ? 'active' : 'text-white'}">홈 (대시보드)</a></li>
+        <li><a href="<c:url value='/ptContract/list'/>" 
+        		   class="nav-link ${fn:startsWith(uri, ctx.concat('/ptContract/')) ? 'active' : 'text-white'}">담당 회원 관리</a></li>
         <li><a href="#" class="nav-link text-white">오늘의 PT 일정</a></li>
-        <li><a href="<c:url value='/routine/list'/>" class="nav-link ${fn:startsWith(uri, ctx.concat('/routine/')) ? 'active' : 'text-white'}">루틴 관리</a></li>
+        <li><a href="<c:url value='/routine/list'/>" 
+        		   class="nav-link ${fn:startsWith(uri, ctx.concat('/routine/')) ? 'active' : 'text-white'}">루틴 관리</a></li>
         <li><a href="#" class="nav-link text-white">루틴 템플릿</a></li>
         <li><a href="#" class="nav-link text-white">운동 종목 조회</a></li>
     </ul>

@@ -30,6 +30,6 @@ public class ListBodyRecordController implements Controller {
         req.setAttribute("weeklyStats", manager.findWeeklyStats(userId, startDate, endDate));
         req.setAttribute("startDate", startDate);
         req.setAttribute("endDate", endDate);
-        return "/WEB-INF/bodyRecord/bodyRecordList.jsp";
+        return "/bodyRecord/bodyRecordList.jsp";
     }
 }

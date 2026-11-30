@@ -49,7 +49,7 @@
                     <div class="card-body p-4 d-flex flex-column">
                         <h4 class="card-title fw-bold mb-4">추천 조건 설정</h4>
 
-                        <form method="post" action="${ctx}/routine/recommend" class="d-flex flex-column flex-grow-1">
+                        <form method="post" action="<c:url value='/routine/recommend'/>" class="d-flex flex-column flex-grow-1">
                             <div class="mb-4">
                                 <label class="form-label fw-semibold">분석 기간</label>
                                 <div class="d-flex flex-wrap gap-2">

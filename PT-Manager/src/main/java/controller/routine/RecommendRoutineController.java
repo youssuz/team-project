@@ -22,7 +22,7 @@ public class RecommendRoutineController implements Controller {
         }
         
     	if (!SessionUtils.isPost(req)) {
-            return "/WEB-INF/routine/routineRecommendRequest.jsp";
+            return "/routine/routineRecommendRequest.jsp";
         }
 
         int periodDays = toInt(req.getParameter("periodDays"), 14);
@@ -31,7 +31,7 @@ public class RecommendRoutineController implements Controller {
         // 범위 밖 값은 RecommendManager가 기본값으로 보정
         req.setAttribute("recommendResult", manager.recommendRoutine(userId, periodDays, exerciseCount));
         req.setAttribute("exerciseCount", exerciseCount);
-        return "/WEB-INF/routine/recommendedRoutineResultView.jsp";
+        return "/routine/recommendedRoutineResultView.jsp";
     }
 
     private int toInt(String s, int defaultValue) {

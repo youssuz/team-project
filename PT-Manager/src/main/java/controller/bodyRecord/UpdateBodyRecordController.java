@@ -17,7 +17,7 @@ import model.service.exception.ExistingBodyRecordException;
 */
 
 public class UpdateBodyRecordController implements Controller {
-    private static final String FORM = "/WEB-INF/bodyRecord/bodyEditForm.jsp";
+    private static final String FORM = "/bodyRecord/bodyEditForm.jsp";
     private final BodyRecordManager manager = BodyRecordManager.getInstance();
 
     @Override
