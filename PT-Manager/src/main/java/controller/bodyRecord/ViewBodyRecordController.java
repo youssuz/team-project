@@ -14,7 +14,11 @@ public class ViewBodyRecordController implements Controller {
     @Override
     public String execute(HttpServletRequest req, HttpServletResponse resp) throws Exception {
         String userId = SessionUtils.getLoginUserId(req);
+        if (userId == null) {
+            return "redirect:/user/login";
+        }
         int bodyId = BodyRecordParams.toBodyId(req);
+        
 
         try {
             req.setAttribute("bodyRecord", manager.findBodyRecord(bodyId, userId));

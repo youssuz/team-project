@@ -44,13 +44,13 @@ public class RecommendDAO {
 		List<BodyPartCountDTO> list = new ArrayList<BodyPartCountDTO>();
 
 		StringBuffer query = new StringBuffer();
-		query.append("SELECT bp.\"bodyPartId\", bp.\"name\" AS \"bName\", COUNT(p.\"exerciseRecordId\") AS \"cnt\" ");
+		query.append("SELECT bp.\"bodyPartId\", bp.\"bName\", COUNT(p.\"exerciseRecordId\") AS \"cnt\" ");
 		query.append("FROM \"BodyPart\" bp ");
 		query.append("LEFT JOIN \"ExerciseTarget\" et ON bp.\"bodyPartId\" = et.\"bodyPartId\" ");
 		query.append("LEFT JOIN (" + PERFORMED_EXERCISES);
 		query.append("           AND er.\"exerciseDate\" >= TRUNC(SYSDATE) - ?) p ");
 		query.append("       ON et.\"exerciseId\" = p.\"exerciseId\" ");
-		query.append("GROUP BY bp.\"bodyPartId\", bp.\"name\" ");
+		query.append("GROUP BY bp.\"bodyPartId\", bp.\"bName\" ");
 		query.append("ORDER BY \"cnt\" ASC, bp.\"bodyPartId\" ASC");
 
 		jdbcUtil.setSqlAndParameters(query.toString(), new Object[] { memberId, periodDays });
@@ -77,7 +77,7 @@ public class RecommendDAO {
 		List<ExerciseCandidateDTO> list = new ArrayList<ExerciseCandidateDTO>();
 
 		StringBuffer query = new StringBuffer();
-		query.append("SELECT e.\"exerciseId\", e.\"eName\", bp.\"bodyPartId\", bp.\"name\" AS \"bName\", ");
+		query.append("SELECT e.\"exerciseId\", e.\"eName\", bp.\"bodyPartId\", bp.\"bName\", ");
 		query.append("       h.\"lastDate\" ");
 		query.append("FROM \"Exercise\" e ");
 		query.append("JOIN \"ExerciseTarget\" et ON e.\"exerciseId\" = et.\"exerciseId\" ");

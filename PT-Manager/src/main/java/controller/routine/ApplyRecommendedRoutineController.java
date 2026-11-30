@@ -19,12 +19,16 @@ import jakarta.servlet.http.HttpServletResponse;
 */
 
 public class ApplyRecommendedRoutineController implements Controller {
-    /** TODO: 수지님이 만든 루틴 생성 폼 경로로 맞춰야함 (MVC설계서에는 일케 나와있긴 함 → /routine/createForm.jsp) */
+    /** TODO: 수지님이 만든 루틴 생성 폼 경로로 맞춰야함 (일단은 MVC설계서 기준으로 작성함 → /routine/createForm.jsp) */
     private static final String ROUTINE_CREATE_FORM = "/WEB-INF/routine/createForm.jsp";
 
     @Override
     public String execute(HttpServletRequest req, HttpServletResponse resp) throws Exception {
-        if (!SessionUtils.isPost(req)) {
+    	if (SessionUtils.getLoginUserId(req) == null) {
+            return "redirect:/user/login";
+        }
+    	
+    	if (!SessionUtils.isPost(req)) {
             return "redirect:/routine/recommend";
         }
 

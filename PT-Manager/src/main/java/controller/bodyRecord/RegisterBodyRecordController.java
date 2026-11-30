@@ -20,11 +20,15 @@ public class RegisterBodyRecordController implements Controller {
 
     @Override
     public String execute(HttpServletRequest req, HttpServletResponse resp) throws Exception {
-        if (!SessionUtils.isPost(req)) {
+        String userId = SessionUtils.getLoginUserId(req);
+        if (userId == null) {
+            return "redirect:/user/login";
+        }
+        
+    	if (!SessionUtils.isPost(req)) {
             return FORM;
         }
 
-        String userId = SessionUtils.getLoginUserId(req);
         BodyRecordDTO record = null;
         try {
             record = BodyRecordParams.toDTO(req, userId);

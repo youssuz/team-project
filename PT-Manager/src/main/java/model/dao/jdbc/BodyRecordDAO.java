@@ -32,7 +32,7 @@ public class BodyRecordDAO {
 
 		StringBuffer sql = new StringBuffer();
 		sql.append("INSERT INTO \"BodyRecord\" (" + COLUMNS + ") ");
-		sql.append("VALUES (\"body_record_seq\".NEXTVAL, ?, ?, ?, ?, ?)");
+		sql.append("VALUES (\"comm_seq\".NEXTVAL, ?, ?, ?, ?, ?)");
 
 		Object[] param = new Object[] { record.getMemberId(), record.getMeasureDate(), record.getWeight(),
 				record.getMuscleMass(), record.getBodyFatRate() };
