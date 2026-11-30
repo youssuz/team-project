@@ -7,8 +7,10 @@ import java.util.Map;
 import java.util.Set;
 
 import controller.Controller;
+import controller.utils.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import model.dto.RoutineDTO;
 import model.dto.RoutineItemDTO;
 import model.service.RoutineManager;
@@ -19,25 +21,18 @@ public class ListRoutineController implements Controller{
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
         // 로그인 여부 확인
-//        if (!UserSessionUtils.hasLogined(request.getSession())) {
-//            // return "redirect:/user/login/form";      
-//            return "redirect:/user/login";      // login form 요청으로 redirect
-//        }
-        
-        /*
-        String currentPageStr = request.getParameter("currentPage");    
-        int currentPage = 1;
-        if (currentPageStr != null && !currentPageStr.equals("")) {
-            currentPage = Integer.parseInt(currentPageStr);
-        }       
-        */
-        
+        HttpSession session = request.getSession();
+        if (!UserSessionUtils.hasLogined(session)) {
+            // return "redirect:/user/login/form";      
+            return "redirect:/user/login";      // login form 요청으로 redirect
+        }
+        String userId = (String) session.getAttribute(UserSessionUtils.USER_SESSION_KEY);
+        String role = (String) session.getAttribute("role");  
+
         RoutineManager manager = RoutineManager.getInstance();
         
-        String userId = "trainer01";
-        String role = "trainer";
         boolean canCreateRoutine = true;
-        if (role.equals("ptMember"))
+        if (role.equals("PTMEMBER"))
                 canCreateRoutine = false;
         
         List<RoutineDTO> routineList = manager.findRoutineList(userId, role); 
@@ -65,6 +60,7 @@ public class ListRoutineController implements Controller{
 
         // userList 객체와 현재 로그인한 사용자 ID를 request에 저장하여 전달
         request.setAttribute("routineList", routineList);
+        request.setAttribute("userRole", role);
         request.setAttribute("canCreateRoutine", canCreateRoutine);
         request.setAttribute("itemCounts", itemCounts);
         request.setAttribute("bodyPartsByRoutine", bodyPartsByRoutine);

@@ -4,7 +4,7 @@
 <mapper namespace="model.dao.mybatis.mapper.RoutineMapper">
 
 	<select id="findRoutineById" parameterType="int" resultType="RoutineDTO">
-		SELECT "routineId", 
+		SELECT DISTINCT "routineId", 
 		"routineName", 
 		"createdDate", 
 		"creatorName", 
@@ -40,36 +40,21 @@
 	</select>
 	
 	<select id="getAllRoutinesByRole" resultType="RoutineDTO">
-		SELECT "routineId", "routineName", "createdDate", "creatorName", "note"
+		SELECT DISTINCT "routineId", "routineName", "createdDate", "creatorName", "note"
 		FROM "RoutineDetail"
 		<where>
 			<choose>
-				<when test="role == 'member'">
+				<when test="role == 'PTMEMBER'">
 					"memberId" = #{userId}</when>
-				<when test="role == 'trainer' or role == 'user'">
+				<when test="role == 'TRAINER' or role == 'MEMBER'">
 					"creatorId" = #{userId}</when>
 			</choose>
 		</where>
+		ORDER BY "routineId"
 	</select>
-	
-	<select id="getAllRoutineItemsByIds">
-		SELECT ri."routineId", 
-		e."eName", 
-		LISTAGG(bp."bName", ',') WITHIN GROUP(ORDER BY bp."bName") AS "bNames"
-        FROM "RoutineItem" ri
-        JOIN "Exercise" e ON ri."exerciseId" = e."exerciseId"
-        LEFT JOIN "ExerciseTarget" et ON e."exerciseId" = et."exerciseId"
-        LEFT JOIN "BodyPart" bp ON et."bodyPartId" = bp."bodyPartId"
-        WHERE ri."routineId" IN
-		<foreach collection="routineIds"
-			item="id"
-			open="("
-			separator=","
-			close=")">
-			#{id}
-		</foreach>
-        GROUP BY ri."routineId", ri."routineItemId", ri."sequence", e."eName"
-        ORDER BY ri."routineId", ri."sequence", ri."routineItemId" ASC
+		<select id="getRoutineMembers" resultType="String">
+		SELECT m."name"
+		FROM "RoutineDetail" r JOIN "Account" m ON r."memberId" = m."userId"
+		WHERE "routineId" = #{routineId}
 	</select>
-	
 </mapper>

@@ -57,6 +57,7 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
 
         // 운동 루틴 추천
         mappings.put("/routine/list", new ListRoutineController());
+        mappings.put("/routine/view", new ViewRoutineController());
         mappings.put("/routine/recommend", new RecommendRoutineController());             // GET: 폼, POST: 추천
         mappings.put("/routine/recommend/save", new ApplyRecommendedRoutineController()); // POST
 
