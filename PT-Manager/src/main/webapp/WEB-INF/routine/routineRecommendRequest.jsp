@@ -7,7 +7,6 @@
   기본값 : RecommendManager.DEFAULT_PERIOD_DAYS(14), DEFAULT_EXERCISE_COUNT(5)
 --%>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
-<c:set var="activeMenu" value="recommend" scope="request" />
 <c:set var="selPeriod" value="${empty param.periodDays ? 14 : param.periodDays}" />
 <c:set var="selCount" value="${empty param.exerciseCount ? 5 : param.exerciseCount}" />
 <!doctype html>
@@ -17,13 +16,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>루틴 추천</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+	<style>
+		*{box-sizing:border-box;margin:0;font-family:'Pretendard',-apple-system,'Noto Sans KR',sans-serif}
+		body{color:var(--d);background:#fff}a{text-decoration:none;color:inherit}
+	</style>
 </head>
 
 <body>
 <div class="d-flex min-vh-100">
-
-	<!-- 사이드바 -->
-    <%@ include file="/WEB-INF/comm/sidebar.jspf" %>
+	<c:choose>
+		<c:when test="${sessionScope.role eq 'TRAINER'}">
+			<%@ include file="/WEB-INF/comm/trainerSidebar.jspf" %>
+		</c:when>
+		<c:when test="${sessionScope.role eq 'PTMEMBER'}">
+			<%@ include file="/WEB-INF/comm/ptMemberSidebar.jspf" %>
+		</c:when>
+		<c:otherwise>
+			<%@ include file="/WEB-INF/comm/memberSidebar.jspf" %> 
+		</c:otherwise>
+	</c:choose>
 	<!-- 내용 -->
     <div class="flex-grow-1 p-4 overflow-auto bg-light">
 

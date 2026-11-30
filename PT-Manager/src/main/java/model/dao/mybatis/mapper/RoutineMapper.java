@@ -1,7 +1,6 @@
 package model.dao.mybatis.mapper;
 
 import java.util.List;
-import java.util.Map;
 
 import org.apache.ibatis.annotations.Param;
 
@@ -21,6 +20,6 @@ public interface RoutineMapper {
     List<RoutineDTO> getAllRoutinesByRole(
             @Param("userId") String userId, 
             @Param("role") String role);
-
-    Map<Integer, List<RoutineItemDTO>> getAllRoutineItemsByIds(List<Integer> routineIds);
+    
+    List<String> getRoutineMembers(int routineId);
 }

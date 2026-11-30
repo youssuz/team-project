@@ -28,6 +28,8 @@ public class LoginController implements Controller {
 			// 로그인 실패
 			if (!manager.login(userId, password)) {
 				request.setAttribute("loginFailed", true);
+				request.setAttribute("errorMessage", "로그인을 실패했습니다.");
+				request.setAttribute("userId", userId);
 				return "/user/login.jsp";
 			}
 			
@@ -45,8 +47,9 @@ public class LoginController implements Controller {
 			
 			// 세션에 사용자 아이디와 역할 저장
 			HttpSession session = request.getSession();
-			session.setAttribute(UserSessionUtils.USER_SESSION_KEY, userId);
-			session.setAttribute("role", account.getRole());
+			session.setAttribute(UserSessionUtils.USER_SESSION_KEY, userId); // ID 저장
+			session.setAttribute("loginUserName", account.getName()); // 이름 저장
+			session.setAttribute("role", account.getRole()); // 권한 저장
 			
 			String role = account.getRole();
 			
@@ -63,7 +66,8 @@ public class LoginController implements Controller {
 			logger.error("로그인 처리 중 에러 발생: ", e);
 			
 			request.setAttribute("loginFailed", true);
-			request.setAttribute("exception", e);
+			request.setAttribute("errorMessage", "로그인을 실패했습니다.");
+			request.setAttribute("userId", userId);
 			return "/user/login.jsp";
 		}
 	}

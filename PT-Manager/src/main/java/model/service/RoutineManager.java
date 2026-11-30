@@ -8,6 +8,7 @@ import model.dao.mybatis.RoutineRepository;
 import model.dto.RoutineDTO;
 import model.dto.RoutineItemDTO;
 import model.dto.RoutinePlanDTO;
+import model.service.exception.RoutineNotFoundException;
 
 /*
  * 루틴 관리 API를 사용하는 개발자들이 직접 접근하게 되는 클래스.
@@ -41,7 +42,7 @@ public class RoutineManager {
 //    public int update(Routine routine) throws SQLException, UserNotFoundException
 //    public int delete(String routineId) throws SQLException, UserNotFoundException
     
-    public RoutineDTO findRoutine(int routineId) throws SQLException {
+    public RoutineDTO findRoutine(int routineId) throws SQLException, RoutineNotFoundException {
         return routineRepo.findRoutineById(routineId);
     }    
     
@@ -68,10 +69,13 @@ public class RoutineManager {
     public List<RoutinePlanDTO> findRoutinePlans(int routineId, int personalTrainingId) throws SQLException {
         List<RoutinePlanDTO> plans = routineRepo.getAllRoutinePlans(routineId, personalTrainingId);
         for (RoutinePlanDTO plan : plans) {
-            if (plan.getBNames() != null)
-            	    plan.setBodyPartList(Arrays.asList(plan.getBNames().split(",")));
+            if (plan.getbNames() != null)
+            	    plan.setBodyPartList(Arrays.asList(plan.getbNames().split(",")));
         }
         return plans;
+    }
+    public List<String> findRoutineMembers(int routineId) {
+        return routineRepo.getRoutineMembers(routineId);
     }
 
 }

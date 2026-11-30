@@ -34,13 +34,13 @@ public class PtContractRepository {
         }finally {sqlSession.close();}
     }
 
-    public List<PtContractDTO> getAllContractsByRole(String userId, String role) {
+    public List<PtContractDTO> getAllContracts(String userId) {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         
         try {
             // mapped statement에 parameter setting 질의 실행, 결과 객체 생성, 반환
             return sqlSession.getMapper(PtContractMapper.class)
-                    .getAllContractsByRole(userId, role);
+                    .getAllContracts(userId);
         }finally {sqlSession.close();}
     }
     

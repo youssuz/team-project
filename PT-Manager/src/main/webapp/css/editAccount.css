@@ -1,0 +1,26 @@
+	:root{--p:#0D6EFD;--d:#14161a;--g:#f5f6f8;--t:#555}
+	*{box-sizing:border-box;margin:0;font-family:'Pretendard',-apple-system,'Noto Sans KR',sans-serif}
+	body{color:var(--d);background:#fff}a{text-decoration:none;color:inherit}
+	.logo{font-weight:800;font-size:20px}.logo b{color:var(--p)}
+	.btn{padding:10px 20px;border-radius:8px;border:1px solid var(--d);background:#fff;cursor:pointer;font-size:14px}
+	.btn.p{background:var(--p);border-color:var(--p);color:#fff}
+	.btn.danger{border-color:#dc3545;color:#dc3545}
+	.app{display:flex;min-height:100vh;background:var(--g)}
+	.side{width:230px;background:var(--d);color:#fff;padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+	.side .logo{margin:0 8px 24px}
+	.side a{display:block;padding:12px;border-radius:8px;margin-bottom:4px;font-size:14px;color:#bbb}.side a.on,.side a:hover{background:#262a31;color:#fff}
+	.side .bottom{margin-top:auto;border-top:1px solid #333;padding-top:14px}
+	.main{flex:1;padding:28px 4%}.content{max-width:560px;margin:0 auto}.top{margin-bottom:24px}
+	.top h2{font-size:24px}.top p{color:var(--t);font-size:14px;margin-top:4px}
+	.badge{background:#e8f0ff;color:var(--p);padding:4px 12px;border-radius:20px;font-size:13px;font-weight:600}
+	.panel{background:#fff;border-radius:16px;padding:28px;margin-bottom:20px}
+	.panel h3{font-size:16px;margin-bottom:4px}.panel .desc{color:var(--t);font-size:13px;margin-bottom:20px}
+	.field{margin-bottom:16px}.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+	.field input[type=text],.field input[type=password]{width:100%;padding:11px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+	.field input:focus{outline:none;border-color:var(--p)}
+	.field input[readonly]{background:#f0f1f3;color:#888}
+	.field .hint{font-size:12px;color:var(--t);margin-top:4px}
+	.msg{padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:16px}
+	.msg.ok{background:#e6f6ec;color:#1b7a3d}.msg.err{background:#ffe9e9;color:#c62828}
+	.msg:empty {display: none;}
+	.panel.warn{border:1px solid #f3c4c9}

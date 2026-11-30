@@ -72,15 +72,12 @@ public class RoutineRepository {
         		sqlSession.close();
         	}
     }
-    
-    public Map<Integer, List<RoutineItemDTO>> getAllRoutineItemsByIds(List<Integer> routineIds) {
+    public List<String> getRoutineMembers(int routineId) {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         
         try {
-            // mapped statement에 parameter setting 질의 실행, 결과 객체 생성, 반환
-        		return sqlSession.getMapper(RoutineMapper.class).getAllRoutineItemsByIds(routineIds);
-        } finally {
-        		sqlSession.close();
-        	}
+                 return sqlSession.getMapper(RoutineMapper.class)
+                        .getRoutineMembers(routineId);
+            }finally {sqlSession.close();}
     }
 }

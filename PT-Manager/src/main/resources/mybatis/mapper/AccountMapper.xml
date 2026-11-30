@@ -63,6 +63,7 @@
 	</delete>
 	
 	<!-- 사용자 정보 수정 -->
+	<!-- 
 	<update id="updateAccount" parameterType="AccountDTO">
 		UPDATE "Account" SET 
 		"password"= #{password},
@@ -71,5 +72,18 @@
         "phone" = #{phone}, 
         "height" = #{height}
         WHERE "userId" = #{userId}
+	</update>
+	-->
+	
+	<update id="updateAccount" parameterType="AccountDTO">
+		UPDATE "Account"
+		<set>
+			<if test="password != null and password != ''">"password" = #{password},</if>
+			<if test="name != null and name != ''">"name" = #{name},</if>
+			<if test="email != null and email != ''">"email" = #{email},</if>
+			<if test="phone != null and phone != ''">"phone" = #{phone},</if>
+			<if test="height != null and height != ''">"height" = #{height},</if>
+		</set>
+		WHERE "userId" = #{userId}
 	</update>
 </mapper>
