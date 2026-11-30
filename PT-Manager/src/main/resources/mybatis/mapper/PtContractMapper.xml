@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="model.dao.mybatis.mapper.PtContractMapper">
+
+	<select id="findPtContractById" parameterType="int" resultType="PtContractDTO">
+		SELECT "personalTrainingId" AS "ptContractId", 
+		"dayOfTheWeek", 
+		"trainingAt", 
+		"note", 
+		"status",
+        "tName", "tPhone", "mName", "mPhone"
+        FROM "PtContractDetail"
+        WHERE "personalTrainingId" = #{ptContractId}
+	</select>
+
+	<select id="getAllContractsByRole" resultType="PtContractDTO">
+		SELECT "personalTrainingId" AS "ptContractId", 
+		"dayOfTheWeek", "trainingAt", "note", "status",
+        "tName", "tPhone", "mName", "mPhone"
+        FROM "PtContractDetail"
+        <where>
+			<choose>
+				<when test="role == 'member'">
+					"memberId" = #{userId}</when>
+				<when test="role == 'trainer'">
+					"trainerId" = #{userId}</when>
+			</choose>
+		</where>
+	</select>
+	
+	<select id="countPtRelation" resultType="int">
+		SELECT COUNT(*) 
+		FROM "PersonalTraining" 
+		WHERE "trainerId" = #{trainerId} AND "memberId" = #{memberId}
+	</select>
+</mapper>
