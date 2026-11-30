@@ -20,14 +20,18 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
 
 	// 각 uri에 대응되는 controller 객체를 생성 및 저장
     public void initMapping() {
-    		mappings.put("/main/mainHome", new ForwardController("/main/mainHome.jsp"));
-    		mappings.put("/user/login", new LoginController());
-		mappings.put("/user/register", new RegisterUserController());
-		mappings.put("/user/editAccount", new UpdateUserController());
-		mappings.put("/user/main", new ForwardController("/user/main.jsp"));
-		mappings.put("/main/trainerMain", new ForwardController("/main/trainerMain.jsp"));
+    	mappings.put("/main/mainHome", new ForwardController("/main/mainHome.jsp"));
+    	mappings.put("/main/trainerMain", new ForwardController("/main/trainerMain.jsp"));
 		mappings.put("/main/memberMain", new ForwardController("/main/memberMain.jsp"));
 		mappings.put("/main/ptMemberMain", new ForwardController("/main/ptMemberMain.jsp"));
+		
+    	mappings.put("/user/login", new LoginController());
+		mappings.put("/user/register", new RegisterUserController());
+		mappings.put("/user/editAccount", new UpdateUserController());
+		mappings.put("/user/delete", new DeleteUserController());
+		mappings.put("/user/logout", new LogoutController());
+		mappings.put("/user/changePW", new ChangePasswordController());
+		mappings.put("/user/main", new ForwardController("/user/main.jsp"));
 		
 		// 운동 기록
         mappings.put("/exerciseRecord/list", new ListExerciseRecordController());
@@ -37,7 +41,8 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
         mappings.put("/exerciseRecord/detail", new DetailExerciseRecordController());
         mappings.put("/exerciseRecord/update", new UpdateExerciseRecordController());	// GET: form, POST: 수정
         mappings.put("/exerciseRecord/delete", new DeleteExerciseRecordController());
-        mappings.put("/exerciseRecord/sets", new SaveExerciseSetController());	// POST: 실제로 한 세트 저장
+        mappings.put("/exerciseRecord/sets", new SaveExerciseSetController());	// POST: 세트 하나 추가
+        mappings.put("/exerciseRecord/sets/delete", new DeleteExerciseSetController());	// POST: 세트 하나 삭제
 
         // 식단 기록
         mappings.put("/dietRecord/list", new ListDietRecordController());
@@ -57,6 +62,7 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
 
         // 운동 루틴 추천
         mappings.put("/routine/list", new ListRoutineController());
+        mappings.put("/routine/view", new ViewRoutineController());
         mappings.put("/routine/recommend", new RecommendRoutineController());             // GET: 폼, POST: 추천
         mappings.put("/routine/recommend/save", new ApplyRecommendedRoutineController()); // POST
 

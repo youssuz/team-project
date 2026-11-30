@@ -18,7 +18,7 @@
         <%@ include file="/WEB-INF/comm/trainerSidebar.jspf" %>
         <div class="flex-grow-1 p-4 overflow-auto bg-light">
             <div class="p-4 mb-4 rounded-4 bg-white shadow-sm">
-                <h2 class="fw-bold">안녕하세요, OOO 트레이너님!</h2>
+                <h2 class="fw-bold">안녕하세요, ${loginUserName} 트레이너님!</h2>
                 <p class="mb-0 text-muted">오늘 PT 일정과 담당 회원 현황을 확인하세요.</p>
             </div>
             <div class="row g-4 mb-4">

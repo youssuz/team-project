@@ -1,7 +1,7 @@
 package model.dto;
 
-//PerformedSet 테이블 DTO (운동 기록에서 루틴 운동별로 실제로 한 세트 하나)
-//PK가 (setIdx, exerciseRecordId, routineItemId) 세 개라서 시퀀스 안 씀
+// PerformedSet 테이블 DTO (운동 기록에서 루틴 운동별로 실제로 한 세트 하나)
+// PK가 (setIdx, exerciseRecordId, routineItemId) 세 개라서 시퀀스 안 씀
 public class PerformedSetDTO {
 	private int setIdx;				// 몇 번째 세트인지 (1부터)
 	private long exerciseRecordId;	// 어떤 운동 기록의 세트인지
@@ -9,7 +9,8 @@ public class PerformedSetDTO {
 	private Double weight;			// 무게 (kg)
 	private Integer reps;			// 횟수
 
-	public PerformedSetDTO() { }
+	public PerformedSetDTO() {
+	}
 
 	public PerformedSetDTO(int setIdx, long exerciseRecordId, int routineItemId, Double weight, Integer reps) {
 		this.setIdx = setIdx;

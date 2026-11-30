@@ -18,7 +18,7 @@
     		<%@ include file="/WEB-INF/comm/memberSidebar.jspf" %>
         <div class="flex-grow-1 p-4 overflow-auto bg-light">
             <div class="p-4 mb-4 rounded-4 bg-white shadow-sm">
-                <h2 class="fw-bold">안녕하세요, OOO 회원님!</h2>
+                <h2 class="fw-bold">안녕하세요, ${loginUserName} 회원님!</h2>
                 <p class="mb-0 text-muted">추천 루틴 중 하나를 골라 오늘 운동을 시작해보세요.</p>
             </div>
             <div class="row g-4 mb-4">

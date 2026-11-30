@@ -15,7 +15,8 @@ public class RecordRoutineItemDTO {
 	private Integer targetSets;			// 목표 세트
 	private List<PerformedSetDTO> sets = new ArrayList<PerformedSetDTO>();	// 실제로 한 세트
 
-	public RecordRoutineItemDTO() { }
+	public RecordRoutineItemDTO() {
+	}
 
 	public int getRoutineItemId() {
 		return routineItemId;
