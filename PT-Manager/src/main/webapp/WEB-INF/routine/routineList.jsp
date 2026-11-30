@@ -1,4 +1,4 @@
-<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" session="false" %>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <c:set var="activeMenu" value="list" />
 <!doctype html>
@@ -34,7 +34,7 @@
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
                     <div>
                         <p class="small fw-bold text-primary mb-2">ROUTINE MANAGEMENT</p>
-                        <h1 class="h2 fw-bold mb-2">루틴 목록</h1>
+                        <h1 class="h2 fw-bold">루틴 목록</h1>
                         <p class="mb-0 text-muted">
                             ${canCreateRoutine ? '회원에게 배정할 공통 운동 루틴을 관리하세요.' : '배정된 운동 루틴을 확인하세요.'}
                         </p>

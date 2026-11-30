@@ -16,16 +16,15 @@
     <hr>
     <ul class="nav nav-pills flex-column mb-auto">
         <li><a href="<c:url value='/main/trainerMain' />" class="nav-link ${fn:startsWith(uri, ctx.concat('/main/')) ? 'active' : 'text-white'}">홈 (대시보드)</a></li>
-        <li><a href="#" class="nav-link text-white">담당 회원 관리</a></li>
+        <li><a href="<c:url value='/ptContract/list'/>" class="nav-link ${fn:startsWith(uri, ctx.concat('/ptContract/')) ? 'active' : 'text-white'}">담당 회원 관리</a></li>
         <li><a href="#" class="nav-link text-white">오늘의 PT 일정</a></li>
-        <li><a href="<c:url value='/routine/list' />" class="nav-link ${fn:startsWith(uri, ctx.concat('/main/')) ? 'active' : 'text-white'}">루틴 관리</a></li>
+        <li><a href="<c:url value='/routine/list'/>" class="nav-link ${fn:startsWith(uri, ctx.concat('/routine/')) ? 'active' : 'text-white'}">루틴 관리</a></li>
         <li><a href="#" class="nav-link text-white">루틴 템플릿</a></li>
-        <li><a href="#" class="nav-link text-white">회원 기록 조회 (운동·식단·신체)</a></li>
         <li><a href="#" class="nav-link text-white">운동 종목 조회</a></li>
     </ul>
     <div class="dropdown mt-auto">
         <a href="#" class="text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown">
-            <strong>${loginUserName}</strong>
+            <strong>${sessionScope.loginUserName}</strong>
         </a>
         <ul class="dropdown-menu dropdown-menu-dark shadow">
             <li><a class="dropdown-item" href="<c:url value='/user/editAccount' />">회원 정보 수정</a></li>

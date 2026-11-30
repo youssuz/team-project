@@ -8,7 +8,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>담당 회원 목록 | PT 관리 시스템</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>body{font-family:system-ui,'Malgun Gothic',sans-serif}main{min-width:0}.detail-note{white-space:pre-wrap}.member-panel{position:sticky;top:24px}.table th{white-space:nowrap}@media(max-width:767px){.app-shell{display:block!important}.app-shell>aside{width:100%!important;min-height:auto!important}.member-panel{position:static}}</style>
+    <style>
+    		*{box-sizing:border-box;margin:0;font-family:'Pretendard',-apple-system,'Noto Sans KR',sans-serif}
+		body{color:var(--d);background:#fff}a{text-decoration:none;color:inherit}
+    </style>
 </head>
 <body>
     <div class="d-flex app-shell">
@@ -23,12 +26,13 @@
         			<%@ include file="/WEB-INF/comm/ptMemberSidebar.jspf" %>
 		    </c:when>
 		</c:choose>
-		<main class="flex-grow-1 p-4 bg-light">
-            <header class="bg-white rounded-4 shadow-sm p-4 mb-4">
+		<main class="flex-grow-1 p-4 bg-light" style="min-width: 0;">
+            <header class="p-4 mb-4 rounded-4 bg-white shadow-sm">
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
                     <div>
+                    		<p class="small fw-bold text-primary mb-2">MEBERSHIP MANAGEMENT</p>
                         <h1 class="h2 fw-bold">담당 회원 목록</h1>
-                        <p class="text-muted mb-0">담당 PT 회원의 계약과 기록을 확인하세요.</p>
+                        <p class="text-muted">담당 PT 회원의 계약과 기록을 확인하세요.</p>
                     </div>
                     <a href="<c:url value='/membershipForm' />" class="btn btn-primary">+ 담당 회원 등록</a>
                 </div>
@@ -75,23 +79,25 @@
                     <section id="member-${contract.ptContractId}" data-member-panel hidden>
                         <h2 class="h5 fw-bold"><c:out value="${contract.mName}" /></h2>
                         <p class="text-muted"><c:out value="${contract.mPhone}" /></p>
-                        <dl><dt>담당 트레이너</dt><dd><c:out value="${contract.tName}" /></dd>
                         <dt>PT 일정</dt><dd><c:out value="${contract.dayOfTheWeek} ${contract.trainingTime}" /></dd>
                         <dt>상태</dt>
                         <dd>
                         		<c:choose>
-                                 <c:when test="${contract.status eq 'ACTIVE'}">활성화</c:when>
-                                 <c:otherwise><span class="text-muted">비활성</span></c:otherwise>
+                                 <c:when test="${contract.status eq 'ACTIVE'}">진행 중</c:when>
+                                 <c:otherwise><span class="text-muted">만료</span></c:otherwise>
                              </c:choose>
-                     	</dd></dl>
-                        <a class="btn btn-primary w-100 mb-3" href="membershipView.html?personalTrainingId=201">회원 상세보기</a>
-                        <h3 class="h6">회원 기록 열람</h3>
-                        <div class="d-grid gap-2">
-                            <button class="btn btn-outline-secondary" type="button" disabled>식단 기록</button>
-                            <button class="btn btn-outline-secondary" type="button" disabled>운동 기록</button>
-                            <button class="btn btn-outline-secondary" type="button" disabled>신체 변화 기록</button>
-                        </div>
-                        <p class="small text-muted mt-2 mb-0">기록 버튼은 각 서비스 연결 후 활성화됩니다.</p>
+                     	</dd>
+                     	<dt>메모</dt><dd><c:out value="${contract.note}" default="—"/></dd>
+                     	</dl>
+                        
+                        <section class="border-top mt-4 pt-3" aria-labelledby="member-records-title">
+	                        <h3 id="member-records-title" class="h6 fw-semibold mb-3">회원 기록 열람</h3>
+	                        <div class="d-grid gap-2">
+	                            <button class="btn btn-outline-secondary" type="button" disabled>식단 기록</button>
+	                            <button class="btn btn-outline-secondary" type="button" disabled>운동 기록</button>
+	                            <button class="btn btn-outline-secondary" type="button" disabled>신체 변화 기록</button>
+	                        </div>
+                      	</section>
                     </section>
                     </c:forEach>
                 </div>
@@ -99,8 +105,12 @@
             </div>
         </main>
     </div>
+<script 
+	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+	integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
+	crossorigin="anonymous"></script>
 <script>
-document.querySelectorAll('[data-panel]').forEach(button => {
+	document.querySelectorAll('[data-panel]').forEach(button => {
     button.addEventListener('click', () => {
         document.querySelectorAll('[data-member-panel]').forEach(panel => panel.hidden = true);
         const empty = document.getElementById('panelEmpty');
@@ -108,8 +118,8 @@ document.querySelectorAll('[data-panel]').forEach(button => {
         const panel = document.getElementById(button.dataset.panel);
         if (panel) panel.hidden = false;
         document.querySelectorAll('[data-panel]').forEach(b => b.setAttribute('aria-expanded', String(b === button)));
-    });
-});
+	    });
+	});
 </script>
 </body>
 </html>
