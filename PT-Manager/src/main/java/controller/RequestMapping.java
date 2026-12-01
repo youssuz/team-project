@@ -10,6 +10,7 @@ import controller.bodyRecord.*;
 import controller.dietRecord.*;
 import controller.exerciseRecord.*;
 import controller.ptContract.ListPtContractController;
+import controller.ptContract.ViewPtContractController;
 import controller.routine.*;
 import controller.user.*;
 
@@ -70,6 +71,7 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
 
         // pt 계약
         mappings.put("/ptContract/list", new ListPtContractController());
+        mappings.put("/ptContract/view", new ViewPtContractController());
         logger.info("Initialized Request Mapping!");
     }
     
