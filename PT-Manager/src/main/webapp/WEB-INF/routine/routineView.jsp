@@ -1,5 +1,5 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" session="true" %>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <c:set var="activeMenu" value="list" />
 <!doctype html>
 <html lang="ko">
@@ -32,7 +32,7 @@
         <main class="flex-grow-1 p-4 overflow-auto bg-light" style="min-width: 0;">
             <header class="p-4 mb-4 rounded-4 bg-white shadow-sm">
                     <div>
-                    		<p class="small fw-bold text-primary mb-2">ROUTINE MANAGEMENT</p>
+                    	<p class="small fw-bold text-primary mb-2">ROUTINE MANAGEMENT</p>
                         <h1 class="h2 fw-bold mb-2">루틴 상세보기</h1>
                 			<p class="mb-0 text-muted">공통 루틴의 기본 정보와 운동 구성을 확인합니다.</p>
                     </div>
@@ -115,9 +115,4 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 </body>
-
-<<<<<<< HEAD
 </html>
-=======
-</html>
->>>>>>> origin/main

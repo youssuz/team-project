@@ -1,0 +1,116 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>담당 회원 등록 | PT 관리 시스템</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+    	*{box-sizing:border-box;margin:0;font-family:'Pretendard',-apple-system,'Noto Sans KR',sans-serif}
+		body{color:var(--d);background:#fff}a{text-decoration:none;color:inherit}
+    </style>
+</head>
+<body>
+	<div class="d-flex flex-column flex-md-row min-vh-100">
+		<c:choose>
+		    <c:when test="${sessionScope.role eq 'MEMBER'}">
+        			<%@ include file="/WEB-INF/comm/memberSidebar.jspf" %>
+		    </c:when>
+		    <c:when test="${sessionScope.role eq 'TRAINER'}">
+        			<%@ include file="/WEB-INF/comm/trainerSidebar.jspf" %>
+		    </c:when>
+		    <c:when test="${sessionScope.role eq 'PTMEMBER'}">
+        			<%@ include file="/WEB-INF/comm/ptMemberSidebar.jspf" %>
+		    </c:when>
+		</c:choose>
+		
+		<main class="flex-grow-1 p-4 overflow-auto bg-light">
+			<div class="p-4 mb-4 rounded-4 bg-white shadow-sm d-flex justify-content-between align-items-center">
+				<div>
+					<h2 class="fw-bold mb-1">담당 회원 등록</h2>
+					<p class="mb-0 text-muted">일반 회원 중에서 PT 회원으로 등록할 회원을 고르세요.</p>
+				</div>
+			</div>
+
+			<c:if test="${searchFailed}">
+				<div class="alert alert-warning"><c:out value="${exception.message}" /></div>
+			</c:if>
+
+			<div class="row g-4">
+                <div class="col-xl-8">
+                	<section class="card border-0 rounded-4 shadow-sm mb-3">
+                		<div class="card-body p-4">
+                    		<form action="<c:url value='/membershipList' />" method="get" class="d-flex gap-2 mb-4">
+		                        <label for="keyword" class="visually-hidden">회원 이름</label>
+		                        <input type="search" id="keyword" name="keyword" class="form-control" placeholder="회원 이름 검색" value="<c:out value='${keyword}' />">
+		                        <button class="btn btn-primary text-nowrap" type="submit">검색</button>
+		                    </form>
+		                    <div class="table-responsive">
+			                    <table class="table align-middle">
+			                        <thead class="table-light">
+			                       		<tr><th>회원 이름</th><th>연락처</th><th>PT 요일</th><th>시간</th><th>상태</th></tr></thead>
+			                        <tbody>
+			                  			<c:forEach var="contract" items="${contractList}">
+									        <tr>
+									            <td>
+									                <button type="button"
+									                        class="btn btn-link p-0 text-decoration-none fw-semibold"
+									                        data-panel="member-${contract.ptContractId}"
+									                        aria-controls="member-${contract.ptContractId}"
+									                        aria-expanded="false">
+									                    <c:out value="${contract.mName}" />
+									                </button>
+									            </td>
+									            <td><c:out value="${contract.mPhone}" /></td>
+									            <td><c:out value="${contract.dayOfTheWeek}" default="—"/></td>
+									            <td><c:out value="${contract.trainingTime}" default="—"/></td>
+									            <td><c:out value="${contract.status}" /></td>
+									        </tr>
+									    </c:forEach>
+			                    	</tbody>
+			                    </table>
+			                </div>
+                    	<p class="small text-muted mb-0">회원 이름을 누르면 오른쪽에 기본 정보가 표시됩니다.</p>
+                	</div>
+            	</section>
+            </div>
+            <div class="col-xl-4"><div class="member-panel">
+            	<section class="card border-0 rounded-4 shadow-sm mb-3">
+                	<div class="card-body p-4">
+                    <p id="panelEmpty" class="text-muted mb-0">목록에서 회원을 선택하세요.</p>
+                    	<c:forEach var="contract" items="${contractList}">
+                    	<section id="member-${contract.ptContractId}" data-member-panel hidden>
+                        <h2 class="h5 fw-bold"><c:out value="${contract.mName}" /></h2>
+                        <p class="text-muted"><c:out value="${contract.mPhone}" /></p>
+                        <dt>PT 일정</dt><dd><c:out value="${contract.dayOfTheWeek} ${contract.trainingTime}" /></dd>
+                        <dt>상태</dt>
+                        <dd>
+                        	<c:choose>
+                            	<c:when test="${contract.status eq 'ACTIVE'}">진행 중</c:when>
+                            	<c:otherwise><span class="text-muted">만료</span></c:otherwise>
+                            </c:choose>
+                     	</dd>
+                     	<dt>메모</dt><dd><c:out value="${contract.note}" default="—"/></dd>
+                     	</dl>
+                        
+                        <section class="border-top mt-4 pt-3" aria-labelledby="member-records-title">
+	                        <h3 id="member-records-title" class="h6 fw-semibold mb-3">회원 기록 열람</h3>
+	                        <div class="d-grid gap-2">
+	                            <button class="btn btn-outline-secondary" type="button" disabled>식단 기록</button>
+	                            <button class="btn btn-outline-secondary" type="button" disabled>운동 기록</button>
+	                            <button class="btn btn-outline-secondary" type="button" disabled>신체 변화 기록</button>
+	                        </div>
+                      	</section>
+                    </section>
+                    </c:forEach>
+                </div>
+            </section></div></div>
+            </div>
+		</main>
+	</div>
+</body>
+</html>

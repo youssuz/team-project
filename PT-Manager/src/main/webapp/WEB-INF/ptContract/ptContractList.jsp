@@ -9,13 +9,13 @@
     <title>담당 회원 목록 | PT 관리 시스템</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-    		*{box-sizing:border-box;margin:0;font-family:'Pretendard',-apple-system,'Noto Sans KR',sans-serif}
+    	*{box-sizing:border-box;margin:0;font-family:'Pretendard',-apple-system,'Noto Sans KR',sans-serif}
 		body{color:var(--d);background:#fff}a{text-decoration:none;color:inherit}
     </style>
 </head>
 <body>
     <div class="d-flex app-shell">
-        		<c:choose>
+        <c:choose>
 		    <c:when test="${sessionScope.role eq 'MEMBER'}">
         			<%@ include file="/WEB-INF/comm/memberSidebar.jspf" %>
 		    </c:when>
@@ -34,7 +34,7 @@
                         <h1 class="h2 fw-bold">담당 회원 목록</h1>
                         <p class="text-muted">담당 PT 회원의 계약과 기록을 확인하세요.</p>
                     </div>
-                    <a href="<c:url value='/membershipForm' />" class="btn btn-primary">+ 담당 회원 등록</a>
+                    <a href="<c:url value='/ptContract/form' />" class="btn btn-primary">+ 담당 회원 등록</a>
                 </div>
             </header>
             
