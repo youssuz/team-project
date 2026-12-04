@@ -26,7 +26,18 @@ public class PtContractDTO {
 		super();
 		// TODO Auto-generated constructor stub
 	}
-	public PtContractDTO(int ptContractId, String dayOfTheWeek, LocalDateTime trainingAt, String note, String status,
+	public PtContractDTO(LocalDate startDate, LocalDate endDate, String dayOfTheWeek,
+            LocalDateTime trainingAt, String note, String trainerId, String memberId) {
+        super();
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.dayOfTheWeek = dayOfTheWeek;
+        this.trainingAt = trainingAt;
+        this.note = note;
+        this.trainerId = trainerId;
+        this.memberId = memberId;
+    }
+    public PtContractDTO(int ptContractId, String dayOfTheWeek, LocalDateTime trainingAt, String note, String status,
 			String tName, String tPhone, String mName, String mPhone) {
 		super();
 		this.ptContractId = ptContractId;
@@ -39,6 +50,7 @@ public class PtContractDTO {
 		this.mName = mName;
 		this.mPhone = mPhone;
 	}
+	
 	public int getPtContractId() {
 		return ptContractId;
 	}

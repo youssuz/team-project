@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 import controller.bodyRecord.*;
 import controller.dietRecord.*;
 import controller.exerciseRecord.*;
+import controller.ptContract.CreatePtContractController;
 import controller.ptContract.ListPtContractController;
 import controller.ptContract.ViewPtContractController;
 import controller.routine.*;
@@ -72,6 +73,7 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
         // pt 계약
         mappings.put("/ptContract/list", new ListPtContractController());
         mappings.put("/ptContract/view", new ViewPtContractController());
+        mappings.put("/ptContract/create", new CreatePtContractController());
         logger.info("Initialized Request Mapping!");
     }
     

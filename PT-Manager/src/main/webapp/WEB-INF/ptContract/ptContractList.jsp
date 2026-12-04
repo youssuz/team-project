@@ -34,7 +34,7 @@
                         <h1 class="h2 fw-bold">담당 회원 목록</h1>
                         <p class="text-muted">담당 PT 회원의 계약과 기록을 확인하세요.</p>
                     </div>
-                    <a href="<c:url value='/membershipForm' />" class="btn btn-primary">+ 담당 회원 등록</a>
+                    <a href="<c:url value='/ptContract/create' />" class="btn btn-primary">+ 담당 회원 등록</a>
                 </div>
             </header>
             

@@ -55,4 +55,10 @@
 		FROM "Trainer"
 		WHERE "trainerId" = #{trainerId}
 	</select>
+	
+	<insert id="createContract" parameterType="PtContractDTO">
+		INSERT INTO "PersonalTraining" ("personalTrainingId", "membershipStartDate", "membershipEndDate",
+		"dayOfTheWeek", "trainingAt", "note", "trainerId", "memberId")
+		VALUES ("comm_seq".NEXTVAL, #{startDate}, #{endDate, jdbcType=DATE}, #{dayOfTheWeek}, #{trainingAt, jdbcType=DATE}, #{note}, #{trainerId}, #{memberId})
+	</insert>
 </mapper>

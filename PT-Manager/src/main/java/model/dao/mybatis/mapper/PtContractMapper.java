@@ -18,4 +18,6 @@ public interface PtContractMapper {
             @Param("memberId") String memberId);
     
     Trainer getTrainerInfo(String trainerId);
+    
+    int createContract(PtContractDTO contract);
 }

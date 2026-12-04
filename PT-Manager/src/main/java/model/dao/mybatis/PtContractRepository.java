@@ -64,4 +64,15 @@ public class PtContractRepository {
                     .getTrainerInfo(trainerId);
         } finally {sqlSession.close();}
     }
+    
+    public int createContract(PtContractDTO contract) {
+        SqlSession sqlSession = sqlSessionFactory.openSession();
+        
+        try {
+            int result = sqlSession.getMapper(PtContractMapper.class)
+                    .createContract(contract);
+            if (result > 0) {sqlSession.commit();}
+            return result;
+        } finally {sqlSession.close();}
+    }
 }

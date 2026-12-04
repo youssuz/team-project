@@ -47,6 +47,10 @@ public class PtContractManager {
         return contractRepo.getTrainerInfo(trainerId);
     }
     
+    public int create(PtContractDTO contract) throws SQLException {
+        return contractRepo.createContract(contract);
+    }
+    
     public LocalDateTime findNextClassDate(String dayOfTheWeek, LocalDateTime time) {
         DayOfWeek targetDay = getParseDayofWeek(dayOfTheWeek);
         LocalTime targetTime = time.toLocalTime();
