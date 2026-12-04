@@ -16,17 +16,17 @@
 </head>
 
 <body>
-    <div class="d-flex flex-column flex-md-row min-vh-100">
-		<c:choose>
-		    <c:when test="${sessionScope.role eq 'MEMBER'}">
-        			<%@ include file="/WEB-INF/comm/memberSidebar.jspf" %>
-		    </c:when>
-		    <c:when test="${sessionScope.role eq 'TRAINER'}">
-        			<%@ include file="/WEB-INF/comm/trainerSidebar.jspf" %>
+    <div class="d-flex app-shell">
+     	<c:choose>
+    			<c:when test="${sessionScope.role eq 'TRAINER'}">
+		        <%@ include file="/WEB-INF/comm/trainerSidebar.jspf" %>
 		    </c:when>
 		    <c:when test="${sessionScope.role eq 'PTMEMBER'}">
-        			<%@ include file="/WEB-INF/comm/ptMemberSidebar.jspf" %>
+		        <%@ include file="/WEB-INF/comm/ptMemberSidebar.jspf" %>
 		    </c:when>
+		    <c:otherwise>
+		        <%@ include file="/WEB-INF/comm/memberSidebar.jspf" %> 
+		    </c:otherwise>
 		</c:choose>
 
         <main class="flex-grow-1 p-4 overflow-auto bg-light" style="min-width: 0;">

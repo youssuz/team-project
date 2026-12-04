@@ -12,6 +12,7 @@
 		<typeAlias type="model.dto.RoutineItemDTO" alias="RoutineItemDTO" />
 		<typeAlias type="model.dto.RoutinePlanDTO" alias="RoutinePlanDTO" />
 		<typeAlias type="model.dto.PtContractDTO" alias="PtContractDTO" />
+		<typeAlias type="model.domain.Trainer" alias="Trainer" />
 	</typeAliases>
 	<environments default="development">
 		<environment id="development">

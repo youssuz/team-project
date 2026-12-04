@@ -15,16 +15,16 @@
 </head>
 <body>
     <div class="d-flex app-shell">
-        <c:choose>
-		    <c:when test="${sessionScope.role eq 'MEMBER'}">
-        			<%@ include file="/WEB-INF/comm/memberSidebar.jspf" %>
-		    </c:when>
-		    <c:when test="${sessionScope.role eq 'TRAINER'}">
-        			<%@ include file="/WEB-INF/comm/trainerSidebar.jspf" %>
+		<c:choose>
+    			<c:when test="${sessionScope.role eq 'TRAINER'}">
+		        <%@ include file="/WEB-INF/comm/trainerSidebar.jspf" %>
 		    </c:when>
 		    <c:when test="${sessionScope.role eq 'PTMEMBER'}">
-        			<%@ include file="/WEB-INF/comm/ptMemberSidebar.jspf" %>
+		        <%@ include file="/WEB-INF/comm/ptMemberSidebar.jspf" %>
 		    </c:when>
+		    <c:otherwise>
+		        <%@ include file="/WEB-INF/comm/memberSidebar.jspf" %> 
+		    </c:otherwise>
 		</c:choose>
 		<main class="flex-grow-1 p-4 bg-light" style="min-width: 0;">
             <header class="p-4 mb-4 rounded-4 bg-white shadow-sm">
@@ -34,7 +34,7 @@
                         <h1 class="h2 fw-bold">담당 회원 목록</h1>
                         <p class="text-muted">담당 PT 회원의 계약과 기록을 확인하세요.</p>
                     </div>
-                    <a href="<c:url value='/ptContract/form' />" class="btn btn-primary">+ 담당 회원 등록</a>
+                    <a href="<c:url value='/ptContract/create' />" class="btn btn-primary">+ 담당 회원 등록</a>
                 </div>
             </header>
             
@@ -82,10 +82,12 @@
                         <dt>PT 일정</dt><dd><c:out value="${contract.dayOfTheWeek} ${contract.trainingTime}" /></dd>
                         <dt>상태</dt>
                         <dd>
-                        		<c:choose>
-                                 <c:when test="${contract.status eq 'ACTIVE'}">진행 중</c:when>
-                                 <c:otherwise><span class="text-muted">만료</span></c:otherwise>
-                             </c:choose>
+                       		<c:choose>
+                                <c:when test="${contract.status eq 'ACTIVE'}">
+                                	<span class="badge text-bg-primary">진행 중</span>
+                               	</c:when>
+                                <c:otherwise><span class="badge text-bg-secondary">만료</span></c:otherwise>
+                        		</c:choose>	
                      	</dd>
                      	<dt>메모</dt><dd><c:out value="${contract.note}" default="—"/></dd>
                      	</dl>

@@ -1,9 +1,16 @@
 package model.service;
 
 import java.sql.SQLException;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.List;
+import java.util.Map;
 
 import model.dao.mybatis.PtContractRepository;
+import model.domain.Trainer;
 import model.dto.PtContractDTO;
 import model.service.exception.PtContractNotFoundException;
 
@@ -24,8 +31,8 @@ public class PtContractManager {
         return contractMan;
     }
     
-    public PtContractDTO findPtContractById(int ptContractId) throws SQLException, PtContractNotFoundException {
-        return contractRepo.findPtContractById(ptContractId);
+    public PtContractDTO findPtContractByKey(Map<String, Object> param) throws SQLException, PtContractNotFoundException {
+        return contractRepo.getPtContractByKey(param);
     }
 
     public List<PtContractDTO> findContracts(String userId) throws SQLException {
@@ -34,5 +41,44 @@ public class PtContractManager {
     
     public int countPtRelation(String trainerId, String memberId) throws SQLException {
         return contractRepo.countPtRelation(trainerId, memberId);
+    }
+    
+    public Trainer getTrainerInfo(String trainerId) throws SQLException {
+        return contractRepo.getTrainerInfo(trainerId);
+    }
+    
+    public int create(PtContractDTO contract) throws SQLException {
+        return contractRepo.createContract(contract);
+    }
+    
+    public LocalDateTime findNextClassDate(String dayOfTheWeek, LocalDateTime time) {
+        DayOfWeek targetDay = getParseDayofWeek(dayOfTheWeek);
+        LocalTime targetTime = time.toLocalTime();
+        
+        LocalDateTime now = LocalDateTime.now();
+        LocalDate today = now.toLocalDate();
+        
+        // 현재 요일 -> 목표 요일 (1=월)
+        int plusDays = (targetDay.getValue() - today.getDayOfWeek().getValue() + 7) % 7;
+        LocalDate targetDate = today.plusDays(plusDays);
+        LocalDateTime nextClassDateTime = LocalDateTime.of(targetDate, targetTime);
+ 
+        if (now.isAfter(nextClassDateTime)) {
+            nextClassDateTime = nextClassDateTime.plusWeeks(1);
+        }
+        return nextClassDateTime;
+    }
+
+    private DayOfWeek getParseDayofWeek(String dayOfTheWeek) {
+        return switch (dayOfTheWeek) {
+        case "MON" -> DayOfWeek.MONDAY;
+        case "TUE" -> DayOfWeek.TUESDAY;
+        case "WED" -> DayOfWeek.WEDNESDAY;
+        case "THU" -> DayOfWeek.THURSDAY;
+        case "FRI" -> DayOfWeek.FRIDAY;
+        case "SAT" -> DayOfWeek.SATURDAY;
+        case "SUN" -> DayOfWeek.SUNDAY;
+        default -> DayOfWeek.valueOf(dayOfTheWeek);
+        };
     }
 }

@@ -3,11 +3,13 @@ package model.dao.mybatis;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
+import java.util.Map;
 
 import org.apache.ibatis.io.Resources;
 import org.apache.ibatis.session.*;
 
 import model.dao.mybatis.mapper.PtContractMapper;
+import model.domain.Trainer;
 import model.dto.PtContractDTO;
 
 public class PtContractRepository {
@@ -24,13 +26,13 @@ public class PtContractRepository {
         return new SqlSessionFactoryBuilder().build(inputStream);
     }
 
-    public PtContractDTO findPtContractById(int ptContractId) {
+    public PtContractDTO getPtContractByKey(Map<String, Object> param) {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         
         try {
             // mapped statement에 parameter setting 질의 실행, 결과 객체 생성, 반환
             return sqlSession.getMapper(PtContractMapper.class)
-                    .findPtContractById(ptContractId);
+                    .getPtContractByKey(param);
         }finally {sqlSession.close();}
     }
 
@@ -50,6 +52,26 @@ public class PtContractRepository {
         try {
             int result = sqlSession.getMapper(PtContractMapper.class)
                     .countPtRelation(trainerId, memberId);
+            return result;
+        } finally {sqlSession.close();}
+    }
+    
+    public Trainer getTrainerInfo(String trainerId) {
+        SqlSession sqlSession = sqlSessionFactory.openSession();
+        
+        try {
+            return sqlSession.getMapper(PtContractMapper.class)
+                    .getTrainerInfo(trainerId);
+        } finally {sqlSession.close();}
+    }
+    
+    public int createContract(PtContractDTO contract) {
+        SqlSession sqlSession = sqlSessionFactory.openSession();
+        
+        try {
+            int result = sqlSession.getMapper(PtContractMapper.class)
+                    .createContract(contract);
+            if (result > 0) {sqlSession.commit();}
             return result;
         } finally {sqlSession.close();}
     }

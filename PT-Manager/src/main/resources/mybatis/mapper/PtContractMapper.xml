@@ -3,15 +3,35 @@
 	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="model.dao.mybatis.mapper.PtContractMapper">
 
-	<select id="findPtContractById" parameterType="int" resultType="PtContractDTO">
-		SELECT "personalTrainingId" AS "ptContractId", 
-		"dayOfTheWeek", 
-		"trainingAt", 
-		"note", 
-		"status",
-        "tName", "tPhone", "mName", "mPhone"
-        FROM "PtContractDetail"
-        WHERE "personalTrainingId" = #{ptContractId}
+	<select id="getPtContractByKey" parameterType="map" resultType="PtContractDTO">
+		SELECT pd."personalTrainingId" AS "ptContractId", 
+		pt."membershipStartDate" AS "startDate",
+		pt."membershipEndDate" AS "endDate",
+		pd."dayOfTheWeek", 
+		pd."trainingAt", 
+		pd."note", 
+		pd."status",
+        pd."tName", pd."tPhone", pd."mName", pd."mPhone",
+        pt."trainerId", pt."memberId"
+        FROM "PtContractDetail" pd 
+        LEFT JOIN "PersonalTraining" pt
+      	ON pd."personalTrainingId" = pt."personalTrainingId"
+      <where>
+        		<choose>
+        			<when test="personalTrainingId != null">
+        				AND pd."personalTrainingId" = #{personalTrainingId}
+        			</when>
+      			<when test="memberId != null">
+        				AND pd."memberId" = #{memberId}
+        			</when>
+      			<when test="trainerId != null">
+        				AND pd."trainerId" = #{trainerId}
+        			</when>
+        			<otherwise>
+        				AND 1 = 0
+        			</otherwise>
+        		</choose>
+        </where>
 	</select>
 
 	<select id="getAllContracts" resultType="PtContractDTO">
@@ -27,4 +47,18 @@
 		FROM "PersonalTraining" 
 		WHERE "trainerId" = #{trainerId} AND "memberId" = #{memberId}
 	</select>
+	
+	<select id="getTrainerInfo" resultType="Trainer">
+		SELECT "trainerId",
+		"introduction",
+		"careerYear"
+		FROM "Trainer"
+		WHERE "trainerId" = #{trainerId}
+	</select>
+	
+	<insert id="createContract" parameterType="PtContractDTO">
+		INSERT INTO "PersonalTraining" ("personalTrainingId", "membershipStartDate", "membershipEndDate",
+		"dayOfTheWeek", "trainingAt", "note", "trainerId", "memberId")
+		VALUES ("comm_seq".NEXTVAL, #{startDate}, #{endDate, jdbcType=DATE}, #{dayOfTheWeek}, #{trainingAt, jdbcType=DATE}, #{note}, #{trainerId}, #{memberId})
+	</insert>
 </mapper>

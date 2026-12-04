@@ -1,23 +1,83 @@
 package controller.ptContract;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import controller.Controller;
+import controller.utils.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import model.dto.AccountDTO;
+import model.dto.PtContractDTO;
+import model.service.PtContractManager;
+import model.service.UserManager;
 
 public class CreatePtContractController implements Controller {
-	private static final Logger log = LoggerFactory.getLogger(CreatePtContractController.class);
+    private static final Logger log = LoggerFactory.getLogger(RegisterUserController.class);
+    @Override
+    public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
+        // 로그인 여부 확인
+        HttpSession session = request.getSession();
+        if (!UserSessionUtils.hasLogined(session)) {
+            // return "redirect:/user/login/form";      
+            return "redirect:/user/login";      // login form 요청으로 redirect
+        }
+        PtContractManager contractMan = PtContractManager.getInstance();
+        UserManager userMan = UserManager.getInstance();
+        String userId = UserSessionUtils.getLoginUserId(session);
+        request.setAttribute("curUserId", userId);
 
-	@Override
-	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
-		if (request.getMethod().equals("GET")) {
-			return "/ptContract/ptContractForm.jsp";
-		}
-		
-		return "/ptContract/ptContractForm.jsp";
-	}
-	
-	
+        if (request.getMethod().equals("GET")) {    // GET request
+            return "/ptContract/ptContractForm.jsp";
+        }
+
+        AccountDTO member = null;
+        if ("searchMember".equals(request.getParameter("actionType"))) {
+            String searchId = request.getParameter("memberIdQuery");
+            if (searchId != null && !searchId.trim().isEmpty()) {
+                member = userMan.findAccount(searchId.trim());
+            }
+            if (member == null) {
+                request.setAttribute("searchedFail", true);
+            } else {
+                request.setAttribute("foundMember", member);
+            }
+            return "/ptContract/ptContractForm.jsp";
+        }
+        
+        // POST request
+        try {
+            String startDateStr = request.getParameter("startDate");
+            String endDateStr = request.getParameter("endDate");
+            String dayOfTheWeek = request.getParameter("dayOfTheWeek");
+            String trainingAtStr = request.getParameter("trainingAt");
+            String note = request.getParameter("note");
+            String memberId = request.getParameter("memberId");
+            LocalDate startDate = LocalDate.parse(startDateStr);
+            
+            LocalDate endDate = null;
+            LocalDateTime trainingAt = null;
+            
+            if (endDateStr != null && !endDateStr.isBlank())
+                endDate = LocalDate.parse(endDateStr);
+            if (trainingAtStr != null && !trainingAtStr.isBlank())
+                trainingAt = startDate.atTime(LocalTime.parse(trainingAtStr));
+
+            System.out.println("PtContractDTO [ptContractId=" + 0 + ", dayOfTheWeek=" + dayOfTheWeek + ", startDate="
+                + startDate + ", endDate=" + endDate + ", trainingAt=" + trainingAt + ", note=" + note + "]");
+            PtContractDTO contract = new PtContractDTO(startDate, endDate, dayOfTheWeek,
+                    trainingAt, note, userId, memberId);
+            log.debug("Create User: {}", contract);
+            contractMan.create(contract);
+            return "redirect:/ptContract/list";
+        } catch (Exception e) {
+            request.setAttribute("exception", e);
+            return "/ptContract/ptContractForm.jsp";
+        }
+    }
 }
