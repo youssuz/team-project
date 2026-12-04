@@ -1,11 +1,12 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 
-<%-- 컨트롤러가 JSP로 forward하면 requestURI가 JSP 경로로 바뀌므로, 원래 요청 경로를 우선 사용 --%>
-<c:set var="ctx" value="${pageContext.request.contextPath}" />
-<c:set var="uri" value="${not empty requestScope['jakarta.servlet.forward.request_uri']
+<%-- 전체 URI --%>
+<c:set var="rawUri" value="${not empty requestScope['jakarta.servlet.forward.request_uri']
                           ? requestScope['jakarta.servlet.forward.request_uri']
                           : pageContext.request.requestURI}" />
+<%-- contextPath를 제외한 경로 --%>
+<c:set var="uri" value="${fn:substringAfter(rawUri, pageContext.request.contextPath)}" />
 
 <div class="d-flex flex-column flex-shrink-0 p-3 text-bg-dark" style="width:280px; position: sticky; top: 0; height: 100vh;">
     <a href="<c:url value='/main/memberMain' />" class="mb-1 text-white text-decoration-none">
@@ -14,17 +15,17 @@
     <hr>
     <ul class="nav nav-pills flex-column mb-auto">
 		<li><a href="<c:url value='/main/memberMain' />"
-               class="nav-link ${fn:startsWith(uri, ctx.concat('/main/')) ? 'active' : 'text-white'}">홈 (대시보드)</a></li>
+               class="nav-link ${fn:startsWith(uri, '/main/') ? 'active' : 'text-white'}">홈 (대시보드)</a></li>
         <li><a href="<c:url value='/routine/list' />"
-               class="nav-link ${fn:startsWith(uri, ctx.concat('/routine/')) ? 'active' : 'text-white'}">루틴 관리</a></li>
+               class="nav-link ${fn:startsWith(uri, '/routine/list') ? 'active' : 'text-white'}">루틴 관리</a></li>
         <li><a href="<c:url value='/routine/recommend'/>" 
-        		   class="nav-link ${fn:startsWith(uri, ctx.concat('/recommend/')) ? 'active' : 'text-white'}">루틴 추천</a></li>
+               class="nav-link ${fn:startsWith(uri, '/routine/recommend') ? 'active' : 'text-white'}">루틴 추천</a></li>
         <li><a href="<c:url value='/exerciseRecord/list' />"
-               class="nav-link ${fn:startsWith(uri, ctx.concat('/exerciseRecord/')) ? 'active' : 'text-white'}">운동 기록</a></li>
+               class="nav-link ${fn:startsWith(uri, '/exerciseRecord/') ? 'active' : 'text-white'}">운동 기록</a></li>
         <li><a href="<c:url value='/dietRecord/list' />"
-               class="nav-link ${fn:startsWith(uri, ctx.concat('/dietRecord/')) ? 'active' : 'text-white'}">식단 기록</a></li>
+               class="nav-link ${fn:startsWith(uri, '/dietRecord/') ? 'active' : 'text-white'}">식단 기록</a></li>
         <li><a href="<c:url value='/bodyRecord/list' />"
-               class="nav-link ${fn:startsWith(uri, ctx.concat('/bodyRecord/')) ? 'active' : 'text-white'}">신체 변화 기록</a></li>
+               class="nav-link ${fn:startsWith(uri, '/bodyRecord/') ? 'active' : 'text-white'}">신체 변화 기록</a></li>
     </ul>
     
     <div class="dropdown mt-auto">

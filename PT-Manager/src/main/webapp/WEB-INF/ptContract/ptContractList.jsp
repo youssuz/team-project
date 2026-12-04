@@ -9,7 +9,7 @@
     <title>담당 회원 목록 | PT 관리 시스템</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-    		*{box-sizing:border-box;margin:0;font-family:'Pretendard',-apple-system,'Noto Sans KR',sans-serif}
+    	*{box-sizing:border-box;margin:0;font-family:'Pretendard',-apple-system,'Noto Sans KR',sans-serif}
 		body{color:var(--d);background:#fff}a{text-decoration:none;color:inherit}
     </style>
 </head>

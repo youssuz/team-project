@@ -2,10 +2,12 @@
     pageEncoding="UTF-8"%>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 
-<c:set var="ctx" value="${pageContext.request.contextPath}" />
-<c:set var="uri" value="${not empty requestScope['jakarta.servlet.forward.request_uri']
+<%-- 전체 URI --%>
+<c:set var="rawUri" value="${not empty requestScope['jakarta.servlet.forward.request_uri']
                           ? requestScope['jakarta.servlet.forward.request_uri']
                           : pageContext.request.requestURI}" />
+<%-- contextPath를 제외한 경로 --%>
+<c:set var="uri" value="${fn:substringAfter(rawUri, pageContext.request.contextPath)}" />
                           
 <div class="d-flex flex-column flex-shrink-0 p-3 text-bg-dark" style="width:280px; position: sticky; top: 0; height: 100vh;">
     <a href="<c:url value='/main/trainerMain' />" class="mb-1 text-white text-decoration-none">
@@ -16,12 +18,12 @@
     <hr>
     <ul class="nav nav-pills flex-column mb-auto">
 		<li><a href="<c:url value='/main/trainerMain' />" 
-			   class="nav-link ${fn:startsWith(uri, ctx.concat('/main/')) ? 'active' : 'text-white'}">홈 (대시보드)</a></li>
+			   class="nav-link ${fn:startsWith(uri, '/main/') ? 'active' : 'text-white'}">홈 (대시보드)</a></li>
         <li><a href="<c:url value='/ptContract/list'/>" 
-        		   class="nav-link ${fn:startsWith(uri, ctx.concat('/ptContract/')) ? 'active' : 'text-white'}">담당 회원 관리</a></li>
+        		   class="nav-link ${fn:startsWith(uri, '/ptContract/') ? 'active' : 'text-white'}">담당 회원 관리</a></li>
         <li><a href="#" class="nav-link text-white">오늘의 PT 일정</a></li>
         <li><a href="<c:url value='/routine/list'/>" 
-        		   class="nav-link ${fn:startsWith(uri, ctx.concat('/routine/')) ? 'active' : 'text-white'}">루틴 관리</a></li>
+        		   class="nav-link ${fn:startsWith(uri, '/routine/') ? 'active' : 'text-white'}">루틴 관리</a></li>
         <li><a href="#" class="nav-link text-white">루틴 템플릿</a></li>
         <li><a href="#" class="nav-link text-white">운동 종목 조회</a></li>
     </ul>

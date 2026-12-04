@@ -34,7 +34,6 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
 		mappings.put("/user/delete", new DeleteUserController());
 		mappings.put("/user/logout", new LogoutController());
 		mappings.put("/user/changePW", new ChangePasswordController());
-		mappings.put("/user/main", new ForwardController("/user/main.jsp"));
 		
 		// 운동 기록
         mappings.put("/exerciseRecord/list", new ListExerciseRecordController());
@@ -84,10 +83,10 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
     
 	// uri 끝부분에 parameter 포함 가능
     public Map.Entry<String, Controller> findRestController(String uri) {	
-	    	for (Map.Entry<String, Controller> entry : mappings.entrySet()) {    		
-	    		if (uri.startsWith(entry.getKey()))  
-	    			return entry;		// map entry를 반환
-	    	}
-	    	return null;
+	    for (Map.Entry<String, Controller> entry : mappings.entrySet()) {    		
+	    	if (uri.startsWith(entry.getKey()))  
+	    		return entry;		// map entry를 반환
+	    }
+	    return null;
     }
 }

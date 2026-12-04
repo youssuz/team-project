@@ -17,7 +17,6 @@ public class ListPtContractController implements Controller {
         // 로그인 여부 확인
         HttpSession session = request.getSession();
         if (!UserSessionUtils.hasLogined(session)) {
-            // return "redirect:/user/login/form";      
             return "redirect:/user/login";      // login form 요청으로 redirect
         }
         String userId = UserSessionUtils.getLoginUserId(session);
