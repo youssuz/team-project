@@ -1,9 +1,9 @@
 package model.domain;
 
 public class Trainer {
-    String trainerId;
-    String introduction;
-    int careerYear;
+    private String trainerId;
+    private String introduction;
+    private int careerYear;
     
     public Trainer() {
         super();

@@ -72,7 +72,11 @@ public class PtContractRepository {
             int result = sqlSession.getMapper(PtContractMapper.class)
                     .createContract(contract);
             if (result > 0) {sqlSession.commit();}
+            else {sqlSession.rollback();}
             return result;
+        }  catch(Exception e) {
+            sqlSession.rollback();
+            throw e;
         } finally {sqlSession.close();}
     }
 }

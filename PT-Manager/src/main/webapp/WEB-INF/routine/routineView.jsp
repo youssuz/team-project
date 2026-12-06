@@ -87,8 +87,10 @@
                                 <c:forEach var="item" items="${routineItems}" varStatus="row">
                                     <tr>
                                         <td>${row.count}</td>
-                                        <td><c:out value="${item.EName}" /></td>
-                                        <td><c:forEach var="part" items="${item.BNames}" varStatus="partStatus"><c:if test="${not partStatus.first}">, </c:if><c:out value="${part}" /></c:forEach><c:if test="${empty item.BNames}">—</c:if></td>
+                                        <td><c:out value="${item.eName}" /></td>
+                                        <td><c:forEach var="part" items="${item.bNames}" varStatus="partStatus">
+                                        		<c:if test="${not partStatus.first}">, </c:if><c:out value="${part}" /></c:forEach>
+                                        		<c:if test="${empty item.bNames}">—</c:if></td>
                                     </tr>
                                 </c:forEach>
                                 <c:if test="${empty routineItems}">

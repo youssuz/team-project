@@ -86,9 +86,7 @@
                 <c:if test="${not empty exception}">
             			<div class="alert alert-danger" role="alert"><c:out value="${exception.message}" /></div>
          		</c:if>
-         		<!-- CSRF 공격 방어용 토큰 -->
-                <input type="hidden" name="csrfToken" value="<c:out value='${csrfToken}' />">
-	            <section class="card border-0 rounded-4 shadow-sm mb-3">
+         		<section class="card border-0 rounded-4 shadow-sm mb-3">
 	                <div class="card-body p-4">
 	                    <div class="row g-3">
 							<div class="col-md-6">
@@ -150,15 +148,15 @@
 	                </div>
 	            </section>
 	            <div class="d-flex justify-content-between">
-	            		<a href="<c:url value='/ptContract/list' />" class="btn btn-outline-secondary">취소</a>
+	            		<a href="<c:url value='/ptContract/list' />" class="btn btn-outline-dark">취소</a>
 	            		<button type="button" class="btn btn-primary text-nowrap" onClick="ptContractCreate()">등록</button>
 	          	</div>
             </form>
         </main>
     </div>
-<script 
-	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-	integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
-	crossorigin="anonymous"></script>
+	<script 
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
+		crossorigin="anonymous"></script>
 </body>
 </html>

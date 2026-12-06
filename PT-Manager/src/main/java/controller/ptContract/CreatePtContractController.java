@@ -18,7 +18,7 @@ import model.service.PtContractManager;
 import model.service.UserManager;
 
 public class CreatePtContractController implements Controller {
-    private static final Logger log = LoggerFactory.getLogger(RegisterUserController.class);
+    private static final Logger log = LoggerFactory.getLogger(CreatePtContractController.class);
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
         // 로그인 여부 확인

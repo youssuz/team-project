@@ -1,5 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<c:set var="pageTitle" value="루틴 리스트" />
 <c:set var="activeMenu" value="list" />
 <!doctype html>
 <html lang="ko">

@@ -62,10 +62,12 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
         mappings.put("/bodyRecord/update", new UpdateBodyRecordController());     // GET: 폼, POST: 수정
         mappings.put("/bodyRecord/delete", new DeleteBodyRecordController());     // POST
 
-        // 운동 루틴 추천
+        // 운동 루틴
         mappings.put("/routine/list", new ListRoutineController());
         mappings.put("/routine/view", new ViewRoutineController());
+        mappings.put("/routine/create", new CreateRoutineController()); // GET: 폼, POST: 등록
 
+        // 운동 루틴 추천
         mappings.put("/routine/recommend", new RecommendRoutineController());             // GET: 폼, POST: 추천
         mappings.put("/routine/recommend/save", new ApplyRecommendedRoutineController()); // POST
 
