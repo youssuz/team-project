@@ -63,18 +63,6 @@
 	</delete>
 	
 	<!-- 사용자 정보 수정 -->
-	<!-- 
-	<update id="updateAccount" parameterType="AccountDTO">
-		UPDATE "Account" SET 
-		"password"= #{password},
-        "name" = #{name},
-        "email" = #{email},
-        "phone" = #{phone}, 
-        "height" = #{height}
-        WHERE "userId" = #{userId}
-	</update>
-	-->
-	
 	<update id="updateAccount" parameterType="AccountDTO">
 		UPDATE "Account"
 		<set>
@@ -86,4 +74,17 @@
 		</set>
 		WHERE "userId" = #{userId}
 	</update>
+	
+	<!-- role을 PTMEMBER로 업데이트 -->
+	<update id="updateRole" parameterType="string">
+		UPDATE "Account"
+		SET "role" = 'PTMEMBER'
+		WHERE "userId" = #{userId}
+	</update>
+	
+	<!-- role이 TRAINER일 때 Trainer 테이블에도 추가 -->
+	<insert id="insertTrainer" parameterType="string">
+		INSERT INTO "Trainer" ("trainerId")
+		VALUES (#{userId})
+	</insert>
 </mapper>

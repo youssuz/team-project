@@ -13,6 +13,8 @@ import controller.ptContract.CreatePtContractController;
 import controller.ptContract.ListPtContractController;
 import controller.ptContract.ViewPtContractController;
 import controller.routine.*;
+import controller.trainer.EditTrainerProfileController;
+import controller.trainer.ViewMyTrainerController;
 import controller.user.*;
 
 public class RequestMapping {
@@ -34,6 +36,10 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
 		mappings.put("/user/delete", new DeleteUserController());
 		mappings.put("/user/logout", new LogoutController());
 		mappings.put("/user/changePW", new ChangePasswordController());
+		
+		// 트레이너 프로필
+		mappings.put("/trainer/viewProfile", new ViewMyTrainerController());
+		mappings.put("/trainer/editProfile", new EditTrainerProfileController());
 		
 		// 운동 기록
         mappings.put("/exerciseRecord/list", new ListExerciseRecordController());
@@ -73,6 +79,7 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
         mappings.put("/ptContract/list", new ListPtContractController());
         mappings.put("/ptContract/view", new ViewPtContractController());
         mappings.put("/ptContract/create", new CreatePtContractController());
+        
         logger.info("Initialized Request Mapping!");
     }
     

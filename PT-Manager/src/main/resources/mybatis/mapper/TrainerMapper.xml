@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="model.dao.mybatis.mapper.TrainerMapper">
+	<!-- 트레이너 프로필 조회 (Account Join) -->
+	<select id="selectTrainerById" parameterType="string" resultType="TrainerDTO">
+		SELECT t."trainerId", a."name", a."phone", a."email", t."careerYear", t."introduction"
+		FROM "Trainer" t
+		JOIN "Account" a ON t."trainerId" = a."userId"
+		WHERE t."trainerId" = #{trainerId}
+	</select>
+	
+	<!-- 트레이너 프로필 수정 -->
+	<update id="updateTrainerProfile" parameterType="TrainerDTO">
+		UPDATE "Trainer"
+		SET "careerYear" = #{careerYear},
+			"introduction" = #{introduction}
+		WHERE "trainerId" = #{trainerId}
+	</update>
+	
+	<!-- PT 회원의 담당 트레이너 프로필 조회 -->
+	<select id="selectTrainerByMemberId" parameterType="string" resultType="TrainerDTO">
+		SELECT t."trainerId", a."name", a."phone", a."email", t."careerYear", t."introduction"
+		FROM "PersonalTraining" pt
+		JOIN "Trainer" t ON pt."trainerId" = t."trainerId"
+		JOIN "Account" a ON t."trainerId" = a."userId"
+		WHERE pt."memberId" = #{memberId}
+		ORDER BY pt."personalTrainingId" DESC
+		FETCH FIRST 1 ROWS ONLY
+	</select>
+</mapper>

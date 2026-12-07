@@ -8,9 +8,10 @@ import java.util.Map;
 import org.apache.ibatis.io.Resources;
 import org.apache.ibatis.session.*;
 
+import model.dao.mybatis.mapper.AccountMapper;
 import model.dao.mybatis.mapper.PtContractMapper;
-import model.domain.Trainer;
 import model.dto.PtContractDTO;
+import model.dto.TrainerDTO;
 
 public class PtContractRepository {
     private SqlSessionFactory sqlSessionFactory = createSqlSessionFactory();
@@ -56,12 +57,11 @@ public class PtContractRepository {
         } finally {sqlSession.close();}
     }
     
-    public Trainer getTrainerInfo(String trainerId) {
+    public TrainerDTO getTrainerInfo(String trainerId) {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         
         try {
-            return sqlSession.getMapper(PtContractMapper.class)
-                    .getTrainerInfo(trainerId);
+            return sqlSession.getMapper(PtContractMapper.class).getTrainerInfo(trainerId);
         } finally {sqlSession.close();}
     }
     
@@ -69,10 +69,20 @@ public class PtContractRepository {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         
         try {
-            int result = sqlSession.getMapper(PtContractMapper.class)
-                    .createContract(contract);
-            if (result > 0) {sqlSession.commit();}
+            int result = sqlSession.getMapper(PtContractMapper.class).createContract(contract);
+            // 회원 역할 변경
+            if (result > 0) {
+                sqlSession.getMapper(AccountMapper.class).updateRole(contract.getMemberId());
+            }
+            
+        	sqlSession.commit();
             return result;
-        } finally {sqlSession.close();}
+        } catch (Exception e) {
+        	sqlSession.rollback();
+        	e.printStackTrace();
+        } finally {
+        	sqlSession.close();
+        }
+		return 0;
     }
 }

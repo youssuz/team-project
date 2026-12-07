@@ -5,13 +5,12 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.ZoneId;
 import java.util.List;
 import java.util.Map;
 
 import model.dao.mybatis.PtContractRepository;
-import model.domain.Trainer;
 import model.dto.PtContractDTO;
+import model.dto.TrainerDTO;
 import model.service.exception.PtContractNotFoundException;
 
 
@@ -43,12 +42,12 @@ public class PtContractManager {
         return contractRepo.countPtRelation(trainerId, memberId);
     }
     
-    public Trainer getTrainerInfo(String trainerId) throws SQLException {
+    public TrainerDTO getTrainerInfo(String trainerId) throws SQLException {
         return contractRepo.getTrainerInfo(trainerId);
     }
     
     public int create(PtContractDTO contract) throws SQLException {
-        return contractRepo.createContract(contract);
+    	return contractRepo.createContract(contract);
     }
     
     public LocalDateTime findNextClassDate(String dayOfTheWeek, LocalDateTime time) {

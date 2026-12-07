@@ -10,7 +10,9 @@
 
 <div class="d-flex flex-column flex-shrink-0 p-3 text-bg-dark" style="width:280px; position: sticky; top: 0; height: 100vh;">
     <a href="<c:url value='/main/memberMain' />" class="mb-1 text-white text-decoration-none">
-        <span class="fs-4 fw-bold">PT<span class="fw-bold text-primary">Manager</span></span>
+        <span class="fs-4 fw-bold">PT
+        	<span class="fw-bold text-primary">Manager</span>
+        </span>
     </a>
     <hr>
     <ul class="nav nav-pills flex-column mb-auto">

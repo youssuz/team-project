@@ -5,8 +5,8 @@ import java.util.Map;
 
 import org.apache.ibatis.annotations.Param;
 
-import model.domain.Trainer;
 import model.dto.PtContractDTO;
+import model.dto.TrainerDTO;
 
 public interface PtContractMapper {
     PtContractDTO getPtContractByKey(Map<String, Object> param);
@@ -17,7 +17,7 @@ public interface PtContractMapper {
             @Param("trainerId") String trainerId, 
             @Param("memberId") String memberId);
     
-    Trainer getTrainerInfo(String trainerId);
+    TrainerDTO getTrainerInfo(String trainerId);
     
     int createContract(PtContractDTO contract);
 }

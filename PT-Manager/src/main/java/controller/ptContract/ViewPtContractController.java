@@ -11,8 +11,8 @@ import controller.utils.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import model.domain.Trainer;
 import model.dto.PtContractDTO;
+import model.dto.TrainerDTO;
 import model.service.PtContractManager;
 
 public class ViewPtContractController implements Controller {
@@ -22,7 +22,6 @@ public class ViewPtContractController implements Controller {
         // 로그인 여부 확인
         HttpSession session = request.getSession();
         if (!UserSessionUtils.hasLogined(session)) {
-            // return "redirect:/user/login/form";      
             return "redirect:/user/login";      // login form 요청으로 redirect
         }
         String userId = UserSessionUtils.getLoginUserId(session); // PTMEMBER
@@ -40,7 +39,7 @@ public class ViewPtContractController implements Controller {
         LocalDateTime nextClassDate = manager.findNextClassDate(contract.getDayOfTheWeek(), contract.getTrainingAt());
         String nextClassDateFormatted = DateTimeFormatter.ofPattern("MM'월' dd'일' (E) HH:mm", Locale.KOREAN).format(nextClassDate);
         // 트레이너 정보
-        Trainer trainer = manager.getTrainerInfo(contract.getTrainerId());
+        TrainerDTO trainer = manager.getTrainerInfo(contract.getTrainerId());
         
         request.setAttribute("contract", contract);
         request.setAttribute("nextClassDate", nextClassDate);    

@@ -9,7 +9,7 @@
     <title>담당 회원 등록 | PT 관리 시스템</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-    		*{box-sizing:border-box;margin:0;font-family:'Pretendard',-apple-system,'Noto Sans KR',sans-serif}
+    	*{box-sizing:border-box;margin:0;font-family:'Pretendard',-apple-system,'Noto Sans KR',sans-serif}
 		body{color:var(--d);background:#fff}a{text-decoration:none;color:inherit}
     </style>
     <script>
@@ -26,9 +26,14 @@
 				form.startDate.focus();
 				return false;
 			}
-			if (form.dayOfTheWeek == "") {
+			if (form.dayOfTheWeek.value == "") {
 				alert("요일을 선택하세요.");
 				form.dayOfTheWeek.focus();
+				return false;
+			}
+			if (form.trainingAt.value == "") {
+				alert("PT 시간을 선택하세요.");
+				form.trainingAt.focus();
 				return false;
 			}
 		
@@ -45,6 +50,7 @@
 			form.actionType.value = "searchMember";
 			form.submit();
 		}
+		
 		function selectMember(button){
 			const form = document.contractForm;
 			const id = document.getElementById("foundMemberId").value;

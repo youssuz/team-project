@@ -18,15 +18,15 @@ import model.service.PtContractManager;
 import model.service.UserManager;
 
 public class CreatePtContractController implements Controller {
-    private static final Logger log = LoggerFactory.getLogger(RegisterUserController.class);
+    private static final Logger log = LoggerFactory.getLogger(CreatePtContractController.class);
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
         // 로그인 여부 확인
         HttpSession session = request.getSession();
         if (!UserSessionUtils.hasLogined(session)) {
-            // return "redirect:/user/login/form";      
             return "redirect:/user/login";      // login form 요청으로 redirect
         }
+        
         PtContractManager contractMan = PtContractManager.getInstance();
         UserManager userMan = UserManager.getInstance();
         String userId = UserSessionUtils.getLoginUserId(session);
@@ -40,7 +40,7 @@ public class CreatePtContractController implements Controller {
         if ("searchMember".equals(request.getParameter("actionType"))) {
             String searchId = request.getParameter("memberIdQuery");
             if (searchId != null && !searchId.trim().isEmpty()) {
-                member = userMan.findAccount(searchId.trim());
+                member = userMan.findMemberAccount(searchId.trim());
             }
             if (member == null) {
                 request.setAttribute("searchedFail", true);
@@ -70,10 +70,11 @@ public class CreatePtContractController implements Controller {
 
             System.out.println("PtContractDTO [ptContractId=" + 0 + ", dayOfTheWeek=" + dayOfTheWeek + ", startDate="
                 + startDate + ", endDate=" + endDate + ", trainingAt=" + trainingAt + ", note=" + note + "]");
-            PtContractDTO contract = new PtContractDTO(startDate, endDate, dayOfTheWeek,
-                    trainingAt, note, userId, memberId);
+            PtContractDTO contract = new PtContractDTO(startDate, endDate, dayOfTheWeek, trainingAt, note, userId, memberId);
             log.debug("Create User: {}", contract);
+            
             contractMan.create(contract);
+            
             return "redirect:/ptContract/list";
         } catch (Exception e) {
             request.setAttribute("exception", e);

@@ -32,13 +32,20 @@ public class AccountRepository {
 		SqlSession sqlSession = sqlSessionFactory.openSession();
 		try {
 			int result = sqlSession.getMapper(AccountMapper.class).insertAccount(account);
+			if (result > 0 && "TRAINER".equals(account.getRole())) {
+				sqlSession.getMapper(AccountMapper.class).insertTrainer(account.getUserId());
+			}
 			if (result > 0) {
 				sqlSession.commit();
 			}
 			return result;
+		} catch (Exception e) {
+			sqlSession.rollback();
+			e.printStackTrace();
 		} finally {
 			sqlSession.close();
 		}
+		return 0;
 	}
 	
 	// 회원 정보 수정
@@ -50,9 +57,13 @@ public class AccountRepository {
 				sqlSession.commit();
 			}
 			return result;
+		} catch (Exception e) {
+			sqlSession.rollback();
+			e.printStackTrace();
 		} finally {
 			sqlSession.close();
 		}
+		return 0;
 	}
 	
 	// 회원 정보 삭제
@@ -64,9 +75,13 @@ public class AccountRepository {
 				sqlSession.commit();
 			}
 			return result;
+		} catch (Exception e) {
+			sqlSession.rollback();
+			e.printStackTrace();
 		} finally {
 			sqlSession.close();
 		}
+		return 0;
 	}
 	
 	// 전체 회원 조회
@@ -138,5 +153,23 @@ public class AccountRepository {
 		} finally {
 			sqlSession.close();
 		}
+	}
+	
+	// role을 PTMEMBER로 업데이트
+	public int updateRole(String userId) {
+		SqlSession sqlSession = sqlSessionFactory.openSession();
+		try {
+			int result = sqlSession.getMapper(AccountMapper.class).updateRole(userId);
+			if (result > 0) {
+				sqlSession.commit();
+			}
+			return result;
+		} catch (Exception e) {
+			sqlSession.rollback();
+			e.printStackTrace();
+		} finally {
+			sqlSession.close();
+		}
+		return 0;
 	}
 }
