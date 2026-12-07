@@ -22,7 +22,9 @@ public interface RoutineMapper {
             @Param("userId") String userId, 
             @Param("role") String role);
     
-    List<String> getRoutineMembers(int routineId);
+    List<String> getRoutineMembers(
+            @Param("routineId") int routineId,
+            @Param("trainerId") String trainerId);
     
     List<Exercise> getAllExcerises();
     

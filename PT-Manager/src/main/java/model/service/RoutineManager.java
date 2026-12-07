@@ -74,8 +74,8 @@ public class RoutineManager {
     }
     
     // 루틴에 배정된 멤버 조회
-    public List<String> findRoutineMembers(int routineId) {
-        return routineRepo.getRoutineMembers(routineId);
+    public List<String> findRoutineMembers(int routineId, String trainerId) {
+        return routineRepo.getRoutineMembers(routineId, trainerId);
     }
     
     // 모든 운동 조회

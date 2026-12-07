@@ -25,7 +25,6 @@ public class CreateRoutineController implements Controller {
         // 로그인 여부 확인
         HttpSession session = request.getSession();
         if (!UserSessionUtils.hasLogined(session)) {
-            // return "redirect:/user/login/form";      
             return "redirect:/user/login";      // login form 요청으로 redirect
         }
         RoutineManager routineMan = RoutineManager.getInstance();
@@ -40,20 +39,6 @@ public class CreateRoutineController implements Controller {
             request.setAttribute("exerciseList", exerciseList);
             return "/routine/routineForm.jsp";
         }
-
-//        AccountDTO member = null;
-//        if ("searchMember".equals(request.getParameter("actionType"))) {
-//            String searchId = request.getParameter("memberIdQuery");
-//            if (searchId != null && !searchId.trim().isEmpty()) {
-//                member = userMan.findAccount(searchId.trim());
-//            }
-//            if (member == null) {
-//                request.setAttribute("searchedFail", true);
-//            } else {
-//                request.setAttribute("foundMember", member);
-//            }
-//            return "/ptContract/ptContractForm.jsp";
-//        }
         
         // POST request
         try {

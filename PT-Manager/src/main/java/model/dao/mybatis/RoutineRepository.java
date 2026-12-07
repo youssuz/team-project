@@ -79,12 +79,12 @@ public class RoutineRepository {
     }
     
     /*루틴 배정 멤버 반환*/
-    public List<String> getRoutineMembers(int routineId) {
+    public List<String> getRoutineMembers(int routineId, String trainerId) {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         
         try {
              return sqlSession.getMapper(RoutineMapper.class)
-                        .getRoutineMembers(routineId);
+                        .getRoutineMembers(routineId, trainerId);
             }finally {sqlSession.close();}
     }
     

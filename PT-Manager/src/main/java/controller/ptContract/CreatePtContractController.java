@@ -33,20 +33,24 @@ public class CreatePtContractController implements Controller {
         request.setAttribute("curUserId", userId);
 
         if (request.getMethod().equals("GET")) {    // GET request
+            LocalDate startDate = LocalDate.now();
+            
+            request.setAttribute("startDate", startDate);
             return "/ptContract/ptContractForm.jsp";
         }
 
         AccountDTO member = null;
         if ("searchMember".equals(request.getParameter("actionType"))) {
             String searchId = request.getParameter("memberIdQuery");
-            if (searchId != null && !searchId.trim().isEmpty()) {
-                member = userMan.findAccount(searchId.trim());
-            }
-            if (member == null) {
-                request.setAttribute("searchedFail", true);
-            } else {
+            try {
+                if (searchId != null && !searchId.trim().isEmpty()) {
+                    member = userMan.findAccount(searchId.trim());
+                }
                 request.setAttribute("foundMember", member);
+            } catch (Exception e) {
+                request.setAttribute("exception", e);
             }
+            
             return "/ptContract/ptContractForm.jsp";
         }
         
@@ -60,11 +64,9 @@ public class CreatePtContractController implements Controller {
             String memberId = request.getParameter("memberId");
             LocalDate startDate = LocalDate.parse(startDateStr);
             
-            LocalDate endDate = null;
+            LocalDate endDate = LocalDate.parse(endDateStr);
             LocalDateTime trainingAt = null;
             
-            if (endDateStr != null && !endDateStr.isBlank())
-                endDate = LocalDate.parse(endDateStr);
             if (trainingAtStr != null && !trainingAtStr.isBlank())
                 trainingAt = startDate.atTime(LocalTime.parse(trainingAtStr));
 

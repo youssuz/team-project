@@ -40,7 +40,6 @@
                             ${canCreateRoutine ? '회원에게 배정할 공통 운동 루틴을 관리하세요.' : '배정된 운동 루틴을 확인하세요.'}
                         </p>
                     </div>
-                    <%-- 등록 권한과 URL은 팀 Controller 및 RequestMapping에 맞춥니다. --%>
                     <c:if test="${canCreateRoutine}">
                         <a href="<c:url value='/routine/create' />" class="btn btn-primary text-nowrap">+ 루틴 등록</a>
                     </c:if>
@@ -49,7 +48,6 @@
 
             <section class="card shadow-sm border-0 rounded-4 mb-4">
                 <div class="card-body p-4">
-                    <%-- ListRoutineController에서 keyword로 검색한 routineList를 전달합니다. --%>
                     <form action="<c:url value='/routine/list' />" method="get" class="row g-2 align-items-end mb-4">
                         <div class="col">
                             <label for="keyword" class="form-label fw-semibold">루틴 검색</label>
@@ -64,31 +62,25 @@
                         <table class="table align-middle mb-0">
                             <thead class="table-light">
                                 <tr>
-                                    <th scope="col" class="text-nowrap">번호</th>
-                                    <th scope="col">루틴명</th>
-                                    <th scope="col" class="text-nowrap">운동 수</th>
-                                    <th scope="col">운동 부위</th>
+                                    <th scope="col" class="text-nowrap">루틴명</th>
+                                    <th scope="col"> 운동 수</th>
+                                    <th scope="col" class="text-nowrap">운동 부위</th>
                                     <th scope="col">생성자</th>
-                                    <th scope="col" class="text-nowrap">생성일</th>
-                                    <th scope="col" class="text-center text-nowrap">관리</th>
+                                    <th scope="col">생성일</th>
+                                    <th scope="col" class="text-center">관리</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <c:forEach var="routine" items="${routineList}">
-                                    <%-- 상세/수정 Controller의 URL 또는 ID 파라미터명이 바뀌면 여기와 상세 화면에서 함께 변경하세요. --%>
                                     <c:url var="viewUrl" value="/routine/view">
                                         <c:param name="routineId" value="${routine.routineId}" />
                                     </c:url>
                                     <tr>
-                                        <td class="py-3 text-muted"><c:out value="${routine.routineId}" /></td>
                                         <td class="py-3">
                                             <a href="<c:out value='${viewUrl}' />" class="text-dark text-decoration-none fw-semibold">
                                                 <c:out value="${routine.routineName}" />
                                             </a>
                                         </td>
-                                        <%-- Controller가 루틴 ID를 키로 하는 itemCounts (Map<Integer, Integer>)와
-                                             중복을 제거한 bodyPartsByRoutine (Map<Integer, List<String>>)을 넘깁니다.
-                                             Manager의 목록 조회 결과에 집계를 연결하면 화면에서 바로 표시됩니다. --%>
                                         <td class="text-nowrap">
                                             <c:choose>
                                                 <c:when test="${itemCounts[routine.routineId] ne null}"><c:out value="${itemCounts[routine.routineId]}" />개</c:when>
@@ -105,14 +97,14 @@
                                         </td>
                                         <td><c:out value="${routine.creatorName}" default="—" /></td>
                                         <td class="text-nowrap"><c:out value="${routine.createdDate}" default="—" /></td>
+                                        
+                                        <c:set var="Editable" value="${routine.creatorId eq curUserId}"/>
                                         <td class="text-center">
-                                            <%-- 목록은 트레이너 본인이 생성한 루틴을 반환한다는 기존 규칙을 사용합니다.
-                                                 수정 Controller에서도 해당 루틴의 소유권을 확인합니다. --%>
-                                            <c:if test="${canCreateRoutine}">
+                                            <c:if test="${Editable}">
                                                 <c:url var="modifyUrl" value="/routine/update">
                                                     <c:param name="routineId" value="${routine.routineId}" />
                                                 </c:url>
-                                                <a href="<c:out value='${modifyUrl}' />" class="btn btn-sm btn-outline-secondary text-nowrap">수정</a>
+                                                <a href="<c:out value='${modifyUrl}' />" class="btn btn-sm btn-outline-secondary">수정</a>
                                             </c:if>
                                         </td>
                                     </tr>

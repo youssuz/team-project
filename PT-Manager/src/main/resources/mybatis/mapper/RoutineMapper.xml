@@ -8,7 +8,8 @@
 		"routineName", 
 		"createdDate", 
 		"creatorName", 
-		"note"
+		"note",
+		"creatorId"
 		FROM "RoutineDetail"
 		WHERE "routineId" = #{routineId}
 	</select>
@@ -53,12 +54,12 @@
 				</otherwise>
 			</choose>
 		</where>
-		ORDER BY "routineId"
+		ORDER BY "routineName"
 	</select>
 	<select id="getRoutineMembers" resultType="String">
-		SELECT m."name"
+		SELECT DISTINCT m."name"
 		FROM "RoutineDetail" r JOIN "Account" m ON r."memberId" = m."userId"
-		WHERE "routineId" = #{routineId}
+		WHERE "routineId" = #{routineId} AND "trainerId" = #{trainerId}
 	</select>
 	
 	<select id="getAllExcerises" resultType="Exercise">
