@@ -42,9 +42,9 @@ public class PtContractManager {
         return contractRepo.countPtRelation(trainerId, memberId);
     }
     
-    public TrainerDTO getTrainerInfo(String trainerId) throws SQLException {
-        return contractRepo.getTrainerInfo(trainerId);
-    }
+    public TrainerDTO findTrainer(String trainerId) {
+		return contractRepo.getTrainerById(trainerId);
+	}
     
     public int create(PtContractDTO contract) throws SQLException {
     	return contractRepo.createContract(contract);

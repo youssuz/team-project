@@ -17,7 +17,7 @@ public interface PtContractMapper {
             @Param("trainerId") String trainerId, 
             @Param("memberId") String memberId);
     
-    TrainerDTO getTrainerInfo(String trainerId);
+	public TrainerDTO selectTrainerById(String trainerId);
     
     int createContract(PtContractDTO contract);
 }

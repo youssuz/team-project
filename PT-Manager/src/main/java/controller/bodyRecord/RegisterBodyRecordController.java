@@ -15,7 +15,7 @@ import model.service.exception.ExistingBodyRecordException;
  * 실패: registerFailed, exception, bodyRecord 와 함께 폼으로 복귀
  */
 public class RegisterBodyRecordController implements Controller {
-    private static final String FORM = "/WEB-INF/bodyRecord/bodyRecordCreateForm.jsp";
+    private static final String FORM = "/bodyRecord/bodyRecordCreateForm.jsp";
     private final BodyRecordManager manager = BodyRecordManager.getInstance();
 
     @Override
