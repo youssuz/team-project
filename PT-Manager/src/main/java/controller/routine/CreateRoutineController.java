@@ -1,8 +1,6 @@
 package controller.routine;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,7 +12,7 @@ import controller.utils.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import model.domain.Exercise;
+import model.dto.ExerciseCandidateDTO;
 import model.dto.RoutineDTO;
 import model.service.RoutineManager;
 
@@ -33,7 +31,7 @@ public class CreateRoutineController implements Controller {
 
         LocalDate createDate = LocalDate.now();
         if (request.getMethod().equals("GET")) {    // GET request
-            List<Exercise> exerciseList = routineMan.getAllExcerises();
+            List<ExerciseCandidateDTO> exerciseList = routineMan.getAllExcerises();
 
             request.setAttribute("createDate", createDate);
             request.setAttribute("exerciseList", exerciseList);
@@ -65,7 +63,7 @@ public class CreateRoutineController implements Controller {
            return "redirect:/routine/list";
         } catch (Exception e) {
                 request.setAttribute("exception", e);
-                List<Exercise> exerciseList = routineMan.getAllExcerises();
+                List<ExerciseCandidateDTO> exerciseList = routineMan.getAllExcerises();
 
                 request.setAttribute("createDate", createDate);
                 request.setAttribute("exerciseList", exerciseList);

@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.apache.ibatis.annotations.Param;
 
-import model.domain.Exercise;
+import model.dto.ExerciseCandidateDTO;
 import model.dto.RoutineDTO;
 import model.dto.RoutineItemDTO;
 import model.dto.RoutinePlanDTO;
@@ -26,7 +26,7 @@ public interface RoutineMapper {
             @Param("routineId") int routineId,
             @Param("trainerId") String trainerId);
     
-    List<Exercise> getAllExcerises();
+    List<ExerciseCandidateDTO> getAllExcerises();
     
     int createRoutine(RoutineDTO routine);
     int createRoutineItem(

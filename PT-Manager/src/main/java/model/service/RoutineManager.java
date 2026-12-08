@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import model.dao.mybatis.RoutineRepository;
-import model.domain.Exercise;
+import model.dto.ExerciseCandidateDTO;
 import model.dto.RoutineDTO;
 import model.dto.RoutineItemDTO;
 import model.dto.RoutinePlanDTO;
@@ -79,9 +79,9 @@ public class RoutineManager {
     }
     
     // 모든 운동 조회
-    public List<Exercise>getAllExcerises() {
-        List<Exercise> exerciseList = routineRepo.getAllExcerises();
-        for (Exercise exercise : exerciseList) {
+    public List<ExerciseCandidateDTO>getAllExcerises() {
+        List<ExerciseCandidateDTO> exerciseList = routineRepo.getAllExcerises();
+        for (ExerciseCandidateDTO exercise : exerciseList) {
             if (exercise.getbNames() != null)
                 exercise.setBodyPartList(Arrays.asList(exercise.getbNames().split(",")));
         }

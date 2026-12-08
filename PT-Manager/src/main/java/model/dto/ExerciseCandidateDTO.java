@@ -1,6 +1,8 @@
 package model.dto;
 
 import java.sql.Date;
+import java.util.List;
+
 
 /*
  * 추천 후보 운동 (R35)
@@ -14,7 +16,12 @@ public class ExerciseCandidateDTO {
 	private int bodyPartId = 0;
 	private String bName = null;
 	private Date lastDate = null;
-
+	
+	// Exercise domain과 통합
+	private String bNames = null; // LISTAGG ,로 구분한 bodyPart 이름들
+	private List<String> bodyPartList = null;
+	private String description = null;
+	
 	public ExerciseCandidateDTO() {
 	}
 
@@ -25,7 +32,12 @@ public class ExerciseCandidateDTO {
 		this.bName = bName;
 		this.lastDate = lastDate;
 	}
-
+    public ExerciseCandidateDTO(int exerciseId, String eName, String description) {
+        super();
+        this.exerciseId = exerciseId;
+        this.eName = eName;
+        this.description = description;
+    }
 	public int getExerciseId() {
 		return exerciseId;
 	}
@@ -65,6 +77,26 @@ public class ExerciseCandidateDTO {
 	public void setLastDate(Date lastDate) {
 		this.lastDate = lastDate;
 	}
+
+	// Exercise domain
+    public String getDescription() {
+        return description;
+    }
+    public void setDescription(String description) {
+        this.description = description;
+    }
+    public String getbNames() {
+        return bNames;
+    }
+    public void setbNames(String bNames) {
+        this.bNames = bNames;
+    }
+    public List<String> getBodyPartList() {
+        return bodyPartList;
+    }
+    public void setBodyPartList(List<String> bodyPartList) {
+        this.bodyPartList = bodyPartList;
+    }
 
 	@Override
 	public String toString() {

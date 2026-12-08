@@ -62,7 +62,7 @@
 		WHERE "routineId" = #{routineId} AND "trainerId" = #{trainerId}
 	</select>
 	
-	<select id="getAllExcerises" resultType="Exercise">
+	<select id="getAllExcerises" resultType="ExerciseCandidateDTO">
 		SELECT e."exerciseId", e."eName", e."description", LISTAGG(bp."bName", ',') WITHIN GROUP(ORDER BY "bName") AS "bNames"
 		FROM "Exercise" e 
 		LEFT JOIN "ExerciseTarget" et ON e."exerciseId" = et."exerciseId"
