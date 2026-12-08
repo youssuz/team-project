@@ -8,7 +8,8 @@
 		"routineName", 
 		"createdDate", 
 		"creatorName", 
-		"note"
+		"note",
+		"creatorId"
 		FROM "RoutineDetail"
 		WHERE "routineId" = #{routineId}
 	</select>
@@ -45,19 +46,42 @@
 		<where>
 			<choose>
 				<when test="role == 'PTMEMBER'">
-					"memberId" = #{userId}</when>
+					AND "memberId" = #{userId}</when>
 				<when test="role == 'TRAINER' or role == 'MEMBER'">
-					"creatorId" = #{userId}</when>
+					AND "creatorId" = #{userId}</when>
 				<otherwise>
 					AND 1 = 0
 				</otherwise>
 			</choose>
 		</where>
-		ORDER BY "routineId"
+		ORDER BY "routineName"
 	</select>
-		<select id="getRoutineMembers" resultType="String">
-		SELECT m."name"
+	<select id="getRoutineMembers" resultType="String">
+		SELECT DISTINCT m."name"
 		FROM "RoutineDetail" r JOIN "Account" m ON r."memberId" = m."userId"
-		WHERE "routineId" = #{routineId}
+		WHERE "routineId" = #{routineId} AND "trainerId" = #{trainerId}
 	</select>
+	
+	<select id="getAllExcerises" resultType="ExerciseCandidateDTO">
+		SELECT e."exerciseId", e."eName", e."description", LISTAGG(bp."bName", ',') WITHIN GROUP(ORDER BY "bName") AS "bNames"
+		FROM "Exercise" e 
+		LEFT JOIN "ExerciseTarget" et ON e."exerciseId" = et."exerciseId"
+		LEFT JOIN "BodyPart" bp ON et."bodyPartId" = bp."bodyPartId"
+		GROUP BY e."exerciseId", e."eName", e."description"
+		ORDER BY "eName"
+	</select>
+	
+	<!-- 생성 -->
+	<insert id="createRoutine" parameterType="RoutineDTO">
+		<selectKey keyProperty="routineId" resultType="int" order="BEFORE">
+			SELECT "comm_seq".NEXTVAL FROM DUAL
+		</selectKey>
+		INSERT INTO "Routine" ("routineId", "routineName", "createdDate", "note", "creatorId")
+		VALUES (#{routineId}, #{routineName}, #{createdDate, jdbcType=DATE}, #{note, jdbcType=VARCHAR}, #{creatorId})
+	</insert>
+	
+	<insert id="createRoutineItem" >
+		INSERT INTO "RoutineItem" ("routineItemId", "sequence", "routineId", "exerciseId")
+		VALUES ("comm_seq".NEXTVAL, #{sequence}, #{routineId}, #{exerciseId})
+	</insert>
 </mapper>

@@ -37,78 +37,101 @@
                 			<p class="mb-0 text-muted">공통 루틴의 기본 정보와 운동 구성을 확인합니다.</p>
                     </div>
             </header>
-
-            <section class="card shadow-sm border-0 rounded-4 mb-4">
-                <div class="card-body p-4">
-                    <h2 class="h5 fw-bold mb-4">루틴 기본 정보</h2>
-                    <%-- 상세 Controller는 Manager.findRoutine(routineId) 결과를 routine으로 전달합니다. --%>
-                    <dl class="row mb-0">
-                        <dt class="col-sm-3 mb-3">루틴 번호</dt>
-                        <dd class="col-sm-9"><c:out value="${routine.routineId}" default="—" /></dd>
-                        <dt class="col-sm-3 mb-3">루틴명</dt>
-                        <dd class="col-sm-9"><c:out value="${routine.routineName}" default="—" /></dd>
-                        <dt class="col-sm-3 mb-3">생성자</dt>
-                        <dd class="col-sm-9"><c:out value="${routine.creatorName}" default="—" /></dd>
-                        <dt class="col-sm-3 mb-3">생성일</dt>
-                        <dd class="col-sm-9"><c:out value="${routine.createdDate}" default="—" /></dd>
-                        <dt class="col-sm-3 mb-3">메모</dt>
-                        <dd class="col-sm-9 mb-0" style="white-space: pre-wrap;"><c:out value="${routine.note}" default="—" /></dd>
-                    		<c:if test="${canAssign}">
-							<dt class="col-sm-3 mb-3">배정자</dt>
-							<dd class="col-sm-9 mb-0">
-								<div class="d-flex flex-wrap gap-1">
-								    <c:forEach var="member" items="${memberList}">
-										<span class="text-nowrap"><c:out value="${member}" />
-											<c:if test="${not status.last}">,</c:if></span> <!-- 마지막에도 ,출력 해결. 배정자 추가 버튼. pt 관계 멤버 리스트 -->
-									</c:forEach>
-									<c:if test="${empty memberList}"><span class="text-muted">—</span></c:if>
-								</div>
-							</dd>
-						</c:if>
-                    </dl>
-                </div>
-            </section>
-
-            <section class="card shadow-sm border-0 rounded-4 mb-4">
-                <div class="card-body p-4">
-                    <h2 class="h5 fw-bold mb-4">루틴 운동 구성</h2>
-                    <%-- Manager에서 DAO의 getAllRoutineItems를 호출해 순서대로 조회하고 Controller가 routineItems를 전달합니다. --%>
-                    <div class="table-responsive">
-                        <table class="table align-middle">
-                            <thead class="table-light">
-                                <tr>
-                                    <th scope="col">순서</th>
-                                    <th scope="col">운동명</th>
-                                    <th scope="col">운동 부위</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <%-- RoutineItemDTO의 getEName(), getBNames()는 JavaBean 속성 EName, BNames로 접근합니다. --%>
-                                <c:forEach var="item" items="${routineItems}" varStatus="row">
-                                    <tr>
-                                        <td>${row.count}</td>
-                                        <td><c:out value="${item.EName}" /></td>
-                                        <td><c:forEach var="part" items="${item.BNames}" varStatus="partStatus"><c:if test="${not partStatus.first}">, </c:if><c:out value="${part}" /></c:forEach><c:if test="${empty item.BNames}">—</c:if></td>
-                                    </tr>
-                                </c:forEach>
-                                <c:if test="${empty routineItems}">
-                                    <tr><td colspan="3" class="text-center text-muted py-4">등록된 운동이 없습니다.</td></tr>
-                                </c:if>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-            <div class="d-flex justify-content-between">
-                <a href="<c:url value='/routine/list' />" class="btn btn-outline-dark">목록</a>
-                <%-- 상세 Controller는 현재 사용자에게 수정 권한이 있을 때 canEditRoutine을 true로 설정합니다. --%>
-                <c:if test="${canEditRoutine}">
-                    <c:url var="modifyUrl" value="/routine/update">
-                        <c:param name="routineId" value="${routine.routineId}" />
-                    </c:url>
-                    <a href="<c:out value='${modifyUrl}' />" class="btn btn-primary">수정</a>
-                </c:if>
-            </div>
+			<c:set var="isTrainer" value="${sessionScope.role eq 'TRAINER'}" />
+			
+			<div class="row g-3 align-items-start">
+			    <section class="col-12 col-lg-4">
+			        <div class="rounded-4 border bg-white p-4">
+			            <h2 id="routineInfoTitle" class="h4 fw-bold text-break mb-1">
+			            		<c:out value="${routine.routineName}" default="루틴 정보" />
+			            </h2>
+			            <p class="small text-body-secondary mb-3">
+			                <c:out value="${routine.creatorName}" default="—" />
+			                <span aria-hidden="true"> · </span>
+			                <c:out value="${routine.createdDate}" default="—" />
+			            </p>
+			
+			            <dl class="mb-0">
+			                <dt class="small fw-semibold mb-1">메모</dt>
+			                <dd class="bg-body-tertiary border border-secondary-subtle rounded-3 p-3 text-break mb-0"
+			                    style="white-space: pre-wrap;"><c:out value="${routine.note}" default="—" /></dd>
+			
+			                <c:if test="${isTrainer}">
+			                    <dt class="small fw-semibold mt-3 mb-1">배정된 회원</dt>
+			                    <dd class="mb-0">
+			                        <c:choose>
+			                            <c:when test="${empty memberList}">
+			                                <span class="small text-body-secondary">배정된 회원이 없습니다.</span>
+			                            </c:when>
+			                            <c:otherwise>
+			                                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+			                                    <c:forEach var="member" items="${memberList}">
+			                                        <li class="small rounded-pill border px-3 py-1 text-break">
+			                                            <c:out value="${member}" />
+			                                        </li>
+			                                    </c:forEach>
+			                                </ul>
+			                            </c:otherwise>
+			                        </c:choose>
+			                    </dd>
+			                </c:if>
+			            </dl>
+			        </div>
+			    </section>
+			
+			    <section class="col-12 col-lg-8" aria-labelledby="routineExercisesTitle">
+			        <div class="rounded-4 border bg-white p-4">
+			            <h2 id="routineExercisesTitle" class="h5 fw-bold mb-3">운동 구성</h2>
+			
+			            <c:choose>
+			                <c:when test="${empty routineItems}">
+			                    <p class="text-body-secondary mb-0">등록된 운동이 없습니다.</p>
+			                </c:when>
+			                <c:otherwise>
+			                    <ol class="list-group list-group-numbered list-group-flush border-top">
+			                        <c:forEach var="item" items="${routineItems}">
+			                            <li class="list-group-item d-flex align-items-baseline gap-3 px-0 py-3">
+			                                <div class="text-break">
+			                                    <div class="fw-semibold">
+			                                        <c:out value="${item.eName}" />
+			                                    </div>
+			                                    <c:if test="${not empty item.bNames}">
+			                                        <div class="small text-body-secondary mt-1">
+			                                            <c:forEach var="part" items="${item.bNames}" varStatus="partRow"><c:if test="${not partRow.first}"> · </c:if><c:out value="${part}" /></c:forEach>
+			                                        </div>
+			                                    </c:if>
+			                                </div>
+			                            </li>
+			                        </c:forEach>
+			                    </ol>
+			                </c:otherwise>
+			            </c:choose>
+			        </div>
+			    </section>
+			</div>
+			
+			<div class="d-flex justify-content-between mt-3">
+			    <a href="<c:url value='/routine/list' />"
+			       class="btn btn-outline-dark">목록</a>
+				<div>
+				    <c:set var="Editable" value="${routine.creatorId eq curUserId}"/>
+				    <c:if test="${Editable}">
+				        <c:url var="modifyUrl" value="/routine/update">
+				            <c:param name="routineId" value="${routine.routineId}" />
+				        </c:url>
+				        <a href="<c:out value='${modifyUrl}' />"
+				           class="btn btn-outline-secondary">수정</a>
+				    </c:if>
+				
+				    <c:if test="${isTrainer and not empty routineItems}">
+				        <c:url var="assignUrl" value="/routine/plan/create">
+				            <c:param name="routineId" value="${routine.routineId}" />
+				        </c:url>
+				        <a href="<c:out value='${assignUrl}' />"
+				           class="btn btn-primary">배정</a>
+				    </c:if>
+			    </div>
+			</div>
         </main>
 
     </div>

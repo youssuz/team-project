@@ -3,7 +3,6 @@ package model.dao.mybatis;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
-import java.util.Map;
 
 import org.apache.ibatis.io.Resources;
 import org.apache.ibatis.session.SqlSession;
@@ -11,6 +10,7 @@ import org.apache.ibatis.session.SqlSessionFactory;
 import org.apache.ibatis.session.SqlSessionFactoryBuilder;
 
 import model.dao.mybatis.mapper.RoutineMapper;
+import model.dto.ExerciseCandidateDTO;
 import model.dto.RoutineDTO;
 import model.dto.RoutineItemDTO;
 import model.dto.RoutinePlanDTO;
@@ -29,6 +29,7 @@ public class RoutineRepository {
         return new SqlSessionFactoryBuilder().build(inputStream);
     }
     
+    /*루틴 id*/
     public RoutineDTO findRoutineById(int routineId) {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         
@@ -40,6 +41,7 @@ public class RoutineRepository {
         	}
      }
         
+    /*루틴 id로 item 리스트*/
     public List<RoutineItemDTO> getAllRoutineItems(int routineId) {
     		SqlSession sqlSession = sqlSessionFactory.openSession();
             
@@ -51,6 +53,7 @@ public class RoutineRepository {
         	}
     }
     
+    /*루틴id와 ptId로 plan 리스트*/
     public List<RoutinePlanDTO> getAllRoutinePlans(int routineId, int personalTrainingId) {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         
@@ -62,6 +65,7 @@ public class RoutineRepository {
         	}
     }
     
+    /*role에 따라 루틴 반환*/
     public List<RoutineDTO> getAllRoutinesByRole(String userId, String role) {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         
@@ -72,12 +76,55 @@ public class RoutineRepository {
         		sqlSession.close();
         	}
     }
-    public List<String> getRoutineMembers(int routineId) {
+    
+    /*루틴 배정 멤버 반환*/
+    public List<String> getRoutineMembers(int routineId, String trainerId) {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         
         try {
-                 return sqlSession.getMapper(RoutineMapper.class)
-                        .getRoutineMembers(routineId);
+             return sqlSession.getMapper(RoutineMapper.class)
+                        .getRoutineMembers(routineId, trainerId);
             }finally {sqlSession.close();}
+    }
+    
+    /*모든 운동 리스트 반환*/
+    public List<ExerciseCandidateDTO> getAllExcerises(){
+       SqlSession sqlSession = sqlSessionFactory.openSession();
+        
+        try {
+             return sqlSession.getMapper(RoutineMapper.class)
+                        .getAllExcerises();
+            } catch(Exception e) {
+                throw e;
+            } finally {sqlSession.close();}
+    }
+    
+    /* item이랑 routine이랑 같이 생성*/
+    public int createRoutine(RoutineDTO routine, List<Integer> exerciseList) {
+        SqlSession sqlSession = sqlSessionFactory.openSession();
+        RoutineMapper mapper = sqlSession.getMapper(RoutineMapper.class);
+        try {
+            int result1 = mapper.createRoutine(routine);
+            if (result1 <= 0) {
+                sqlSession.rollback();
+                return 0;
+            }
+            int itemCount = 0;
+            if (exerciseList != null && !exerciseList.isEmpty()) {
+                for (int i = 0; i < exerciseList.size(); i++) {
+                    int inserted = mapper.createRoutineItem(i + 1, routine.getRoutineId(), exerciseList.get(i));
+                    if (inserted <= 0) {
+                        sqlSession.rollback();
+                        return 0;
+                    }
+                    itemCount += inserted;
+                }
+            }
+            sqlSession.commit();
+            return result1 + itemCount;
+        } catch(Exception e) {
+            sqlSession.rollback();
+            throw e;
+        } finally {sqlSession.close();}
     }
 }

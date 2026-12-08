@@ -32,20 +32,26 @@ public class CreatePtContractController implements Controller {
         String userId = UserSessionUtils.getLoginUserId(session);
         request.setAttribute("curUserId", userId);
 
+        LocalDate startDate = LocalDate.now();
+        request.setAttribute("startDate", startDate);
         if (request.getMethod().equals("GET")) {    // GET request
             return "/ptContract/ptContractForm.jsp";
         }
 
+        // member id 찾기
         AccountDTO member = null;
         if ("searchMember".equals(request.getParameter("actionType"))) {
             String searchId = request.getParameter("memberIdQuery");
-            if (searchId != null && !searchId.trim().isEmpty()) {
-                member = userMan.findMemberAccount(searchId.trim());
-            }
-            if (member == null) {
-                request.setAttribute("searchedFail", true);
-            } else {
-                request.setAttribute("foundMember", member);
+            try {
+                if (searchId != null && !searchId.trim().isEmpty()) {
+                    member = userMan.findMemberAccount(searchId.trim());
+                }
+                if (member != null) {
+                    request.setAttribute("foundMember", member);
+                }
+
+            } catch(Exception e) {
+                request.setAttribute("exception", e);
             }
             return "/ptContract/ptContractForm.jsp";
         }
@@ -58,13 +64,11 @@ public class CreatePtContractController implements Controller {
             String trainingAtStr = request.getParameter("trainingAt");
             String note = request.getParameter("note");
             String memberId = request.getParameter("memberId");
-            LocalDate startDate = LocalDate.parse(startDateStr);
+            startDate = LocalDate.parse(startDateStr);
             
-            LocalDate endDate = null;
+            LocalDate endDate = LocalDate.parse(endDateStr);
             LocalDateTime trainingAt = null;
             
-            if (endDateStr != null && !endDateStr.isBlank())
-                endDate = LocalDate.parse(endDateStr);
             if (trainingAtStr != null && !trainingAtStr.isBlank())
                 trainingAt = startDate.atTime(LocalTime.parse(trainingAtStr));
 

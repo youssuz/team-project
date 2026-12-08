@@ -70,20 +70,17 @@ public class PtContractRepository {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         
         try {
-            int result = sqlSession.getMapper(PtContractMapper.class).createContract(contract);
-            // 회원 역할 변경
+            int result = sqlSession.getMapper(PtContractMapper.class)
+                    .createContract(contract);
+            //회원 역할 변경
             if (result > 0) {
                 sqlSession.getMapper(AccountMapper.class).updateRole(contract.getMemberId());
-            }
-            
-        	sqlSession.commit();
+                sqlSession.commit();}
+            else {sqlSession.rollback();}
             return result;
-        } catch (Exception e) {
-        	sqlSession.rollback();
-        	e.printStackTrace();
-        } finally {
-        	sqlSession.close();
-        }
-		return 0;
+        }  catch(Exception e) {
+            sqlSession.rollback();
+            throw e;
+        } finally {sqlSession.close();}
     }
 }

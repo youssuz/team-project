@@ -4,7 +4,7 @@
 <mapper namespace="model.dao.mybatis.mapper.PtContractMapper">
 
 	<select id="getPtContractByKey" parameterType="map" resultType="PtContractDTO">
-		SELECT pd."personalTrainingId" AS "ptContractId", 
+		SELECT DISTINCT pd."personalTrainingId" AS "ptContractId", 
 		pt."membershipStartDate" AS "startDate",
 		pt."membershipEndDate" AS "endDate",
 		pd."dayOfTheWeek", 
