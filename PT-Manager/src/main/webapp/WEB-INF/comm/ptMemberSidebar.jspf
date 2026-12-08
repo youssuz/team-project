@@ -23,9 +23,9 @@
         <li><a href="<c:url value='/routine/recommend'/>" 
         		   class="nav-link ${fn:startsWith(uri, '/routine/recommend') ? 'active' : 'text-white'}">루틴 추천</a></li>
        	<li><a href="<c:url value='/trainer/viewProfile' />" 
-			class="nav-link ${fn:startsWith(uri, ctx.concat('/trainer/')) ? 'active' : 'text-white'}">내 트레이너</a></li>
+			class="nav-link ${fn:startsWith(uri, '/trainer/') ? 'active' : 'text-white'}">내 트레이너</a></li>
         <li><a href="<c:url value='/ptContract/view' />" 
-			class="nav-link ${fn:startsWith(uri, ctx.concat('/ptContract/view')) ? 'active' : 'text-white'}">PT 현황</a></li>
+			class="nav-link ${fn:startsWith(uri, '/ptContract/') ? 'active' : 'text-white'}">PT 현황</a></li>
 
         <li><a href="<c:url value='/exerciseRecord/list' />" 
         			class="nav-link ${fn:startsWith(uri, '/exerciseRecord/') ? 'active' : 'text-white'}">운동 기록</a></li>

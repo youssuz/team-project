@@ -46,7 +46,7 @@ public class ExerciseCandidateDTO {
 		this.exerciseId = exerciseId;
 	}
 
-	public String getEName() {
+	public String getEName() { // EL ${exercise.eName} 으로 불러오지 못함
 		return eName;
 	}
 
