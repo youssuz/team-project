@@ -2,7 +2,6 @@ package controller.ptContract;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -25,9 +24,26 @@ public class ViewPtContractController implements Controller {
             return "redirect:/user/login";      // login form 요청으로 redirect
         }
         String userId = UserSessionUtils.getLoginUserId(session); // PTMEMBER
-        
+        request.setAttribute("curUserId", userId);
         PtContractManager manager = PtContractManager.getInstance();
         
+        try {
+            Map<String, Object> param = Map.of("memberId", userId);
+            PtContractDTO contract = manager.findPtContractByKey(param);
+            
+            // 다음 수업
+            LocalDateTime nextClassDate = manager.findNextClassDate(contract.getDayOfTheWeek(), contract.getTrainingAt());
+            String nextClassDateFormatted = DateTimeFormatter.ofPattern("MM'월' dd'일' (E) HH:mm", Locale.KOREAN).format(nextClassDate);
+            // 트레이너 정보
+            TrainerDTO trainer = manager.getTrainerInfo(contract.getTrainerId());
+            
+            request.setAttribute("contract", contract);
+            request.setAttribute("nextClassDate", nextClassDate);    
+            request.setAttribute("nextClassDateFormatted", nextClassDateFormatted);
+            request.setAttribute("trainer", trainer);
+        } catch (Exception e) {
+            request.setAttribute("exception", e);
+        }
         
         Map<String, Object> param = Map.of("memberId", userId);
         PtContractDTO contract = manager.findPtContractByKey(param);
@@ -45,6 +61,7 @@ public class ViewPtContractController implements Controller {
         request.setAttribute("nextClassDate", nextClassDate);    
         request.setAttribute("nextClassDateFormatted", nextClassDateFormatted);
         request.setAttribute("trainer", trainer);
+
         return "/ptContract/ptContractView.jsp";        
     }
 

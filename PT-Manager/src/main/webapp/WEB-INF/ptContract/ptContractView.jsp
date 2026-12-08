@@ -38,20 +38,27 @@
             
             <div class="row g-4">
 	            <div class="col-lg-7">
-					<section class="card border-0 rounded-4 shadow-sm bg-primary text-white mb-4">
-				        <div class="card-body p-4 d-flex flex-column">
-				            <h2 class="h6 fw-semibold mb-2">다음 수업</h2>
-				            <p class="h3 fw-bold mb-2">
-				                <time datetime="${nextClassDate}">
-				                		<c:out value="${nextClassDateFormatted}"/>
-				                </time>
-				            </p>
-				            <p class="mb-0">
-								<c:out value="트레이너 ${contract.tName}" default="—"/>
-							</p>
-				        </div>
-				    </section>
-				    
+		            <c:choose>
+						<c:when test="${not empty exception}">
+		            			<div class="alert alert-danger" role="alert"><c:out value="${exception.message}" /></div>
+		         		</c:when>
+		         		<c:otherwise>
+							<section class="card border-0 rounded-4 shadow-sm bg-primary text-white mb-4">
+						        <div class="card-body p-4 d-flex flex-column">
+						            <h2 class="h6 fw-semibold mb-2">다음 수업</h2>
+						            <p class="h3 fw-bold mb-2">
+						                <time datetime="${nextClassDate}">
+						                		<c:out value="${nextClassDateFormatted}"/>
+						                </time>
+						            </p>
+						            <p class="mb-0">
+										<c:out value="트레이너 ${contract.tName}" default="—"/>
+									</p>
+						        </div>
+						    </section>
+					    </c:otherwise>
+				    </c:choose>
+				    <!-- 리스트로 변경 (만료 포함 PT 계약 여러 개 있을 시) -->
 		            <section class="card border-0 rounded-4 shadow-sm mb-3">
 		                <div class="card-body p-4 d-flex flex-column">
 		                    <div class="d-flex justify-content-between align-items-center mb-3">
@@ -100,8 +107,5 @@
 	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
 	integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
 	crossorigin="anonymous"></script>
-<script>
-	document.getElementById('deleteForm').addEventListener('submit', event => { if (!confirm('이 회원의 PT 계약을 삭제할까요? 회원 계정은 삭제하지 않습니다.')) event.preventDefault(); });
-</script>
 </body>
 </html>

@@ -20,16 +20,16 @@ public class RoutineItemDTO {
         this.eName = eName;
         this.bodyPartList = bodyPartList;
     }
-    public String getEName() {
+    public String geteName() {
         return eName;
     }
-    public void setEName(String eName) {
+    public void seteName(String eName) {
         this.eName = eName;
     }
-    public String getBNames() {
+    public String getbNames() {
         return bNames;
     }
-    public void setBNames(String bNames) {
+    public void setbNames(String bNames) {
         this.bNames = bNames;
     }
     public List<String> getBodyPartList() {

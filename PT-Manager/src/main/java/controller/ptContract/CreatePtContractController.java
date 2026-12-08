@@ -33,6 +33,9 @@ public class CreatePtContractController implements Controller {
         request.setAttribute("curUserId", userId);
 
         if (request.getMethod().equals("GET")) {    // GET request
+            LocalDate startDate = LocalDate.now();
+            
+            request.setAttribute("startDate", startDate);
             return "/ptContract/ptContractForm.jsp";
         }
 
@@ -60,11 +63,9 @@ public class CreatePtContractController implements Controller {
             String memberId = request.getParameter("memberId");
             LocalDate startDate = LocalDate.parse(startDateStr);
             
-            LocalDate endDate = null;
+            LocalDate endDate = LocalDate.parse(endDateStr);
             LocalDateTime trainingAt = null;
             
-            if (endDateStr != null && !endDateStr.isBlank())
-                endDate = LocalDate.parse(endDateStr);
             if (trainingAtStr != null && !trainingAtStr.isBlank())
                 trainingAt = startDate.atTime(LocalTime.parse(trainingAtStr));
 

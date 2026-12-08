@@ -1,14 +1,16 @@
 package model.dto;
 
-import java.sql.Date;
+import java.time.LocalDate;
 import java.util.List;
 
 public class RoutineDTO {
 	private int routineId = 0;
 	private String routineName = null;
-	private Date createdDate = null;
+	private LocalDate createdDate = null;
 	private String creatorName = null;
-	private String note = null;
+    private String note = null;
+    
+	private String creatorId = null;
 
     private List<RoutineItemDTO> items;
     private List<RoutinePlanDTO> plans;
@@ -18,7 +20,7 @@ public class RoutineDTO {
 		// TODO Auto-generated constructor stub
 	}
 
-	public RoutineDTO(int routineId, String routineName, Date createdDate, String creatorName, String note) {
+	public RoutineDTO(int routineId, String routineName, LocalDate createdDate, String creatorName, String note) {
 		super();
 		this.routineId = routineId;
 		this.routineName = routineName;
@@ -27,7 +29,15 @@ public class RoutineDTO {
 		this.note = note;
 	}
 
-	public int getRoutineId() {
+	public RoutineDTO(String routineName, LocalDate createdDate, String note, String creatorId) {
+        super();
+        this.routineName = routineName;
+        this.createdDate = createdDate;
+        this.note = note;
+        this.creatorId = creatorId;
+    }
+
+    public int getRoutineId() {
 		return routineId;
 	}
 
@@ -43,11 +53,11 @@ public class RoutineDTO {
 		this.routineName = routineName;
 	}
 
-	public Date getCreatedDate() {
+	public LocalDate getCreatedDate() {
 		return createdDate;
 	}
 
-	public void setCreatedDate(Date createdDate) {
+	public void setCreatedDate(LocalDate createdDate) {
 		this.createdDate = createdDate;
 	}
 
@@ -66,6 +76,13 @@ public class RoutineDTO {
 	public void setNote(String note) {
 		this.note = note;
 	}
+    public String getCreatorId() {
+        return creatorId;
+    }
+
+    public void setCreatorId(String creatorId) {
+        this.creatorId = creatorId;
+    }
 
    public List<RoutineItemDTO> getItems() {
         return items;
