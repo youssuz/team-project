@@ -41,7 +41,7 @@
 	</select>
 	
 	<select id="getAllRoutinesByRole" resultType="RoutineDTO">
-		SELECT DISTINCT "routineId", "routineName", "createdDate", "creatorName", "note"
+		SELECT DISTINCT "routineId", "routineName", "createdDate", "creatorName", "note", "creatorId"
 		FROM "RoutineDetail"
 		<where>
 			<choose>

@@ -104,7 +104,8 @@
                                                 <c:url var="modifyUrl" value="/routine/update">
                                                     <c:param name="routineId" value="${routine.routineId}" />
                                                 </c:url>
-                                                <a href="<c:out value='${modifyUrl}' />" class="btn btn-sm btn-outline-secondary">수정</a>
+                                                <a href="<c:out value='${modifyUrl}' />" 
+                                                		class="btn btn-sm btn-outline-secondary">수정</a>
                                             </c:if>
                                         </td>
                                     </tr>
