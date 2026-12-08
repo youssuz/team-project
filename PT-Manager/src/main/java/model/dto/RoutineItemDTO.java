@@ -3,6 +3,7 @@ package model.dto;
 import java.util.List;
 
 public class RoutineItemDTO {
+    private int routineItemId = 0;
     private String eName = null;  
     private String bNames = null;
     private List<String> bodyPartList;
@@ -19,6 +20,19 @@ public class RoutineItemDTO {
         super();
         this.eName = eName;
         this.bodyPartList = bodyPartList;
+    }
+    public RoutineItemDTO(int routineItemId, String eName, String bNames) {
+        super();
+        this.routineItemId = routineItemId;
+        this.eName = eName;
+        this.bNames = bNames;
+    }
+    public int getRoutineItemId() {
+        return routineItemId;
+    }
+
+    public void setRoutineItemId(int routineItemId) {
+        this.routineItemId = routineItemId;
     }
     public String geteName() {
         return eName;

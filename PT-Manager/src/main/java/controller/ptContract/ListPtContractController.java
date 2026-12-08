@@ -23,7 +23,7 @@ public class ListPtContractController implements Controller {
         
         PtContractManager manager = PtContractManager.getInstance();
         
-        List<PtContractDTO> contractList = manager.findContracts(userId);
+        List<PtContractDTO> contractList = manager.findContracts(userId, null); // trainer로 조회
         
         request.setAttribute("contractList", contractList);
 ////            request.setAttribute("curUserId", 

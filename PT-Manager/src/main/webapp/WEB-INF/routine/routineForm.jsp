@@ -31,7 +31,7 @@
         <main class="flex-grow-1 p-4 bg-light">
            <header class="p-4 mb-4 rounded-4 bg-white shadow-sm">
                 <p class="small fw-bold text-primary mb-2">ROUTINE MANAGEMENT</p>
-                <h1 class="h2 fw-bold">루틴 목록</h1>
+                <h1 class="h2 fw-bold">루틴 등록</h1>
                 <p class="mb-0 text-muted mb-0">루틴의 운동 목록을 구성하여 등록하세요.</p>
            </header>
 

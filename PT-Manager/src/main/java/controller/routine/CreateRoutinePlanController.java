@@ -1,6 +1,8 @@
 package controller.routine;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -10,12 +12,15 @@ import controller.utils.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import model.dto.PtContractDTO;
 import model.dto.RoutineDTO;
 import model.dto.RoutineItemDTO;
+import model.service.PtContractManager;
 import model.service.RoutineManager;
 
 public class CreateRoutinePlanController implements Controller {
     private static final Logger log = LoggerFactory.getLogger(CreateRoutinePlanController.class);
+    
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
         // 로그인 여부 확인
@@ -23,7 +28,8 @@ public class CreateRoutinePlanController implements Controller {
         if (!UserSessionUtils.hasLogined(session)) {
             return "redirect:/user/login";      // login form 요청으로 redirect
         }
-        RoutineManager manager = RoutineManager.getInstance();
+        RoutineManager routineMan = RoutineManager.getInstance();
+        PtContractManager contractMan = PtContractManager.getInstance();
         
         String userId = UserSessionUtils.getLoginUserId(session);
         request.setAttribute("curUserId", userId);
@@ -32,16 +38,25 @@ public class CreateRoutinePlanController implements Controller {
             String rawId = request.getParameter("routineId");
             int routineId = Integer.parseInt(rawId);
             
-            RoutineDTO routine = manager.findRoutine(routineId);   // 루틴 정보 검색
+            RoutineDTO routine = routineMan.findRoutine(routineId);   // 루틴 정보 검색
             if (routine == null) {
-                return "redirect:/routine/view";
+                return "redirect:/routine/list";
             }
-            
-            List<RoutineItemDTO> items = manager.findRoutineItems(routine.getRoutineId());
+            List<RoutineItemDTO> items = routineMan.findRoutineItems(routine.getRoutineId());
             routine.setItems(items);
             
+            try {
+                List<PtContractDTO> contractList = contractMan.findContracts(userId, null);
+                Map<Integer, String> memberList = new HashMap<>();
+                for (PtContractDTO contract: contractList) {
+                    memberList.put(contract.getPtContractId(), contract.getmName());
+                }
+                request.setAttribute("memberList", memberList);
+            } catch (Exception e) {
+                request.setAttribute("exception", e);
+            }
             request.setAttribute("routine", routine);       // 루틴 정보 저장
-            request.setAttribute("routineItems", items);
+            return "/routine/routinePlanForm.jsp";
         }
 
         // POST request

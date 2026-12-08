@@ -4,28 +4,26 @@
 <mapper namespace="model.dao.mybatis.mapper.PtContractMapper">
 
 	<select id="getPtContractByKey" parameterType="map" resultType="PtContractDTO">
-		SELECT DISTINCT pd."personalTrainingId" AS "ptContractId", 
-		pt."membershipStartDate" AS "startDate",
-		pt."membershipEndDate" AS "endDate",
-		pd."dayOfTheWeek", 
-		pd."trainingAt", 
-		pd."note", 
-		pd."status",
-        pd."tName", pd."tPhone", pd."mName", pd."mPhone",
-        pt."trainerId", pt."memberId"
+		SELECT DISTINCT "personalTrainingId" AS "ptContractId", 
+		"membershipStartDate" AS "startDate",
+		"membershipEndDate" AS "endDate",
+		"dayOfTheWeek", 
+		"trainingAt", 
+		"note", 
+		"status",
+        "trainerId", "tName", "tPhone", 
+        "memberId", "mName", "mPhone"
         FROM "PtContractDetail" pd 
-        LEFT JOIN "PersonalTraining" pt
-      	ON pd."personalTrainingId" = pt."personalTrainingId"
       <where>
         		<choose>
         			<when test="personalTrainingId != null">
-        				AND pd."personalTrainingId" = #{personalTrainingId}
+        				AND "personalTrainingId" = #{personalTrainingId}
         			</when>
       			<when test="memberId != null">
-        				AND pd."memberId" = #{memberId}
+        				AND "memberId" = #{memberId}
         			</when>
       			<when test="trainerId != null">
-        				AND pd."trainerId" = #{trainerId}
+        				AND "trainerId" = #{trainerId}
         			</when>
         			<otherwise>
         				AND 1 = 0
@@ -35,11 +33,29 @@
 	</select>
 
 	<select id="getAllContracts" resultType="PtContractDTO">
-		SELECT "personalTrainingId" AS "ptContractId", 
-		"dayOfTheWeek", "trainingAt", "note", "status",
-        "tName", "tPhone", "mName", "mPhone"
-        FROM "PtContractDetail"
-        WHERE "trainerId" = #{userId}
+		SELECT DISTINCT "personalTrainingId" AS "ptContractId", 
+		"membershipStartDate" AS "startDate",
+		"membershipEndDate" AS "endDate",
+		"dayOfTheWeek", 
+		"trainingAt", 
+		"note", 
+		"status",
+        "trainerId", "tName", "tPhone", 
+        "memberId", "mName", "mPhone"
+        FROM "PtContractDetail" pd 
+        <where>
+			<choose>
+      			<when test="trainerId != null">
+        				AND pd."trainerId" = #{trainerId}
+        			</when>
+				<when test="memberId != null">
+        				AND pd."memberId" = #{memberId}
+        			</when>
+				<otherwise>
+					AND 1 = 0
+				</otherwise>
+			</choose>
+		</where>
 	</select>
 	
 	<select id="countPtRelation" resultType="int">
@@ -59,6 +75,6 @@
 	<insert id="createContract" parameterType="PtContractDTO">
 		INSERT INTO "PersonalTraining" ("personalTrainingId", "membershipStartDate", "membershipEndDate",
 		"dayOfTheWeek", "trainingAt", "note", "trainerId", "memberId")
-		VALUES ("comm_seq".NEXTVAL, #{startDate}, #{endDate, jdbcType=DATE}, #{dayOfTheWeek}, #{trainingAt, jdbcType=DATE}, #{note}, #{trainerId}, #{memberId})
+		VALUES ("comm_seq".NEXTVAL, #{startDate, jdbcType=DATE}, #{endDate, jdbcType=DATE}, #{dayOfTheWeek, jdbcType=VARCHAR}, #{trainingAt, jdbcType=DATE}, #{note, jdbcType=VARCHAR}, #{trainerId}, #{memberId})
 	</insert>
 </mapper>

@@ -8,7 +8,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import model.service.RoutineManager;
-import model.service.exception.RoutineNotFoundException;
 import model.dto.RoutineDTO;
 import model.dto.RoutineItemDTO;
 
@@ -26,14 +25,13 @@ public class ViewRoutineController implements Controller {
         RoutineManager manager = RoutineManager.getInstance();
         
         String userId = UserSessionUtils.getLoginUserId(session);
-        request.setAttribute("curUserId", userId);
         String rawId = request.getParameter("routineId");
         int routineId = Integer.parseInt(rawId);
             
         RoutineDTO routine = null;
         try {
             routine = manager.findRoutine(routineId);   // 루틴 정보 검색
-        } catch (RoutineNotFoundException e) {              
+        } catch (Exception e) {              
             return "redirect:/user/list";
         }   
         // userId, role 확인, personalTrainingId로 plans or items 불러오기
@@ -42,8 +40,8 @@ public class ViewRoutineController implements Controller {
         
         List<String> memberList = manager.findRoutineMembers(routineId, userId);
 
+        request.setAttribute("curUserId", userId);
         request.setAttribute("routine", routine);       // 루틴 정보 저장
-        request.setAttribute("routineItems", items);
         request.setAttribute("memberList", memberList);
         return "/routine/routineView.jsp";              // 루틴 보기 화면으로 이동
     }

@@ -30,15 +30,20 @@ public class PtContractManager {
         return contractMan;
     }
     
+    // 계약 하나
     public PtContractDTO findPtContractByKey(Map<String, Object> param) throws SQLException, PtContractNotFoundException {
         PtContractDTO contract = contractRepo.getPtContractByKey(param);
         if (contract == null)
-            throw new PtContractNotFoundException("등록된 PT 계약이 없습니다.");
+            throw new PtContractNotFoundException("해당 PT 계약이 없습니다.");
         return contract;
     }
 
-    public List<PtContractDTO> findContracts(String userId) throws SQLException {
-        return contractRepo.getAllContracts(userId);
+    // 모든 계약
+    public List<PtContractDTO> findContracts(String trainer, String memberId) throws SQLException, PtContractNotFoundException {
+        List<PtContractDTO> contractList = contractRepo.getAllContracts(trainer, memberId);
+        if (contractList == null)
+            throw new PtContractNotFoundException("등록된 PT 계약이 없습니다.");
+        return contractList;
     }
     
     public int countPtRelation(String trainerId, String memberId) throws SQLException {

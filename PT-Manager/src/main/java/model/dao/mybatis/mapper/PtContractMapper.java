@@ -11,7 +11,9 @@ import model.dto.TrainerDTO;
 public interface PtContractMapper {
     PtContractDTO getPtContractByKey(Map<String, Object> param);
 
-    List<PtContractDTO> getAllContracts(String userId);
+    List<PtContractDTO> getAllContracts(
+            @Param("trainerId") String trainerId, 
+            @Param("memberId") String memberId);
     
     int countPtRelation (
             @Param("trainerId") String trainerId, 
