@@ -56,10 +56,17 @@
 		</where>
 		ORDER BY "routineName"
 	</select>
-	<select id="getRoutineMembers" resultType="String">
-		SELECT DISTINCT m."name"
+	
+	<select id="getRoutineMembers" resultType="map">
+		SELECT DISTINCT m."name" AS "name", r."personalTrainingId" As "ptContractId"
 		FROM "RoutineDetail" r JOIN "Account" m ON r."memberId" = m."userId"
 		WHERE "routineId" = #{routineId} AND "trainerId" = #{trainerId}
+	</select>
+	
+	<select id="getRoutineMemberContractId" resultType="int">
+		SELECT DISTINCT "personalTrainingId" AS ptContractId
+		FROM "RoutineDetail"
+		WHERE "routineId" = #{routineId} AND "memberId" = #{memberId}
 	</select>
 	
 	<select id="getAllExcerises" resultType="ExerciseCandidateDTO">

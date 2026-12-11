@@ -66,8 +66,12 @@
 			                            <c:otherwise>
 			                                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
 			                                    <c:forEach var="member" items="${memberList}">
+			                                    		<c:url var="memberUrl" value="/routine/view">
+			                                    			<c:param name="routineId" value="${routine.routineId}"/>
+			                                    			<c:param name="ptContractId" value="${member.ptContractId}"/>
+		                                    			</c:url>
 			                                        <li class="small rounded-pill border px-3 py-1 text-break">
-			                                            <c:out value="${member}" />
+			                                            <a href="<c:out value='${memberUrl}'/>"><c:out value="${member.name}" /></a>
 			                                        </li>
 			                                    </c:forEach>
 			                                </ul>
@@ -93,14 +97,45 @@
 			                            <li class="list-group-item d-flex align-items-baseline gap-3 px-0 py-3">
 			                                <div class="text-break">
 			                                    <div class="fw-semibold">
-			                                        <c:out value="${item.eName}" />
-			                                    </div>
+			                                        <c:out value="${item.eName}" /></div>
 			                                    <c:if test="${not empty item.bodyPartList}">
 			                                        <div class="small text-body-secondary mt-1">
 			                                            <c:forEach var="part" items="${item.bodyPartList}" varStatus="partRow"><c:if test="${not partRow.first}"> · </c:if><c:out value="${part}" /></c:forEach>
 			                                        </div>
 			                                    </c:if>
 			                                </div>
+			                        			<c:set var="plan" value="${plans[item.routineItemId]}"/>
+			                                <c:if test="${not empty plans}">
+									            <div class="col-12 col-sm-6 col-xl-5 d-flex text-end ms-auto mb-0">
+									                <dl class="col-4">
+									                    <dt class="small fw-normal text-body-secondary">중량</dt>
+									                    <dd class="small fw-semibold text-nowrap mb-0">
+									                        <c:choose>
+									                            <c:when test="${not empty plan}"><c:out value="${plan.targetWeight}" /> kg</c:when>
+									                            <c:otherwise>—</c:otherwise>
+									                        </c:choose>
+									                    </dd>
+									                </dl>
+									                <dl class="col-4">
+									                    <dt class="small fw-normal text-body-secondary">반복</dt>
+									                    <dd class="small fw-semibold text-nowrap mb-0">
+									                        <c:choose>
+									                            <c:when test="${not empty plan}"><c:out value="${plan.targetReps}" />회</c:when>
+									                            <c:otherwise>—</c:otherwise>
+									                        </c:choose>
+									                    </dd>
+									                </dl>
+									                <dl class="col-4">
+									                    <dt class="small fw-normal text-body-secondary">세트</dt>
+									                    <dd class="small fw-semibold text-nowrap mb-0">
+									                        <c:choose>
+									                            <c:when test="${not empty plan}"><c:out value="${plan.targetSets}" />세트</c:when>
+									                            <c:otherwise>—</c:otherwise>
+									                        </c:choose>
+									                    </dd>
+									                </dl>
+									            </div>
+									        </c:if>
 			                            </li>
 			                        </c:forEach>
 			                    </ol>

@@ -3,6 +3,7 @@ package model.service;
 import java.sql.SQLException;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 import model.dao.mybatis.RoutineRepository;
 import model.dto.ExerciseCandidateDTO;
@@ -79,12 +80,15 @@ public class RoutineManager {
     }
     
     // 루틴에 배정된 멤버 조회
-    public List<String> findRoutineMembers(int routineId, String trainerId) {
+    public List<Map<String, Object>> findRoutineMembers(int routineId, String trainerId) throws SQLException  {
         return routineRepo.getRoutineMembers(routineId, trainerId);
+    }
+    public int findRoutineMemberContractId(int routineId, String memberId) {
+        return routineRepo.getRoutineMemberContractId(routineId, memberId);
     }
     
     // 모든 운동 조회
-    public List<ExerciseCandidateDTO>getAllExcerises() {
+    public List<ExerciseCandidateDTO>getAllExcerises() throws SQLException {
         List<ExerciseCandidateDTO> exerciseList = routineRepo.getAllExcerises();
         for (ExerciseCandidateDTO exercise : exerciseList) {
             if (exercise.getbNames() != null)

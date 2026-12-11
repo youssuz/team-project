@@ -3,6 +3,7 @@ package model.dao.mybatis;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
+import java.util.Map;
 
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.io.Resources;
@@ -79,12 +80,20 @@ public class RoutineRepository {
     }
     
     /*루틴 배정 멤버 반환*/
-    public List<String> getRoutineMembers(int routineId, String trainerId) {
+    public List<Map<String, Object>>  getRoutineMembers(int routineId, String trainerId) {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         
         try {
              return sqlSession.getMapper(RoutineMapper.class)
                         .getRoutineMembers(routineId, trainerId);
+            }finally {sqlSession.close();}
+    }
+    public int getRoutineMemberContractId(int routineId, String memberId) {
+        SqlSession sqlSession = sqlSessionFactory.openSession();
+        
+        try {
+             return sqlSession.getMapper(RoutineMapper.class)
+                        .getRoutineMemberContractId(routineId, memberId);
             }finally {sqlSession.close();}
     }
     

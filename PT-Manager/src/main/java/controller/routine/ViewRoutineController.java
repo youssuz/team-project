@@ -1,15 +1,20 @@
 package controller.routine;
 
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import controller.Controller;
 import controller.utils.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import model.service.PtContractManager;
 import model.service.RoutineManager;
 import model.dto.RoutineDTO;
 import model.dto.RoutineItemDTO;
+import model.dto.RoutinePlanDTO;
 
 
 public class ViewRoutineController implements Controller {
@@ -22,27 +27,53 @@ public class ViewRoutineController implements Controller {
         return "redirect:/user/login";    
         }
         
-        RoutineManager manager = RoutineManager.getInstance();
+        RoutineManager routineMan = RoutineManager.getInstance();
         
-        String userId = UserSessionUtils.getLoginUserId(session);
-        String rawId = request.getParameter("routineId");
-        int routineId = Integer.parseInt(rawId);
+        String userId = (String) UserSessionUtils.getLoginUserId(session);
+        String role = (String) session.getAttribute("role"); 
             
-        RoutineDTO routine = null;
         try {
-            routine = manager.findRoutine(routineId);   // 루틴 정보 검색
+            int routineId = Integer.parseInt(request.getParameter("routineId"));
+            RoutineDTO routine = routineMan.findRoutine(routineId);   // 루틴 정보 검색
+            
+            // userId, role 확인, personalTrainingId로 plans or items 불러오기
+            List<RoutineItemDTO> items = routineMan.findRoutineItems(routineId);
+            routine.setItems(items);
+            
+            List<Map<String, Object>> memberList = Collections.emptyList();
+            List<RoutinePlanDTO> planList = Collections.emptyList();
+            Map<Integer, RoutinePlanDTO> plans = new HashMap<>();
+            if ("PTMEMBER".equals(role)) {
+                Integer ptContractId = routineMan.findRoutineMemberContractId(routineId, userId);
+                if (ptContractId != null) {
+                    planList = routineMan.findRoutinePlans(routineId, ptContractId);
+                    for (RoutinePlanDTO plan: planList) {
+                        plans.put(plan.getRoutineItemId(), plan);
+                    }
+                }
+                
+            } else if (role.equals("TRAINER")) {
+                memberList = routineMan.findRoutineMembers(routineId, userId);
+                String selectedId = request.getParameter("ptContractId");
+                if (selectedId != null) {
+                    int ptContractId = Integer.parseInt(selectedId);
+                    
+                    planList = routineMan.findRoutinePlans(routineId, ptContractId);
+                    for (RoutinePlanDTO plan: planList) {
+                        plans.put(plan.getRoutineItemId(), plan);
+                    }
+                }
+
+            }
+            
+            request.setAttribute("curUserId", userId);
+            request.setAttribute("routine", routine);       // 루틴 정보 저장
+            request.setAttribute("memberList", memberList);
+            request.setAttribute("plans", plans);
+            
+            return "/routine/routineView.jsp";              // 루틴 보기 화면으로 이동
         } catch (Exception e) {              
             return "redirect:/user/list";
-        }   
-        // userId, role 확인, personalTrainingId로 plans or items 불러오기
-        List<RoutineItemDTO> items = manager.findRoutineItems(routine.getRoutineId());
-        routine.setItems(items);
-        
-        List<String> memberList = manager.findRoutineMembers(routineId, userId);
-
-        request.setAttribute("curUserId", userId);
-        request.setAttribute("routine", routine);       // 루틴 정보 저장
-        request.setAttribute("memberList", memberList);
-        return "/routine/routineView.jsp";              // 루틴 보기 화면으로 이동
+        }
     }
 }
