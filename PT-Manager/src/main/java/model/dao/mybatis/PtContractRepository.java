@@ -57,13 +57,14 @@ public class PtContractRepository {
         } finally {sqlSession.close();}
     }
     
-    public TrainerDTO getTrainerInfo(String trainerId) {
-        SqlSession sqlSession = sqlSessionFactory.openSession();
-        
-        try {
-            return sqlSession.getMapper(PtContractMapper.class).getTrainerInfo(trainerId);
-        } finally {sqlSession.close();}
-    }
+    public TrainerDTO getTrainerById(String trainerId) {
+		SqlSession sqlSession = sqlSessionFactory.openSession();
+		try {
+			return sqlSession.getMapper(PtContractMapper.class).selectTrainerById(trainerId);
+		} finally {
+			sqlSession.close();
+		}
+	}
     
     public int createContract(PtContractDTO contract) {
         SqlSession sqlSession = sqlSessionFactory.openSession();

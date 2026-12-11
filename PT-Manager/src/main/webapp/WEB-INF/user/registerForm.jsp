@@ -101,9 +101,9 @@
 					<label>역할</label>
 					<div class="role-group">
 						<label><input type="radio" name="role" value="MEMBER" <c:if test="${!registerFailed || account.role == 'MEMBER'}">checked</c:if>><span>일반 회원</span></label>
-						<label><input type="radio" name="role" value="PTMEMBER" <c:if test="${registerFailed && account.role == 'PTMEMBER'}">checked</c:if>><span>PT 회원</span></label>
 						<label><input type="radio" name="role" value="TRAINER" <c:if test="${registerFailed && account.role == 'TRAINER'}">checked</c:if>><span>트레이너</span></label>
 					</div>
+					<p class="desc">PT 회원은 PT 계약 후 트레이너가 역할을 변경합니다.</p>
 				</div>
 				<div class="field">
 					<label>아이디</label>

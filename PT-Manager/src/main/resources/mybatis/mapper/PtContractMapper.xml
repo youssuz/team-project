@@ -15,20 +15,21 @@
         "memberId", "mName", "mPhone"
         FROM "PtContractDetail" pd 
       <where>
-        		<choose>
-        			<when test="personalTrainingId != null">
-        				AND "personalTrainingId" = #{personalTrainingId}
-        			</when>
+      	AND pd."status" = 'ACTIVE'
+        	<choose>
+        		<when test="personalTrainingId != null">
+        			AND pd."personalTrainingId" = #{personalTrainingId}
+        		</when>
       			<when test="memberId != null">
-        				AND "memberId" = #{memberId}
-        			</when>
+        			AND pd."memberId" = #{memberId}
+        		</when>
       			<when test="trainerId != null">
-        				AND "trainerId" = #{trainerId}
-        			</when>
-        			<otherwise>
-        				AND 1 = 0
-        			</otherwise>
-        		</choose>
+        			AND pd."trainerId" = #{trainerId}
+        		</when>
+        		<otherwise>
+        			AND 1 = 0
+        		</otherwise>
+        	</choose>
         </where>
 	</select>
 
@@ -64,12 +65,11 @@
 		WHERE "trainerId" = #{trainerId} AND "memberId" = #{memberId}
 	</select>
 	
-	<select id="getTrainerInfo" resultType="TrainerDTO">
-		SELECT "trainerId",
-		"introduction",
-		"careerYear"
-		FROM "Trainer"
-		WHERE "trainerId" = #{trainerId}
+	<select id="selectTrainerById" parameterType="string" resultType="TrainerDTO">
+		SELECT t."trainerId", a."name", a."phone", a."email", t."careerYear", t."introduction"
+		FROM "Trainer" t
+		JOIN "Account" a ON t."trainerId" = a."userId"
+		WHERE t."trainerId" = #{trainerId}
 	</select>
 	
 	<insert id="createContract" parameterType="PtContractDTO">
