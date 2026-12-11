@@ -33,4 +33,7 @@ public interface RoutineMapper {
             @Param("sequence") int sequence,
             @Param("routineId") int routineId,
             @Param("exerciseId") int exerciseId);
+    int createRoutineItemPlan(
+            @Param("ptContractId") int ptContractId, 
+            @Param("plan") RoutinePlanDTO plan);
 }

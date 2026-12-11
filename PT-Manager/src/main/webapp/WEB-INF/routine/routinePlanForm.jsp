@@ -27,15 +27,15 @@
                 			<p class="mb-0 text-muted">담당 멤버에게 루틴과 목표치를 배정합니다.</p>
                     </div>
             </header>
-			<form method="post" action="<c:out value='/routine/plan/create' />">
+			<form name="routinePlanForm" method="POST" action="<c:url value='/routine/plan/create' />">
             		<input type="hidden" name="routineId" value="<c:out value='${routine.routineId}' />">
-            
-				<div class="row g-3 align-items-start">
-					<c:if test="${not empty errorMessage}">
+            			<c:if test="${not empty exception}">
 		                <div class="alert alert-danger" role="alert">
-		                    <c:out value="${errorMessage}" />
+		                    <c:out value="${exception.message}" />
 		                </div>
 		            </c:if>
+				<div class="row g-3 align-items-start">
+
 				    <section class="col-12 col-lg-4">
 				        <div class="rounded-4 border bg-white p-4">
 				            <h2 id="routineInfoTitle" class="h4 fw-bold text-break mb-1">
@@ -56,7 +56,7 @@
 			                <select id="ptContractId" name="ptContractId" class="form-select" required>
 	                            <option value="">회원 선택</option>
 	                            <c:forEach var="member" items="${memberList}">
-	                                <option value="<c:out value='${member.key}' />"<c:if test="${member.key eq selectedptContractId}">selected</c:if>>
+	                                <option value="<c:out value='${member.key}'/>">
 	                                    <c:out value="${member.value}" />
 	                                </option>
 	                            </c:forEach>
@@ -74,10 +74,11 @@
 				                </c:when>
 				                <c:otherwise>
 				                    <ol class="list-group list-group-numbered list-group-flush border-top">
-				                        <c:forEach var="item" items="${routine.items}">
+				                        <c:forEach var="item" items="${routine.items}" varStatus="row">
 				                        <c:set var="plan" value="${plans[item.routineItemId]}" />
 				                        
 				                            <li class="	list-group-item d-flex flex-wrap align-items-center gap-2 px-0 py-3">
+				                                <input type="hidden" name="routineItemId" value="<c:out value='${item.routineItemId}' />">
 				                                <div class="col text-break">
 				                                    <div class="fw-semibold text-nowrap">
 				                                        <c:out value="${item.eName}" />
@@ -91,21 +92,21 @@
 		                                        <div class="row g-2 col-12 col-sm-7 col-xl-5 col-xxl-4 ms-auto">
 		                                            <div class="col-4">
 		                                                <label for="weight-${row.index}" class="form-label small">중량 (kg)</label>
-		                                                <input id="weight-${row.index}" name="plans[${row.index}].targetWeight"
-		                                                       class="form-control form-control-sm text-end" type="number" min="0" step="any"
-		                                                       value="<c:out value='${plan.targetWeight}' />" required>
+		                                                <input id="weight-${row.index}" name="targetWeight"
+		                                                       class="form-control form-control-sm text-end" type="number" min="0" step="any" placeholder="0"
+		                                                       value="<c:out value='${plan.targetWeight}' />">
 		                                            </div>
 		                                            <div class="col-4">
 		                                                <label for="reps-${row.index}" class="form-label small">반복 (회)</label>
-		                                                <input id="reps-${row.index}" name="plans[${row.index}].targetReps"
-		                                                       class="form-control form-control-sm text-end" type="number" min="1" step="1"
-		                                                       value="<c:out value='${plan.targetReps}' />" required>
+		                                                <input id="reps-${row.index}" name="targetReps"
+		                                                       class="form-control form-control-sm text-end" type="number" min="1" step="1" placeholder="0"
+		                                                       value="<c:out value='${plan.targetReps}' />">
 		                                            </div>
 		                                            <div class="col-4">
 		                                                <label for="sets-${row.index}" class="form-label small">세트</label>
-		                                                <input id="sets-${row.index}" name="plans[${row.index}].targetSets"
-		                                                       class="form-control form-control-sm text-end" type="number" min="1" step="1"
-		                                                       value="<c:out value='${plan.targetSets}' />" required>
+		                                                <input id="sets-${row.index}" name="targetSets"
+		                                                       class="form-control form-control-sm text-end" type="number" min="1" step="1" placeholder="0"
+		                                                       value="<c:out value='${plan.targetSets}' />">
 		                                            </div>
 		                                        </div>
 				                            </li>
@@ -133,5 +134,18 @@
 
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+	<script>
+	    function routinePlanCreate() {
+	        const form = document.forms["routinePlanForm"];
+			const memberSelect = form.elements["ptContractId"];
+	        if (memberSelect.value === "") {
+	            alert("배정 멤버를 선택하세요.");
+	            memberSelect.focus();
+	            return;
+	        }
+	
+	        form.requestSubmit();
+	    }
+    </script>
 </body>
 </html>

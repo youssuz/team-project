@@ -34,9 +34,14 @@ public class RoutineManager {
         return routineMan;
     }
     
-    public int create(RoutineDTO routine, List<Integer> exerciseList) throws SQLException {
+    public int createRoutine(RoutineDTO routine, List<Integer> exerciseList) throws SQLException {
         return routineRepo.createRoutine(routine, exerciseList);
     }
+    public int createPlan(int ptContractId, List<RoutinePlanDTO> planList) throws SQLException {
+        return routineRepo.createRoutinePlan(ptContractId, planList);
+    }
+
+    
 //    public int update(Routine routine) throws SQLException, UserNotFoundException
 //    public int delete(String routineId) throws SQLException, UserNotFoundException
     

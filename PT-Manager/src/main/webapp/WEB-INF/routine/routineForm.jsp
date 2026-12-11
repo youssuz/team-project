@@ -126,7 +126,7 @@
 		integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
 		crossorigin="anonymous"></script>
 	<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
-		<script>
+	<script>
 	 	const exerciseRows = document.getElementById("exerciseRows");
 	    const exerciseRowTemplate = exerciseRows.firstElementChild.cloneNode(true);
 	    

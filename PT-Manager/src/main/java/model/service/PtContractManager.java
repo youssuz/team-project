@@ -29,6 +29,10 @@ public class PtContractManager {
     public static PtContractManager getInstance() {
         return contractMan;
     }
+
+    public int create(PtContractDTO contract) throws SQLException {
+        return contractRepo.createContract(contract);
+    }
     
     // 계약 하나
     public PtContractDTO findPtContractByKey(Map<String, Object> param) throws SQLException, PtContractNotFoundException {
@@ -39,7 +43,7 @@ public class PtContractManager {
     }
 
     // 모든 계약
-    public List<PtContractDTO> findContracts(String trainer, String memberId) throws SQLException, PtContractNotFoundException {
+    public List<PtContractDTO> findContractList(String trainer, String memberId) throws SQLException, PtContractNotFoundException {
         List<PtContractDTO> contractList = contractRepo.getAllContracts(trainer, memberId);
         if (contractList == null)
             throw new PtContractNotFoundException("등록된 PT 계약이 없습니다.");
@@ -52,10 +56,6 @@ public class PtContractManager {
     
     public TrainerDTO getTrainerInfo(String trainerId) throws SQLException {
         return contractRepo.getTrainerInfo(trainerId);
-    }
-    
-    public int create(PtContractDTO contract) throws SQLException {
-    	return contractRepo.createContract(contract);
     }
     
     public LocalDateTime findNextClassDate(String dayOfTheWeek, LocalDateTime time) {

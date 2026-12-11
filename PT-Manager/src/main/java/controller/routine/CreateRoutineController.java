@@ -2,7 +2,9 @@ package controller.routine;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -13,11 +15,23 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import model.dto.ExerciseCandidateDTO;
+import model.dto.PtContractDTO;
 import model.dto.RoutineDTO;
+import model.dto.RoutineItemDTO;
+import model.service.PtContractManager;
 import model.service.RoutineManager;
 
 public class CreateRoutineController implements Controller {
     private static final Logger log = LoggerFactory.getLogger(CreateRoutineController.class);
+    private String loadPlanForm(HttpServletRequest request, String userId) throws Exception {
+        RoutineManager routineMan = RoutineManager.getInstance();
+        List<ExerciseCandidateDTO> exerciseList = routineMan.getAllExcerises();
+
+        LocalDate now = LocalDate.now();
+        request.setAttribute("createDate", now);
+        request.setAttribute("exerciseList", exerciseList);
+        return "/routine/routineForm.jsp";
+    }
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
         // 로그인 여부 확인
@@ -29,13 +43,8 @@ public class CreateRoutineController implements Controller {
         String userId = UserSessionUtils.getLoginUserId(session);
         request.setAttribute("curUserId", userId);
 
-        LocalDate createDate = LocalDate.now();
         if (request.getMethod().equals("GET")) {    // GET request
-            List<ExerciseCandidateDTO> exerciseList = routineMan.getAllExcerises();
-
-            request.setAttribute("createDate", createDate);
-            request.setAttribute("exerciseList", exerciseList);
-            return "/routine/routineForm.jsp";
+            return loadPlanForm(request, userId);
         }
         
         // POST request
@@ -45,7 +54,7 @@ public class CreateRoutineController implements Controller {
            String note = request.getParameter("note");
            String[] exerciseListStr = request.getParameterValues("exerciseId");
            
-           createDate = LocalDate.parse(createDateStr);
+           LocalDate createDate = LocalDate.parse(createDateStr);
            
            List<Integer> exerciseList = new ArrayList<>();
 
@@ -57,17 +66,13 @@ public class CreateRoutineController implements Controller {
                }
            }
            RoutineDTO routine = new RoutineDTO(routineName, createDate, note, userId);
-           routineMan.create(routine, exerciseList);
+           routineMan.createRoutine(routine, exerciseList);
            
            log.debug("Create routine: {}", routine);
            return "redirect:/routine/list";
         } catch (Exception e) {
-                request.setAttribute("exception", e);
-                List<ExerciseCandidateDTO> exerciseList = routineMan.getAllExcerises();
-
-                request.setAttribute("createDate", createDate);
-                request.setAttribute("exerciseList", exerciseList);
-            return "/routine/routineForm.jsp";
+            request.setAttribute("exception", e);
+            return loadPlanForm(request, userId);
         }
     }
 }

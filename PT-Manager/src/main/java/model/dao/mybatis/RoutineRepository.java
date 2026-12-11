@@ -128,4 +128,29 @@ public class RoutineRepository {
             throw e;
         } finally {sqlSession.close();}
     }
+    
+    public int createRoutinePlan(int ptContractId, List<RoutinePlanDTO> planList) {
+        if (planList == null || planList.isEmpty()) {
+            return 0;
+        }
+        SqlSession sqlSession = sqlSessionFactory.openSession();
+        RoutineMapper mapper = sqlSession.getMapper(RoutineMapper.class);
+        try {
+            int itemCount = 0;
+
+            for (RoutinePlanDTO plan : planList) {
+                int inserted = mapper.createRoutineItemPlan(ptContractId, plan);
+                if (inserted != 1) {
+                    sqlSession.rollback();
+                    return 0;
+                }
+                itemCount += inserted;
+            }
+            sqlSession.commit();
+            return itemCount;
+        } catch(Exception e) {
+            sqlSession.rollback();
+            throw e;
+        } finally {sqlSession.close();}
+    }
 }
