@@ -1,13 +1,13 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" session="true" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<c:set var="activeMenu" value="list" />
+<c:set var="activeMenu" value="routine" />
 <!doctype html>
 <html lang="ko">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>루틴 상세보기 | PT 관리</title>
+    <title>루틴 상세보기</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 	<style>
 		*{box-sizing:border-box;margin:0;font-family:'Pretendard',-apple-system,'Noto Sans KR',sans-serif}
@@ -17,6 +17,7 @@
 
 <body>
     <div class="d-flex app-shell">
+		<c:set var="isTrainer" value="${sessionScope.role eq 'TRAINER'}" />
      	<c:choose>
     			<c:when test="${sessionScope.role eq 'TRAINER'}">
 		        <%@ include file="/WEB-INF/comm/trainerSidebar.jspf" %>
@@ -31,13 +32,12 @@
 
         <main class="flex-grow-1 p-4 overflow-auto bg-light" style="min-width: 0;">
             <header class="p-4 mb-4 rounded-4 bg-white shadow-sm">
-                    <div>
-                    	<p class="small fw-bold text-primary mb-2">ROUTINE MANAGEMENT</p>
-                        <h1 class="h2 fw-bold mb-2">루틴 상세보기</h1>
-                			<p class="mb-0 text-muted">공통 루틴의 기본 정보와 운동 구성을 확인합니다.</p>
-                    </div>
+	            <div>
+	            		<p class="small fw-bold text-primary mb-2">ROUTINE MANAGEMENT</p>
+	                <h1 class="h2 fw-bold mb-2">루틴 상세보기</h1>
+	        			<p class="mb-0 text-muted">공통 루틴의 기본 정보와 운동 구성을 확인합니다.</p>
+	            </div>
             </header>
-			<c:set var="isTrainer" value="${sessionScope.role eq 'TRAINER'}" />
 			
 			<div class="row g-3 align-items-start">
 			    <section class="col-12 col-lg-4">
@@ -66,8 +66,12 @@
 			                            <c:otherwise>
 			                                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
 			                                    <c:forEach var="member" items="${memberList}">
+			                                    		<c:url var="memberUrl" value="/routine/view">
+			                                    			<c:param name="routineId" value="${routine.routineId}"/>
+			                                    			<c:param name="ptContractId" value="${member.ptContractId}"/>
+		                                    			</c:url>
 			                                        <li class="small rounded-pill border px-3 py-1 text-break">
-			                                            <c:out value="${member}" />
+			                                            <a href="<c:out value='${memberUrl}'/>"><c:out value="${member.name}" /></a>
 			                                        </li>
 			                                    </c:forEach>
 			                                </ul>
@@ -84,23 +88,54 @@
 			            <h2 id="routineExercisesTitle" class="h5 fw-bold mb-3">운동 구성</h2>
 			
 			            <c:choose>
-			                <c:when test="${empty routineItems}">
+			                <c:when test="${empty routine.items}">
 			                    <p class="text-body-secondary mb-0">등록된 운동이 없습니다.</p>
 			                </c:when>
 			                <c:otherwise>
 			                    <ol class="list-group list-group-numbered list-group-flush border-top">
-			                        <c:forEach var="item" items="${routineItems}">
+			                        <c:forEach var="item" items="${routine.items}">
 			                            <li class="list-group-item d-flex align-items-baseline gap-3 px-0 py-3">
 			                                <div class="text-break">
 			                                    <div class="fw-semibold">
-			                                        <c:out value="${item.eName}" />
-			                                    </div>
-			                                    <c:if test="${not empty item.bNames}">
+			                                        <c:out value="${item.eName}" /></div>
+			                                    <c:if test="${not empty item.bodyPartList}">
 			                                        <div class="small text-body-secondary mt-1">
-			                                            <c:forEach var="part" items="${item.bNames}" varStatus="partRow"><c:if test="${not partRow.first}"> · </c:if><c:out value="${part}" /></c:forEach>
+			                                            <c:forEach var="part" items="${item.bodyPartList}" varStatus="partRow"><c:if test="${not partRow.first}"> · </c:if><c:out value="${part}" /></c:forEach>
 			                                        </div>
 			                                    </c:if>
 			                                </div>
+			                        			<c:set var="plan" value="${plans[item.routineItemId]}"/>
+			                                <c:if test="${not empty plans}">
+									            <div class="col-12 col-sm-6 col-xl-5 d-flex text-end ms-auto mb-0">
+									                <dl class="col-4">
+									                    <dt class="small fw-normal text-body-secondary">중량</dt>
+									                    <dd class="small fw-semibold text-nowrap mb-0">
+									                        <c:choose>
+									                            <c:when test="${not empty plan}"><c:out value="${plan.targetWeight}" /> kg</c:when>
+									                            <c:otherwise>—</c:otherwise>
+									                        </c:choose>
+									                    </dd>
+									                </dl>
+									                <dl class="col-4">
+									                    <dt class="small fw-normal text-body-secondary">반복</dt>
+									                    <dd class="small fw-semibold text-nowrap mb-0">
+									                        <c:choose>
+									                            <c:when test="${not empty plan}"><c:out value="${plan.targetReps}" />회</c:when>
+									                            <c:otherwise>—</c:otherwise>
+									                        </c:choose>
+									                    </dd>
+									                </dl>
+									                <dl class="col-4">
+									                    <dt class="small fw-normal text-body-secondary">세트</dt>
+									                    <dd class="small fw-semibold text-nowrap mb-0">
+									                        <c:choose>
+									                            <c:when test="${not empty plan}"><c:out value="${plan.targetSets}" />세트</c:when>
+									                            <c:otherwise>—</c:otherwise>
+									                        </c:choose>
+									                    </dd>
+									                </dl>
+									            </div>
+									        </c:if>
 			                            </li>
 			                        </c:forEach>
 			                    </ol>
@@ -117,13 +152,13 @@
 				    <c:set var="Editable" value="${routine.creatorId eq curUserId}"/>
 				    <c:if test="${Editable}">
 				        <c:url var="modifyUrl" value="/routine/update">
-				            <c:param name="routineId" value="${routine.routineId}" />
-				        </c:url>
+                        		<c:param name="routineId" value="${routine.routineId}" />
+                        </c:url>
 				        <a href="<c:out value='${modifyUrl}' />"
 				           class="btn btn-outline-secondary">수정</a>
 				    </c:if>
 				
-				    <c:if test="${isTrainer and not empty routineItems}">
+				    <c:if test="${isTrainer and not empty routine.items}">
 				        <c:url var="assignUrl" value="/routine/plan/create">
 				            <c:param name="routineId" value="${routine.routineId}" />
 				        </c:url>

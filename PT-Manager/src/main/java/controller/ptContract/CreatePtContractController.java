@@ -75,7 +75,7 @@ public class CreatePtContractController implements Controller {
             System.out.println("PtContractDTO [ptContractId=" + 0 + ", dayOfTheWeek=" + dayOfTheWeek + ", startDate="
                 + startDate + ", endDate=" + endDate + ", trainingAt=" + trainingAt + ", note=" + note + "]");
             PtContractDTO contract = new PtContractDTO(startDate, endDate, dayOfTheWeek, trainingAt, note, userId, memberId);
-            log.debug("Create User: {}", contract);
+            log.debug("Create contract: {}", contract);
             
             contractMan.create(contract);
             

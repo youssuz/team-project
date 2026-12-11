@@ -75,17 +75,7 @@
 </head>
 <body>
     <div class="d-flex app-shell">
-       	<c:choose>
-    			<c:when test="${sessionScope.role eq 'TRAINER'}">
-		        <%@ include file="/WEB-INF/comm/trainerSidebar.jspf" %>
-		    </c:when>
-		    <c:when test="${sessionScope.role eq 'PTMEMBER'}">
-		        <%@ include file="/WEB-INF/comm/ptMemberSidebar.jspf" %>
-		    </c:when>
-		    <c:otherwise>
-		        <%@ include file="/WEB-INF/comm/memberSidebar.jspf" %> 
-		    </c:otherwise>
-		</c:choose>
+       	<%@ include file="/WEB-INF/comm/trainerSidebar.jspf" %>
 		<main class="flex-grow-1 p-4 bg-light">
             <header class="p-4 mb-4 rounded-4 bg-white shadow-sm">
             		<p class="small fw-bold text-primary mb-2">MEBERSHIP MANAGEMENT</p>

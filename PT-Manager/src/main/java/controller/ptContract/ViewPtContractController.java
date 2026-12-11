@@ -44,25 +44,6 @@ public class ViewPtContractController implements Controller {
         } catch (Exception e) {
             request.setAttribute("exception", e);
         }
-        
-        Map<String, Object> param = Map.of("memberId", userId);
-        PtContractDTO contract = manager.findPtContractByKey(param);
-        // contract가 null 인 경우?
-        if (contract == null || !contract.getStatus().equals("ACTIVE")) {
-        	return "redirect:/user/login";
-        }
-        
-        // 다음 수업
-        LocalDateTime nextClassDate = manager.findNextClassDate(contract.getDayOfTheWeek(), contract.getTrainingAt());
-        String nextClassDateFormatted = DateTimeFormatter.ofPattern("MM'월' dd'일' (E) HH:mm", Locale.KOREAN).format(nextClassDate);
-        // 트레이너 정보
-        //TrainerDTO trainer = manager.getTrainerInfo(contract.getTrainerId());
-        TrainerDTO trainer = manager.findTrainer(contract.getTrainerId());
-        
-        request.setAttribute("contract", contract);
-        request.setAttribute("nextClassDate", nextClassDate);    
-        request.setAttribute("nextClassDateFormatted", nextClassDateFormatted);
-        request.setAttribute("trainer", trainer);
 
         return "/ptContract/ptContractView.jsp";        
     }

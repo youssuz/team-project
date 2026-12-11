@@ -41,7 +41,7 @@
 	</select>
 	
 	<select id="getAllRoutinesByRole" resultType="RoutineDTO">
-		SELECT DISTINCT "routineId", "routineName", "createdDate", "creatorName", "note"
+		SELECT DISTINCT "routineId", "routineName", "createdDate", "creatorName", "note", "creatorId"
 		FROM "RoutineDetail"
 		<where>
 			<choose>
@@ -56,10 +56,17 @@
 		</where>
 		ORDER BY "routineName"
 	</select>
-	<select id="getRoutineMembers" resultType="String">
-		SELECT DISTINCT m."name"
+	
+	<select id="getRoutineMembers" resultType="map">
+		SELECT DISTINCT m."name" AS "name", r."personalTrainingId" As "ptContractId"
 		FROM "RoutineDetail" r JOIN "Account" m ON r."memberId" = m."userId"
 		WHERE "routineId" = #{routineId} AND "trainerId" = #{trainerId}
+	</select>
+	
+	<select id="getRoutineMemberContractId" resultType="int">
+		SELECT DISTINCT "personalTrainingId" AS ptContractId
+		FROM "RoutineDetail"
+		WHERE "routineId" = #{routineId} AND "memberId" = #{memberId}
 	</select>
 	
 	<select id="getAllExcerises" resultType="ExerciseCandidateDTO">
@@ -77,11 +84,16 @@
 			SELECT "comm_seq".NEXTVAL FROM DUAL
 		</selectKey>
 		INSERT INTO "Routine" ("routineId", "routineName", "createdDate", "note", "creatorId")
-		VALUES (#{routineId}, #{routineName}, #{createdDate, jdbcType=DATE}, #{note, jdbcType=VARCHAR}, #{creatorId})
+		VALUES (#{routineId}, #{routineName, jdbcType=VARCHAR}, #{createdDate, jdbcType=DATE}, #{note, jdbcType=VARCHAR}, #{creatorId})
 	</insert>
 	
 	<insert id="createRoutineItem" >
 		INSERT INTO "RoutineItem" ("routineItemId", "sequence", "routineId", "exerciseId")
-		VALUES ("comm_seq".NEXTVAL, #{sequence}, #{routineId}, #{exerciseId})
+		VALUES ("comm_seq".NEXTVAL, #{sequence, jdbcType=NUMERIC}, #{routineId}, #{exerciseId})
+	</insert>
+	
+	<insert id="createRoutineItemPlan">
+		INSERT INTO "RoutineItemPlan" ("personalTrainingId", "routineItemId", "targetWeight", "targetReps", "targetSets")
+		VALUES (#{ptContractId}, #{plan.routineItemId}, #{plan.targetWeight, jdbcType=NUMERIC}, #{plan.targetReps, jdbcType=NUMERIC}, #{plan.targetSets, jdbcType=NUMERIC})
 	</insert>
 </mapper>

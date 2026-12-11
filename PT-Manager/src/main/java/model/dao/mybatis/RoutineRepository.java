@@ -3,6 +3,7 @@ package model.dao.mybatis;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
+import java.util.Map;
 
 import org.apache.ibatis.io.Resources;
 import org.apache.ibatis.session.SqlSession;
@@ -78,12 +79,20 @@ public class RoutineRepository {
     }
     
     /*루틴 배정 멤버 반환*/
-    public List<String> getRoutineMembers(int routineId, String trainerId) {
+    public List<Map<String, Object>>  getRoutineMembers(int routineId, String trainerId) {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         
         try {
              return sqlSession.getMapper(RoutineMapper.class)
                         .getRoutineMembers(routineId, trainerId);
+            }finally {sqlSession.close();}
+    }
+    public int getRoutineMemberContractId(int routineId, String memberId) {
+        SqlSession sqlSession = sqlSessionFactory.openSession();
+        
+        try {
+             return sqlSession.getMapper(RoutineMapper.class)
+                        .getRoutineMemberContractId(routineId, memberId);
             }finally {sqlSession.close();}
     }
     
@@ -122,6 +131,31 @@ public class RoutineRepository {
             }
             sqlSession.commit();
             return result1 + itemCount;
+        } catch(Exception e) {
+            sqlSession.rollback();
+            throw e;
+        } finally {sqlSession.close();}
+    }
+    
+    public int createRoutinePlan(int ptContractId, List<RoutinePlanDTO> planList) {
+        if (planList == null || planList.isEmpty()) {
+            return 0;
+        }
+        SqlSession sqlSession = sqlSessionFactory.openSession();
+        RoutineMapper mapper = sqlSession.getMapper(RoutineMapper.class);
+        try {
+            int itemCount = 0;
+
+            for (RoutinePlanDTO plan : planList) {
+                int inserted = mapper.createRoutineItemPlan(ptContractId, plan);
+                if (inserted != 1) {
+                    sqlSession.rollback();
+                    return 0;
+                }
+                itemCount += inserted;
+            }
+            sqlSession.commit();
+            return itemCount;
         } catch(Exception e) {
             sqlSession.rollback();
             throw e;
