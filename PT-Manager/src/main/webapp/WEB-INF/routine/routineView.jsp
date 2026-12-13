@@ -70,7 +70,7 @@
 			                                    			<c:param name="routineId" value="${routine.routineId}"/>
 			                                    			<c:param name="ptContractId" value="${member.ptContractId}"/>
 		                                    			</c:url>
-			                                        <li class="small rounded-pill border px-3 py-1 text-break">
+			                                        <li class="btn btn-sm rounded-pill px-3 ${member.ptContractId eq selectedContractId ? 'btn-secondary' : 'btn-outline-secondary'}">
 			                                            <a href="<c:out value='${memberUrl}'/>"><c:out value="${member.name}" /></a>
 			                                        </li>
 			                                    </c:forEach>
@@ -78,8 +78,44 @@
 			                            </c:otherwise>
 			                        </c:choose>
 			                    </dd>
-			                </c:if>
-			            </dl>
+		                    </c:if>
+		            		</dl>
+	     				<c:set var="Editable" value="${routine.creatorId eq curUserId}"/>
+    						<div class="d-flex gap-2 border-top pt-3 mt-3 justify-content-end">
+	     				<c:choose>
+	     					<c:when test="${not empty selectedContractId}">
+						        <c:url var="modifyUrl" value="/routine/update">
+		                        		<c:param name="routineId" value="${routine.routineId}" />
+		                        </c:url>
+						        <a href="<c:out value='${modifyUrl}' />"
+						           class="btn btn-outline-secondary">배정 수정</a>
+						           
+				           		<form method="post" action="<c:url value='/routine/plan/delete' />" class="d-inline-block"
+									onsubmit="return confirm('이 루틴 배정을 삭제할까요?');">
+									<input type="hidden" name="routineId" value="${routine.routineId}">
+									<input type="hidden" name="ptContractId" value="${selectedContractId}">
+									<button type="submit" class="btn btn-outline-danger">배정 삭제</button>
+								</form>
+	     					</c:when>
+	     					<c:when test="${Editable}">
+						        <c:url var="modifyUrl" value="/routine/update">
+		                        		<c:param name="routineId" value="${routine.routineId}" />
+		                        </c:url>
+						        <a href="<c:out value='${modifyUrl}' />"
+						           class="btn btn-outline-secondary">수정</a>
+						           
+				           		<form method="post" action="<c:url value='/routine/delete' />" class="d-inline-block"
+									onsubmit="return confirm('이 루틴을 삭제할까요?');">
+									<input type="hidden" name="routineId" value="${routine.routineId}">
+									<button type="submit" class="btn btn-outline-danger">삭제</button>
+								</form>
+							</c:when>
+						</c:choose>
+					    <c:if test="${not empty exception}">
+			                <div class="alert alert-danger" role="alert">
+			                    <c:out value="${exception.message}" />
+			                </div>
+		            		</c:if>
 			        </div>
 			    </section>
 			
@@ -111,7 +147,7 @@
 									                    <dt class="small fw-normal text-body-secondary">중량</dt>
 									                    <dd class="small fw-semibold text-nowrap mb-0">
 									                        <c:choose>
-									                            <c:when test="${not empty plan}"><c:out value="${plan.targetWeight}" /> kg</c:when>
+									                            <c:when test="${plan.targetWeight ne 0}"><c:out value="${plan.targetWeight}" /> kg</c:when>
 									                            <c:otherwise>—</c:otherwise>
 									                        </c:choose>
 									                    </dd>
@@ -120,7 +156,7 @@
 									                    <dt class="small fw-normal text-body-secondary">반복</dt>
 									                    <dd class="small fw-semibold text-nowrap mb-0">
 									                        <c:choose>
-									                            <c:when test="${not empty plan}"><c:out value="${plan.targetReps}" />회</c:when>
+									                            <c:when test="${plan.targetWeight ne 0}"><c:out value="${plan.targetReps}" />회</c:when>
 									                            <c:otherwise>—</c:otherwise>
 									                        </c:choose>
 									                    </dd>
@@ -129,7 +165,7 @@
 									                    <dt class="small fw-normal text-body-secondary">세트</dt>
 									                    <dd class="small fw-semibold text-nowrap mb-0">
 									                        <c:choose>
-									                            <c:when test="${not empty plan}"><c:out value="${plan.targetSets}" />세트</c:when>
+									                            <c:when test="${plan.targetWeight ne 0}"><c:out value="${plan.targetSets}" />세트</c:when>
 									                            <c:otherwise>—</c:otherwise>
 									                        </c:choose>
 									                    </dd>
@@ -148,23 +184,14 @@
 			<div class="d-flex justify-content-between mt-3">
 			    <a href="<c:url value='/routine/list' />"
 			       class="btn btn-outline-dark">목록</a>
+			       
 				<div>
-				    <c:set var="Editable" value="${routine.creatorId eq curUserId}"/>
-				    <c:if test="${Editable}">
-				        <c:url var="modifyUrl" value="/routine/update">
-                        		<c:param name="routineId" value="${routine.routineId}" />
-                        </c:url>
-				        <a href="<c:out value='${modifyUrl}' />"
-				           class="btn btn-outline-secondary">수정</a>
-				    </c:if>
-				
-				    <c:if test="${isTrainer and not empty routine.items}">
-				        <c:url var="assignUrl" value="/routine/plan/create">
-				            <c:param name="routineId" value="${routine.routineId}" />
-				        </c:url>
+	            		<c:if test="${isTrainer }">
+                   		<c:url var="assignUrl" value="/routine/plan/create">
+			            <c:param name="routineId" value="${routine.routineId}" /></c:url>
 				        <a href="<c:out value='${assignUrl}' />"
 				           class="btn btn-primary">배정</a>
-				    </c:if>
+                    </c:if>
 			    </div>
 			</div>
         </main>

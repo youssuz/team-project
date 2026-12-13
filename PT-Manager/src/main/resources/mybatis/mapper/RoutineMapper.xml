@@ -16,14 +16,15 @@
 
 	<select id="getAllRoutineItems" resultType="RoutineItemDTO">
 		SELECT ri."routineItemId", 
-		"eName", 
-		LISTAGG("bName", ',') WITHIN GROUP(ORDER BY "bName") AS "bNames"
+			e."eName", 
+			LISTAGG("bName", ',') WITHIN GROUP(ORDER BY "bName") AS "bNames"
 		FROM "RoutineItem" ri
-		JOIN "Exercise" e ON ri."exerciseId" = e."exerciseId" 
-		LEFT JOIN "ExerciseTarget" et ON ri."exerciseId" = et."exerciseId"
-		LEFT JOIN "BodyPart" bp ON et."bodyPartId" = bp."bodyPartId"
-		WHERE "routineId" = #{routineId}
-		GROUP BY ri."routineItemId", "sequence", "eName" ORDER BY "sequence"
+			JOIN "Exercise" e ON ri."exerciseId" = e."exerciseId" 
+			LEFT JOIN "ExerciseTarget" et ON ri."exerciseId" = et."exerciseId"
+			LEFT JOIN "BodyPart" bp ON et."bodyPartId" = bp."bodyPartId"
+		WHERE ri."routineId" = #{routineId}
+		GROUP BY ri."routineItemId", ri."sequence", e."eName" 
+		ORDER BY ri."sequence"
 	</select>
 	
 	<select id="getAllRoutinePlans" resultType="RoutinePlanDTO">
@@ -87,7 +88,7 @@
 		VALUES (#{routineId}, #{routineName, jdbcType=VARCHAR}, #{createdDate, jdbcType=DATE}, #{note, jdbcType=VARCHAR}, #{creatorId})
 	</insert>
 	
-	<insert id="createRoutineItem" >
+	<insert id="createRoutineItem">
 		INSERT INTO "RoutineItem" ("routineItemId", "sequence", "routineId", "exerciseId")
 		VALUES ("comm_seq".NEXTVAL, #{sequence, jdbcType=NUMERIC}, #{routineId}, #{exerciseId})
 	</insert>
@@ -96,4 +97,53 @@
 		INSERT INTO "RoutineItemPlan" ("personalTrainingId", "routineItemId", "targetWeight", "targetReps", "targetSets")
 		VALUES (#{ptContractId}, #{plan.routineItemId}, #{plan.targetWeight, jdbcType=NUMERIC}, #{plan.targetReps, jdbcType=NUMERIC}, #{plan.targetSets, jdbcType=NUMERIC})
 	</insert>
+	
+	<!-- 삭제 -->
+	<delete id="deleteRoutine" parameterType="map">
+		DELETE FROM "Routine"
+		WHERE "routineId" = #{routineId} AND "creatorId" = #{creatorId}
+	</delete>
+	
+	<delete id="deleteRoutineItem" parameterType="map">
+		DELETE FROM "RoutineItem"
+		<where>
+			<choose>
+				<when test="routineItemId != null">
+					"routineItemId"= #{routineItemId}
+				</when>
+				<when test="routineId != null">
+					"routineId" = #{routineId}
+				</when>
+				<otherwise>
+					1 = 0
+				</otherwise>
+			</choose>
+		</where>
+	</delete>
+	
+	<delete id="deleteRoutinePlanByItemId" parameterType="int">
+		DELETE FROM "RoutineItemPlan"
+		WHERE "routineItemId"= #{routineItemId}
+	</delete>
+	
+	<delete id="deleteRoutineItemPlansByRoutineId" parameterType="map">
+	    DELETE FROM "RoutineItemPlan"
+	    <where>
+	        <choose>
+	            <when test="routineId != null">
+	                "routineItemId" IN (
+	                    SELECT "routineItemId"
+	                    FROM "RoutineItem"
+	                    WHERE "routineId" = #{routineId}
+	                )
+	                <if test="ptContractId != null">
+	                    AND "personalTrainingId" = #{ptContractId}
+	                </if>
+	            </when>
+	            <otherwise>
+	                1 = 0
+	            </otherwise>
+	        </choose>
+    		</where>
+	</delete>
 </mapper>

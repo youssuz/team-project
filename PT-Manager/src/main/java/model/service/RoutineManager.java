@@ -35,19 +35,44 @@ public class RoutineManager {
         return routineMan;
     }
     
+    // 생성
     public int createRoutine(RoutineDTO routine, List<Integer> exerciseList) throws SQLException {
         return routineRepo.createRoutine(routine, exerciseList);
     }
     public int createPlan(int ptContractId, List<RoutinePlanDTO> planList) throws SQLException {
         return routineRepo.createRoutinePlan(ptContractId, planList);
     }
-
     
 //    public int update(Routine routine) throws SQLException, UserNotFoundException
-//    public int delete(String routineId) throws SQLException, UserNotFoundException
     
+    // 삭제
+    public int deleteRoutine(int routineId, String userId) throws SQLException {
+        RoutineDTO routine = routineRepo.findRoutineById(routineId);
+        if (routine == null) {
+            return 0;
+        }
+        // 권한 체크
+        if (userId == null || !userId.equals(routine.getCreatorId())) {
+            throw new IllegalStateException("해당 루틴을 삭제할 권한이 없습니다.");
+        }
+        
+        return routineRepo.deleteRoutine(routineId, userId);
+    }
+    
+    public int deleteRoutineItem(int routineItemId) throws SQLException {
+        return routineRepo.deleteRoutineItem(routineItemId);
+    }
+    public int deleteRoutinePlan(int routineId, int ptContractId) {
+        return routineRepo.deleteRoutinePlan(routineId, ptContractId);
+    }
+    
+    // select
     public RoutineDTO findRoutine(int routineId) throws SQLException, RoutineNotFoundException {
-        return routineRepo.findRoutineById(routineId);
+        RoutineDTO routine = routineRepo.findRoutineById(routineId);
+        if (routine == null) {
+            throw new RoutineNotFoundException("루틴을 찾을 수 없습니다. id=" + routineId);
+        }
+        return routine;
     }    
     
     // 역할에 따라 생성 혹은 배정 루틴 조회

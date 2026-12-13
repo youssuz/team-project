@@ -32,58 +32,59 @@
                 <div>
 	                <p class="small fw-bold text-primary mb-2">MEBERSHIP MANAGEMENT</p>
 	                <h1 class="h2 fw-bold">내 트레이너 · PT 현황</h1>
-	                <p class="text-muted mb-0">내 트레이너의 정보와 PT 현황을 확인하세요.</p>
+	                <p class="text-muted mb-0">담당 트레이너의 정보와 PT 현황을 확인하세요.</p>
                 </div>
             </header>
             
             <div class="row g-4">
 	            <div class="col-lg-7">
 		            <c:choose>
+		         		<c:when test="${not empty nextContract}">
+		         			<section class="card border-0 rounded-4 shadow-sm bg-primary text-white mb-4">
+						        <div class="card-body p-4 d-flex flex-column">
+						            <h2 class="h6 fw-semibold mb-2">다음 수업</h2>
+						            <p class="h3 fw-bold mb-2">
+						                <c:out value="${nextClassDateFormatted}"/>
+						            </p>
+						        </div>
+						    </section>
+		         		</c:when>
 						<c:when test="${not empty exception}">
 		            			<div class="alert alert-danger" role="alert"><c:out value="${exception.message}" /></div>
 		         		</c:when>
 		         		<c:otherwise>
-							<section class="card border-0 rounded-4 shadow-sm bg-primary text-white mb-4">
-						        <div class="card-body p-4 d-flex flex-column">
-						            <h2 class="h6 fw-semibold mb-2">다음 수업</h2>
-						            <p class="h3 fw-bold mb-2">
-						                <time datetime="${nextClassDate}">
-						                		<c:out value="${nextClassDateFormatted}"/>
-						                </time>
-						            </p>
-						            <p class="mb-0">
-										<c:out value="트레이너 ${contract.tName}" default="—"/>
-									</p>
-						        </div>
-						    </section>
+							<div class="alert alert-danger" role="alert">진행 중인 PT 계약이 없습니다.</div>
 					    </c:otherwise>
 				    </c:choose>
-				    <!-- 리스트로 변경 (만료 포함 PT 계약 여러 개 있을 시) -->
-		            <section class="card border-0 rounded-4 shadow-sm mb-3">
-		                <div class="card-body p-4 d-flex flex-column">
-		                    <div class="d-flex justify-content-between align-items-center mb-3">
-		                        <h2 class="h5 fw-bold mb-0">PT Membership</h2>
-		                        <span class="badge text-bg-primary">
+				    <!-- 만료 포함 PT 계약 여러 개 있을 시 -->
+	                <c:forEach var="contract" items="${contractList}">
+		            		<section class="card border-0 rounded-4 shadow-sm mb-3">
+		                		<div class="card-body p-4 d-flex flex-column">
+				                <div class="d-flex justify-content-between align-items-center mb-3">
+			                        <h2 class="h5 fw-bold mb-0">${contract.tName} 트레이너 수업</h2>
 		                        		<c:choose>
-		                                 <c:when test="${contract.status eq 'ACTIVE'}">진행 중</c:when>
-		                                 <c:otherwise><span class="badge text-bg-secondary">만료</span></c:otherwise>
+		                                 <c:when test="${contract.status eq 'ACTIVE'}">
+		                                 	<span class="badge text-bg-primary">진행 중</span>
+	                                 	</c:when>
+		                                 <c:otherwise>
+		                                 	<span class="badge text-bg-secondary">만료</span>
+		                                 </c:otherwise>
 		                            	</c:choose>
-	                            </span>
+			                    </div>
+			                    <dl class="member-details mb-0">
+			                        <dt>계약 기간</dt>
+			                        <dd><c:out value="${contract.startDate} ~ ${contract.endDate}" default="—"/></dd>
+			
+			                        <dt>정기 수업</dt>
+			                        <dd><c:out value="매주 ${contract.dayOfWeekKo} ${contract.trainingTime}" default="—"/></dd>
+			                    </dl>
 		                    </div>
-		
-		                    <dl class="member-details mb-0">
-		                        <dt>계약 기간</dt>
-		                        <dd><c:out value="${contract.startDate} ~ ${contract.endDate}" default="—"/></dd>
-		
-		                        <dt>정기 수업</dt>
-		                        <dd><c:out value="매주 ${contract.dayOfWeekKo} ${contract.trainingTime}" default="—"/></dd>
-		                    </dl>
-		                </div>
-		            </section>
+		            		</section>
+                    </c:forEach>
 	            </div>
 			    <div class="col-lg-5">
 		            <c:choose>
-						<c:when test="${not empty trainer}">
+						<c:when test="${not empty nextContract}">
 					        <section class="card border-0 rounded-4 shadow-sm mb-4">
 					            <div class="card-body p-4">
 					                <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-4">

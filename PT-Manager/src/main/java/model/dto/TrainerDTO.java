@@ -7,6 +7,7 @@ public class TrainerDTO {
 	private String email;
 	private int careerYear;
 	private String introduction;
+	
 	public String getTrainerId() {
 		return trainerId;
 	}

@@ -32,6 +32,7 @@ public interface RoutineMapper {
     
     List<ExerciseCandidateDTO> getAllExcerises();
     
+    // 생성
     int createRoutine(RoutineDTO routine);
     int createRoutineItem(
             @Param("sequence") int sequence,
@@ -40,4 +41,14 @@ public interface RoutineMapper {
     int createRoutineItemPlan(
             @Param("ptContractId") int ptContractId, 
             @Param("plan") RoutinePlanDTO plan);
+    
+    // 삭제
+    int deleteRoutine(
+            @Param("routineId") int routineId,
+            @Param("creatorId") String creatorId);
+    /*routineItemId or routineId*/
+    int deleteRoutineItem(Map<String, Object> param); 
+    int deleteRoutinePlanByItemId(int routineItemId); 
+    /*routineId or routineId & ptContractId*/
+    int deleteRoutineItemPlansByRoutineId(Map<String, Object> param);
 }
