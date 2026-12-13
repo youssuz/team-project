@@ -5,12 +5,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import controller.Controller;
 import controller.utils.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import model.service.PtContractManager;
 import model.service.RoutineManager;
 import model.dto.RoutineDTO;
 import model.dto.RoutineItemDTO;
@@ -18,6 +20,7 @@ import model.dto.RoutinePlanDTO;
 
 
 public class ViewRoutineController implements Controller {
+    private static final Logger log = LoggerFactory.getLogger(DeleteRoutinePlanController.class);
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {          
         // 로그인 여부 확인
@@ -63,7 +66,6 @@ public class ViewRoutineController implements Controller {
                         plans.put(plan.getRoutineItemId(), plan);
                     }
                 }
-
             }
             
             request.setAttribute("curUserId", userId);

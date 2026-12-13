@@ -82,41 +82,43 @@
 		            		</dl>
 	     				<c:set var="Editable" value="${routine.creatorId eq curUserId}"/>
     						<div class="d-flex gap-2 border-top pt-3 mt-3 justify-content-end">
-	     				<c:choose>
-	     					<c:when test="${not empty selectedContractId}">
-						        <c:url var="modifyUrl" value="/routine/update">
-		                        		<c:param name="routineId" value="${routine.routineId}" />
-		                        </c:url>
-						        <a href="<c:out value='${modifyUrl}' />"
-						           class="btn btn-outline-secondary">배정 수정</a>
-						           
-				           		<form method="post" action="<c:url value='/routine/plan/delete' />" class="d-inline-block"
-									onsubmit="return confirm('이 루틴 배정을 삭제할까요?');">
-									<input type="hidden" name="routineId" value="${routine.routineId}">
-									<input type="hidden" name="ptContractId" value="${selectedContractId}">
-									<button type="submit" class="btn btn-outline-danger">배정 삭제</button>
-								</form>
-	     					</c:when>
-	     					<c:when test="${Editable}">
-						        <c:url var="modifyUrl" value="/routine/update">
-		                        		<c:param name="routineId" value="${routine.routineId}" />
-		                        </c:url>
-						        <a href="<c:out value='${modifyUrl}' />"
-						           class="btn btn-outline-secondary">수정</a>
-						           
-				           		<form method="post" action="<c:url value='/routine/delete' />" class="d-inline-block"
-									onsubmit="return confirm('이 루틴을 삭제할까요?');">
-									<input type="hidden" name="routineId" value="${routine.routineId}">
-									<button type="submit" class="btn btn-outline-danger">삭제</button>
-								</form>
-							</c:when>
-						</c:choose>
-					    <c:if test="${not empty exception}">
+		     				<c:choose>
+		     					<c:when test="${not empty selectedContractId}"> <!-- 배정 -->
+							        <c:url var="PlanModifyUrl" value="/routine/plan/update">
+			                        		<c:param name="routineId" value="${routine.routineId}" />
+			                        		<c:param name="ptContractId" value="${selectedContractid}" />
+			                        </c:url>
+							        <a href="<c:out value='${PlanModifyUrl}' />"
+							           class="btn btn-outline-secondary">배정 수정</a>
+							           
+					           		<form method="post" action="<c:url value='/routine/plan/delete' />" class="d-inline-block"
+										onsubmit="return confirm('선택한 회원의 루틴 배정을 취소할까요?');">
+										<input type="hidden" name="routineId" value="${routine.routineId}">
+										<input type="hidden" name="ptContractId" value="${selectedContractId}">
+										<button type="submit" class="btn btn-outline-danger">배정 취소</button>
+									</form>
+		     					</c:when>
+		     					<c:when test="${Editable}"> <!-- 루틴 -->
+							        <c:url var="routineModifyUrl" value="/routine/update">
+			                        		<c:param name="routineId" value="${routine.routineId}" />
+			                        </c:url>
+							        <a href="<c:out value='${routineModifyUrl}' />"
+							           class="btn btn-outline-secondary">수정</a>
+							           
+					           		<form method="post" action="<c:url value='/routine/delete' />" class="d-inline-block"
+										onsubmit="return confirm('이 루틴을 삭제할까요?');">
+										<input type="hidden" name="routineId" value="${routine.routineId}">
+										<button type="submit" class="btn btn-outline-danger">삭제</button>
+									</form>
+								</c:when>
+							</c:choose>
+			        		</div>
+					    <c:if test="${not empty routineDeleteError}">
 			                <div class="alert alert-danger" role="alert">
-			                    <c:out value="${exception.message}" />
+			                    <c:out value="${routineDeleteError}" />
 			                </div>
 		            		</c:if>
-			        </div>
+		        		</div>
 			    </section>
 			
 			    <section class="col-12 col-lg-8" aria-labelledby="routineExercisesTitle">

@@ -126,7 +126,7 @@
 		WHERE "routineItemId"= #{routineItemId}
 	</delete>
 	
-	<delete id="deleteRoutineItemPlansByRoutineId" parameterType="map">
+	<delete id="deleteRoutineItemPlans" parameterType="map">
 	    DELETE FROM "RoutineItemPlan"
 	    <where>
 	        <choose>
@@ -140,6 +140,9 @@
 	                    AND "personalTrainingId" = #{ptContractId}
 	                </if>
 	            </when>
+	            <when test="ptContractId != null">
+                		AND "personalTrainingId" = #{ptContractId}
+            		</when>
 	            <otherwise>
 	                1 = 0
 	            </otherwise>

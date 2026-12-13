@@ -77,19 +77,52 @@
                     <p id="panelEmpty" class="text-muted mb-0">목록에서 회원을 선택하세요.</p>
                     <c:forEach var="contract" items="${contractList}">
                     <section id="member-${contract.ptContractId}" data-member-panel hidden>
-                        <h2 class="h5 fw-bold"><c:out value="${contract.mName}" /></h2>
-                        <p class="text-muted"><c:out value="${contract.mPhone}" /></p>
-                        <dt>PT 일정</dt><dd><c:out value="${contract.dayOfTheWeek} ${contract.trainingTime}" /></dd>
-                        <dt>상태</dt>
-                        <dd>
-                       		<c:choose>
-                                <c:when test="${contract.status eq 'ACTIVE'}">
-                                	<span class="badge text-bg-primary">진행 중</span>
-                               	</c:when>
-                                <c:otherwise><span class="badge text-bg-secondary">만료</span></c:otherwise>
-                        		</c:choose>	
-                     	</dd>
-                     	<dt>메모</dt><dd><c:out value="${contract.note}" default="—"/></dd>
+                    		<div class="d-flex justify-content-between align-items-start">
+	                    		<div>
+		                        <h2 class="h5 fw-bold"><c:out value="${contract.mName}" /></h2>
+		                        <p class="text-muted"><c:out value="${contract.mPhone}" /></p>
+	                        </div>
+	                        <div class="dropdown">
+						        <button class="btn border-0 fs-4 py-0"
+						                type="button"
+						                data-bs-toggle="dropdown"
+						                aria-expanded="false"
+						                aria-label="계약 관리">
+						            ⋮
+						        </button>
+						        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+						            <li>
+								        <c:url var="modifyUrl" value="/ptContract/update">
+				                        		<c:param name="ptContractId" value="${contract.ptContractId}" />
+				                        </c:url>
+								        <a href="<c:out value='${modifyUrl}' />"
+								           class="dropdown-item">계약 수정</a>
+						            </li>
+						            <li><hr class="dropdown-divider"></li>
+						            <li>
+						            		<form method="post" action="<c:url value='/ptContract/delete' />"  
+							                  onsubmit="return confirm('정말 해당 계약을 삭제하시겠습니까?');">
+							                <input type="hidden" name="ptContractId" value="${contract.ptContractId}">
+							                <button type="submit" class="dropdown-item text-danger">계약 삭제</button>
+							            </form>
+						            </li>
+						        </ul>
+						    </div>
+					    </div>
+					    <dl>
+	                        <dt>PT 일정</dt><dd>
+	                        		<c:out value="${contract.dayOfTheWeek}"/>
+	                        		<c:out value="${contract.trainingTime}" default="—" /></dd>
+	                        <dt>상태</dt>
+	                        <dd>
+	                       		<c:choose>
+	                                <c:when test="${contract.status eq 'ACTIVE'}">
+	                                	<span class="badge text-bg-primary">진행 중</span>
+	                               	</c:when>
+	                                <c:otherwise><span class="badge text-bg-secondary">만료</span></c:otherwise>
+	                        		</c:choose>	
+	                     	</dd>
+	                     	<dt>메모</dt><dd><c:out value="${contract.note}" default="—"/></dd>
                      	</dl>
                         
                         <section class="border-top mt-4 pt-3" aria-labelledby="member-records-title">

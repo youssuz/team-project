@@ -16,8 +16,8 @@
         FROM "PtContractDetail"
       	<where>
       		<choose>
-	      		<when test="personalTrainingId != null">
-	    				AND "personalTrainingId" = #{personalTrainingId}
+	      		<when test="ptContractId != null">
+	    				AND "personalTrainingId" = #{ptContractId}
 	    			</when>
 	    			<when test="memberId != null and trainerId != null">
       				AND "memberId" = #{memberId} 
@@ -80,4 +80,8 @@
 		"dayOfTheWeek", "trainingAt", "note", "trainerId", "memberId")
 		VALUES ("comm_seq".NEXTVAL, #{startDate, jdbcType=DATE}, #{endDate, jdbcType=DATE}, #{dayOfTheWeek, jdbcType=VARCHAR}, #{trainingAt, jdbcType=DATE}, #{note, jdbcType=VARCHAR}, #{trainerId}, #{memberId})
 	</insert>
+	<delete id="deleteContract" parameterType="int">
+		DELETE FROM "PersonalTraining"
+		WHERE "personalTrainingId" = #{ptContractId}
+	</delete>
 </mapper>

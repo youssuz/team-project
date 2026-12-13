@@ -10,6 +10,7 @@ import controller.bodyRecord.*;
 import controller.dietRecord.*;
 import controller.exerciseRecord.*;
 import controller.ptContract.CreatePtContractController;
+import controller.ptContract.DeletePtContractController;
 import controller.ptContract.ListPtContractController;
 import controller.ptContract.ViewPtContractController;
 import controller.routine.*;
@@ -72,8 +73,9 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
         mappings.put("/routine/list", new ListRoutineController());
         mappings.put("/routine/view", new ViewRoutineController());
         mappings.put("/routine/create", new CreateRoutineController()); // GET: 폼, POST: 등록
-        mappings.put("/routine/plan/create", new CreateRoutinePlanController()); // GET: 폼, POST: 등록
         mappings.put("/routine/delete", new DeleteRoutineController());
+        mappings.put("/routine/plan/create", new CreateRoutinePlanController()); // GET: 폼, POST: 등록
+        mappings.put("/routine/plan/delete", new DeleteRoutinePlanController());
         
         // 운동 루틴 추천
         mappings.put("/routine/recommend", new RecommendRoutineController());             // GET: 폼, POST: 추천
@@ -83,6 +85,7 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
         mappings.put("/ptContract/list", new ListPtContractController());
         mappings.put("/ptContract/view", new ViewPtContractController());
         mappings.put("/ptContract/create", new CreatePtContractController());
+        mappings.put("/ptContract/delete", new DeletePtContractController());
         
         logger.info("Initialized Request Mapping!");
     }

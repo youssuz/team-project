@@ -47,23 +47,14 @@ public class RoutineManager {
     
     // 삭제
     public int deleteRoutine(int routineId, String userId) throws SQLException {
-        RoutineDTO routine = routineRepo.findRoutineById(routineId);
-        if (routine == null) {
-            return 0;
-        }
-        // 권한 체크
-        if (userId == null || !userId.equals(routine.getCreatorId())) {
-            throw new IllegalStateException("해당 루틴을 삭제할 권한이 없습니다.");
-        }
-        
         return routineRepo.deleteRoutine(routineId, userId);
     }
     
     public int deleteRoutineItem(int routineItemId) throws SQLException {
         return routineRepo.deleteRoutineItem(routineItemId);
     }
-    public int deleteRoutinePlan(int routineId, int ptContractId) {
-        return routineRepo.deleteRoutinePlan(routineId, ptContractId);
+    public int deleteRoutinePlans(Map<String, Object> param) {
+        return routineRepo.deleteRoutinePlans(param);
     }
     
     // select
