@@ -5,57 +5,57 @@
 
 	<select id="getPtContractByKey" parameterType="map" resultType="PtContractDTO">
 		SELECT DISTINCT "personalTrainingId" AS "ptContractId", 
-		"membershipStartDate" AS "startDate",
-		"membershipEndDate" AS "endDate",
-		"dayOfTheWeek", 
-		"trainingAt", 
-		"note", 
-		"status",
-        "trainerId", "tName", "tPhone", 
-        "memberId", "mName", "mPhone"
-        FROM "PtContractDetail" pd 
-      <where>
-        		<choose>
-        			<when test="personalTrainingId != null">
-        				AND "personalTrainingId" = #{personalTrainingId}
-        			</when>
-      			<when test="memberId != null">
-        				AND "memberId" = #{memberId}
-        			</when>
-      			<when test="trainerId != null">
-        				AND "trainerId" = #{trainerId}
-        			</when>
-        			<otherwise>
-        				AND 1 = 0
-        			</otherwise>
-        		</choose>
-        </where>
+						"membershipStartDate" AS "startDate",
+						"membershipEndDate" AS "endDate",
+						"dayOfTheWeek", 
+						"trainingAt", 
+						"note", 
+						"status",
+				        "trainerId", "tName", "tPhone", 
+				        "memberId", "mName", "mPhone"
+        FROM "PtContractDetail"
+      	<where>
+      		<choose>
+	      		<when test="personalTrainingId != null">
+	    				AND "personalTrainingId" = #{personalTrainingId}
+	    			</when>
+	    			<when test="memberId != null and trainerId != null">
+      				AND "memberId" = #{memberId} 
+      				AND "trainerId" = #{trainerId}
+	   			</when>
+	   			<otherwise>
+	   				AND 1 = 0
+   				</otherwise>
+      		</choose>
+		</where>
 	</select>
 
 	<select id="getAllContracts" resultType="PtContractDTO">
 		SELECT DISTINCT "personalTrainingId" AS "ptContractId", 
-		"membershipStartDate" AS "startDate",
-		"membershipEndDate" AS "endDate",
-		"dayOfTheWeek", 
-		"trainingAt", 
-		"note", 
-		"status",
-        "trainerId", "tName", "tPhone", 
-        "memberId", "mName", "mPhone"
-        FROM "PtContractDetail" pd 
+						"membershipStartDate" AS "startDate",
+						"membershipEndDate" AS "endDate",
+						"dayOfTheWeek", 
+						"trainingAt", 
+						"note", 
+						"status",
+				        "trainerId", "tName", "tPhone", 
+				        "memberId", "mName", "mPhone"
+        FROM "PtContractDetail"
         <where>
 			<choose>
       			<when test="trainerId != null">
-        				AND pd."trainerId" = #{trainerId}
+        				AND "trainerId" = #{trainerId}
         			</when>
 				<when test="memberId != null">
-        				AND pd."memberId" = #{memberId}
+        				AND "memberId" = #{memberId}
         			</when>
-				<otherwise>
-					AND 1 = 0
-				</otherwise>
+        			<otherwise>
+        				AND 1 = 0
+        			</otherwise>
 			</choose>
 		</where>
+		ORDER BY CASE WHEN "status" = 'ACTIVE' THEN 0 ELSE 1 END,
+			"personalTrainingId" DESC
 	</select>
 	
 	<select id="countPtRelation" resultType="int">
@@ -65,11 +65,14 @@
 	</select>
 	
 	<select id="getTrainerInfo" resultType="TrainerDTO">
-		SELECT "trainerId",
-		"introduction",
-		"careerYear"
-		FROM "Trainer"
-		WHERE "trainerId" = #{trainerId}
+		SELECT t."trainerId",
+				a."name",
+				a."phone",
+				a."email",
+				t."introduction",
+				t."careerYear"
+		FROM "Trainer" t JOIN "Account" a ON t."trainerId" = a."userId"
+		WHERE t."trainerId" = #{trainerId}
 	</select>
 	
 	<insert id="createContract" parameterType="PtContractDTO">

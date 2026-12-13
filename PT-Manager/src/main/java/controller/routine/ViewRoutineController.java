@@ -54,11 +54,11 @@ public class ViewRoutineController implements Controller {
                 
             } else if (role.equals("TRAINER")) {
                 memberList = routineMan.findRoutineMembers(routineId, userId);
-                String selectedId = request.getParameter("ptContractId");
-                if (selectedId != null) {
-                    int ptContractId = Integer.parseInt(selectedId);
-                    
-                    planList = routineMan.findRoutinePlans(routineId, ptContractId);
+                String selectedContract = request.getParameter("ptContractId");
+                if (selectedContract != null) {
+                    int selectedContractId = Integer.parseInt(selectedContract);
+                    request.setAttribute("selectedContractId", selectedContractId);
+                    planList = routineMan.findRoutinePlans(routineId, selectedContractId);
                     for (RoutinePlanDTO plan: planList) {
                         plans.put(plan.getRoutineItemId(), plan);
                     }
@@ -73,7 +73,7 @@ public class ViewRoutineController implements Controller {
             
             return "/routine/routineView.jsp";              // 루틴 보기 화면으로 이동
         } catch (Exception e) {              
-            return "redirect:/user/list";
+            return "redirect:/routine/list";
         }
     }
 }

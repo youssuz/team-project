@@ -138,6 +138,7 @@ public class RoutineRepository {
         } finally {sqlSession.close();}
     }
     
+    /* routinePlan 생성*/
     public int createRoutinePlan(int ptContractId, List<RoutinePlanDTO> planList) {
         if (planList == null || planList.isEmpty()) {
             return 0;
@@ -158,6 +159,67 @@ public class RoutineRepository {
             sqlSession.commit();
             return itemCount;
         } catch(Exception e) {
+            sqlSession.rollback();
+            throw e;
+        } finally {sqlSession.close();}
+    }
+    
+    /*plan - item - routine 삭제*/
+    public int deleteRoutine(int routineId, String creatorId) {
+        SqlSession sqlSession = sqlSessionFactory.openSession();
+        RoutineMapper mapper = sqlSession.getMapper(RoutineMapper.class);
+        try {
+            mapper.deleteRoutineItemPlansByRoutineId(Map.of("routineId", routineId));
+            mapper.deleteRoutineItem(Map.of("routineId", routineId));
+            
+            int deleted = mapper.deleteRoutine(routineId, creatorId);
+            
+            if (deleted != 1) {
+                sqlSession.rollback();
+                return 0;
+            }
+            sqlSession.commit();
+            return deleted;
+        } catch(RuntimeException e) {
+            sqlSession.rollback();
+            throw e;
+        } finally {sqlSession.close();}
+    }
+    
+    // itemId로 plan - item 삭제
+    public int deleteRoutineItem(int routineItemId) {
+        SqlSession sqlSession = sqlSessionFactory.openSession();
+        RoutineMapper mapper = sqlSession.getMapper(RoutineMapper.class);
+        try {
+            mapper.deleteRoutinePlanByItemId(routineItemId);
+            
+            int deleted = mapper.deleteRoutineItem(Map.of("routineItemId", routineItemId));
+            if (deleted != 1) {
+                sqlSession.rollback();
+                return 0;
+            }
+            sqlSession.commit();
+            return deleted;
+        } catch(RuntimeException e) {
+            sqlSession.rollback();
+            throw e;
+        } finally {sqlSession.close();}
+    }
+    
+    // routineId + ptContractId 배정 삭제
+    public int deleteRoutinePlan(int routineId, int ptContractId) {
+        SqlSession sqlSession = sqlSessionFactory.openSession();
+        RoutineMapper mapper = sqlSession.getMapper(RoutineMapper.class);
+        try {
+            int deleted = mapper.deleteRoutineItemPlansByRoutineId(Map.of("routineId", routineId, "ptContractId", ptContractId));
+            
+            if (deleted != 1) {
+                sqlSession.rollback();
+                return 0;
+            }
+            sqlSession.commit();
+            return deleted;
+        } catch(RuntimeException e) {
             sqlSession.rollback();
             throw e;
         } finally {sqlSession.close();}

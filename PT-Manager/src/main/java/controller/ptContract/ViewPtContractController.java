@@ -2,6 +2,7 @@ package controller.ptContract;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -28,19 +29,25 @@ public class ViewPtContractController implements Controller {
         PtContractManager manager = PtContractManager.getInstance();
         
         try {
-            Map<String, Object> param = Map.of("memberId", userId);
-            PtContractDTO contract = manager.findPtContractByKey(param);
+            List<PtContractDTO> contractList = manager.findContractList(null, userId); // memberId로 조회
             
             // 다음 수업
-            LocalDateTime nextClassDate = manager.findNextClassDate(contract.getDayOfTheWeek(), contract.getTrainingAt());
-            String nextClassDateFormatted = DateTimeFormatter.ofPattern("MM'월' dd'일' (E) HH:mm", Locale.KOREAN).format(nextClassDate);
-            // 트레이너 정보
-            TrainerDTO trainer = manager.getTrainerInfo(contract.getTrainerId());
+            if (contractList != null && !contractList.isEmpty()) {
+                PtContractDTO first = contractList.getFirst();
+             // 트레이너 정보
+                TrainerDTO trainer = manager.getTrainerInfo(first.getTrainerId());
+                request.setAttribute("trainer", trainer);
+                if ("ACTIVE".equals(first.getStatus())) {
+                    PtContractDTO nextContract = first;
+                    LocalDateTime nextClassDate = manager.findNextClassDate(nextContract.getDayOfTheWeek(), nextContract.getTrainingAt());
+                    String nextClassDateFormatted = DateTimeFormatter.ofPattern("MM'월' dd'일' (E) HH:mm", Locale.KOREAN).format(nextClassDate);
+                    
+                    request.setAttribute("nextContract", nextContract);  
+                    request.setAttribute("nextClassDateFormatted", nextClassDateFormatted);
+                }
+            }
             
-            request.setAttribute("contract", contract);
-            request.setAttribute("nextClassDate", nextClassDate);    
-            request.setAttribute("nextClassDateFormatted", nextClassDateFormatted);
-            request.setAttribute("trainer", trainer);
+            request.setAttribute("contractList", contractList);
         } catch (Exception e) {
             request.setAttribute("exception", e);
         }
