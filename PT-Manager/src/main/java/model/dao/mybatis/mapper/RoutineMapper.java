@@ -49,6 +49,6 @@ public interface RoutineMapper {
     /*routineItemId or routineId*/
     int deleteRoutineItem(Map<String, Object> param); 
     int deleteRoutinePlanByItemId(int routineItemId); 
-    /*routineId or routineId & ptContractId*/
-    int deleteRoutineItemPlansByRoutineId(Map<String, Object> param);
+    /*routineId or routineId & ptContractId or ptContractId*/
+    int deleteRoutineItemPlans(Map<String, Object> param);
 }

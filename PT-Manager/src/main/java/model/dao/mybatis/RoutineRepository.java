@@ -168,7 +168,7 @@ public class RoutineRepository {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         RoutineMapper mapper = sqlSession.getMapper(RoutineMapper.class);
         try {
-            mapper.deleteRoutineItemPlansByRoutineId(Map.of("routineId", routineId));
+            mapper.deleteRoutineItemPlans(Map.of("routineId", routineId));
             mapper.deleteRoutineItem(Map.of("routineId", routineId));
             
             int deleted = mapper.deleteRoutine(routineId, creatorId);
@@ -205,14 +205,14 @@ public class RoutineRepository {
         } finally {sqlSession.close();}
     }
     
-    // routineId + ptContractId 배정 삭제
-    public int deleteRoutinePlan(int routineId, int ptContractId) {
+    // routineId + ptContractId / ptContractId 배정 삭제
+    public int deleteRoutinePlans(Map<String, Object> param) {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         RoutineMapper mapper = sqlSession.getMapper(RoutineMapper.class);
         try {
-            int deleted = mapper.deleteRoutineItemPlansByRoutineId(Map.of("routineId", routineId, "ptContractId", ptContractId));
+            int deleted = mapper.deleteRoutineItemPlans(param);
             
-            if (deleted != 1) {
+            if (deleted == 0) {
                 sqlSession.rollback();
                 return 0;
             }

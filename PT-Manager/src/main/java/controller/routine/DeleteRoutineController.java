@@ -5,6 +5,7 @@ import controller.utils.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import model.dto.RoutineDTO;
 import model.service.RoutineManager;
 
 /* 운동 기록 삭제 */
@@ -19,17 +20,26 @@ public class DeleteRoutineController implements Controller {
 		if (request.getMethod().equals("GET")) {	// GET이면 삭제 안함
 			return "redirect:/routine/list";
 		}
-		
+
+        String detailUrl = "redirect:/routine/list";
 		// POST
 		try {
             RoutineManager manager = RoutineManager.getInstance();
 	        String userId = UserSessionUtils.getLoginUserId(session);
 			int routineId = Integer.parseInt(request.getParameter("routineId"));
 			
+			RoutineDTO routine = manager.findRoutine(routineId);
+			// 권한 확인
+	        if (userId == null || !userId.equals(routine.getCreatorId())) {
+	            session.setAttribute("routineDeleteError", "이 루틴을 삭제할 권한이 없습니다.");
+	            detailUrl = "redirect:/routine/view?routineId=" + routineId;
+	            return detailUrl;
+	        }
+	        
 			/* 루틴 + item + plan 삭제*/
 			manager.deleteRoutine(routineId, userId);
-		} catch (Exception e) { // 권한이 없음
+		} catch (Exception e) {
 		}
-        return "redirect:/routine/list";
+        return detailUrl;
 	}
 }

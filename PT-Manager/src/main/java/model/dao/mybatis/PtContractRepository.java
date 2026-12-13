@@ -83,4 +83,20 @@ public class PtContractRepository {
             throw e;
         } finally {sqlSession.close();}
     }
+    public int deleteContract(int ptContractId) {
+        SqlSession sqlSession = sqlSessionFactory.openSession();
+        
+        try {
+            int result = sqlSession.getMapper(PtContractMapper.class)
+                    .deleteContract(ptContractId);
+            if (result > 0) {
+                sqlSession.commit();}
+            else {sqlSession.rollback();}
+            
+            return result;
+        }  catch(Exception e) {
+            sqlSession.rollback();
+            throw e;
+        } finally {sqlSession.close();}
+    }
 }

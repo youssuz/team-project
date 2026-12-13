@@ -22,4 +22,5 @@ public interface PtContractMapper {
 	public TrainerDTO selectTrainerById(String trainerId);
     
     int createContract(PtContractDTO contract);
+    int deleteContract(int ptContractId);
 }

@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 import model.dao.mybatis.PtContractRepository;
+import model.dao.mybatis.RoutineRepository;
 import model.dto.PtContractDTO;
 import model.dto.TrainerDTO;
 import model.service.exception.PtContractNotFoundException;
@@ -17,10 +18,12 @@ import model.service.exception.PtContractNotFoundException;
 public class PtContractManager {
     private static PtContractManager contractMan = new PtContractManager();
     private PtContractRepository contractRepo;
+    private RoutineRepository routineRepo;
     
     public PtContractManager() {
             try {
                 contractRepo = new PtContractRepository();
+                routineRepo = new RoutineRepository();
         } catch (Exception e) {
             e.printStackTrace();
         }   
@@ -29,9 +32,18 @@ public class PtContractManager {
     public static PtContractManager getInstance() {
         return contractMan;
     }
-
+    // 생성
     public int create(PtContractDTO contract) throws SQLException {
         return contractRepo.createContract(contract);
+    }
+    // 삭제; plan 삭제
+    public int delete(int ptContractId) throws SQLException {
+        routineRepo.deleteRoutinePlans(Map.of("ptContractId", ptContractId));
+        int deleted = contractRepo.deleteContract(ptContractId);
+        if (deleted == 0) {
+            throw new IllegalStateException("PT 계약 삭제 실패");
+        }
+        return deleted;
     }
     
     // 계약 하나

@@ -25,9 +25,7 @@ public class ListPtContractController implements Controller {
         
         List<PtContractDTO> contractList = manager.findContractList(userId, null); // trainer로 조회
         
-        request.setAttribute("contractList", contractList);
-////            request.setAttribute("curUserId", 
-////                    UserSessionUtils.getLoginUserId(request.getSession()));     
+        request.setAttribute("contractList", contractList); 
 
         return "/ptContract/ptContractList.jsp";        
     }
