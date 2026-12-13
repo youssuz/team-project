@@ -73,6 +73,7 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
         mappings.put("/routine/list", new ListRoutineController());
         mappings.put("/routine/view", new ViewRoutineController());
         mappings.put("/routine/create", new CreateRoutineController()); // GET: 폼, POST: 등록
+        mappings.put("/routine/update", new UpdateRoutineController()); // GET: 폼, POST: 수정
         mappings.put("/routine/delete", new DeleteRoutineController());
         mappings.put("/routine/plan/create", new CreateRoutinePlanController()); // GET: 폼, POST: 등록
         mappings.put("/routine/plan/delete", new DeleteRoutinePlanController());

@@ -23,12 +23,12 @@ import model.service.RoutineManager;
 
 public class CreateRoutineController implements Controller {
     private static final Logger log = LoggerFactory.getLogger(CreateRoutineController.class);
-    private String loadPlanForm(HttpServletRequest request, String userId) throws Exception {
+    private String loadForm(HttpServletRequest request, String userId) throws Exception {
         RoutineManager routineMan = RoutineManager.getInstance();
         List<ExerciseCandidateDTO> exerciseList = routineMan.getAllExcerises();
 
         LocalDate now = LocalDate.now();
-        request.setAttribute("createDate", now);
+        request.setAttribute("createdDate", now);
         request.setAttribute("exerciseList", exerciseList);
         return "/routine/routineForm.jsp";
     }
@@ -44,17 +44,15 @@ public class CreateRoutineController implements Controller {
         request.setAttribute("curUserId", userId);
 
         if (request.getMethod().equals("GET")) {    // GET request
-            return loadPlanForm(request, userId);
+            return loadForm(request, userId);
         }
         
         // POST request
         try {
            String routineName = request.getParameter("routineName");
-           String createDateStr = request.getParameter("createDate");
+           LocalDate createdDate = LocalDate.parse(request.getParameter("createdDate"));
            String note = request.getParameter("note");
            String[] exerciseListStr = request.getParameterValues("exerciseId");
-           
-           LocalDate createDate = LocalDate.parse(createDateStr);
            
            List<Integer> exerciseList = new ArrayList<>();
 
@@ -65,14 +63,14 @@ public class CreateRoutineController implements Controller {
                    }
                }
            }
-           RoutineDTO routine = new RoutineDTO(routineName, createDate, note, userId);
+           RoutineDTO routine = new RoutineDTO(routineName, createdDate, note, userId);
            routineMan.createRoutine(routine, exerciseList);
            
            log.debug("Create routine: {}", routine);
            return "redirect:/routine/list";
         } catch (Exception e) {
             request.setAttribute("exception", e);
-            return loadPlanForm(request, userId);
+            return loadForm(request, userId);
         }
     }
 }

@@ -32,6 +32,8 @@ public interface RoutineMapper {
     
     List<ExerciseCandidateDTO> getAllExcerises();
     
+    int countItemReferences(int routineItemId);
+    
     // 생성
     int createRoutine(RoutineDTO routine);
     int createRoutineItem(
@@ -41,6 +43,11 @@ public interface RoutineMapper {
     int createRoutineItemPlan(
             @Param("ptContractId") int ptContractId, 
             @Param("plan") RoutinePlanDTO plan);
+    // 수정
+    int updateRoutine(RoutineDTO routine);
+    int updateRoutineItemSequence(
+            @Param("sequence") int sequence,
+            @Param("routineItemId") int routineItemId);
     
     // 삭제
     int deleteRoutine(

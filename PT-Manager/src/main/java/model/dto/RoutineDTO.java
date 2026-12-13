@@ -37,6 +37,14 @@ public class RoutineDTO {
         this.creatorId = creatorId;
     }
 
+    public RoutineDTO(int routineId, String routineName, String note, String creatorId) {
+        super();
+        this.routineId = routineId;
+        this.routineName = routineName;
+        this.note = note;
+        this.creatorId = creatorId;
+    }
+
     public int getRoutineId() {
 		return routineId;
 	}

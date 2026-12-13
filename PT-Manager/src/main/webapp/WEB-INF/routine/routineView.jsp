@@ -106,7 +106,7 @@
 							           class="btn btn-outline-secondary">수정</a>
 							           
 					           		<form method="post" action="<c:url value='/routine/delete' />" class="d-inline-block"
-										onsubmit="return confirm('이 루틴을 삭제할까요?');">
+										onsubmit="return confirm('${routine.routineName} 루틴을 삭제할까요?');">
 										<input type="hidden" name="routineId" value="${routine.routineId}">
 										<button type="submit" class="btn btn-outline-danger">삭제</button>
 									</form>
