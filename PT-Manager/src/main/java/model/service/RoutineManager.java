@@ -43,7 +43,11 @@ public class RoutineManager {
         return routineRepo.createRoutinePlan(ptContractId, planList);
     }
     
-//    public int update(Routine routine) throws SQLException, UserNotFoundException
+    // 수정
+    public int updateRoutine(RoutineDTO updateRoutine, List<RoutineItemDTO> updateItemList, List<Integer> deleteItemIds) throws SQLException {
+        return routineRepo.updateRoutine(updateRoutine, updateItemList, deleteItemIds);
+    }
+    
     
     // 삭제
     public int deleteRoutine(int routineId, String userId) throws SQLException {

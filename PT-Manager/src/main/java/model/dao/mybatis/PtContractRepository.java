@@ -10,6 +10,7 @@ import org.apache.ibatis.session.*;
 
 import model.dao.mybatis.mapper.AccountMapper;
 import model.dao.mybatis.mapper.PtContractMapper;
+import model.dao.mybatis.mapper.RoutineMapper;
 import model.dto.PtContractDTO;
 import model.dto.TrainerDTO;
 
@@ -66,7 +67,7 @@ public class PtContractRepository {
 		}
 	}
     
-    public int createContract(PtContractDTO contract) {
+    public int create(PtContractDTO contract) {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         
         try {
@@ -83,16 +84,18 @@ public class PtContractRepository {
             throw e;
         } finally {sqlSession.close();}
     }
-    public int deleteContract(int ptContractId) {
+    /* routinePlan과 ptContract 함께 삭제*/
+    public int delete(int ptContractId) {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         
         try {
+            // routinePlan 삭제
+            sqlSession.getMapper(RoutineMapper.class).deleteRoutineItemPlans(Map.of("ptContractId", ptContractId));
             int result = sqlSession.getMapper(PtContractMapper.class)
                     .deleteContract(ptContractId);
             if (result > 0) {
                 sqlSession.commit();}
             else {sqlSession.rollback();}
-            
             return result;
         }  catch(Exception e) {
             sqlSession.rollback();

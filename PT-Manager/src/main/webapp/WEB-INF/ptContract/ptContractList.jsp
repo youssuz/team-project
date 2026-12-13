@@ -101,7 +101,7 @@
 						            <li><hr class="dropdown-divider"></li>
 						            <li>
 						            		<form method="post" action="<c:url value='/ptContract/delete' />"  
-							                  onsubmit="return confirm('정말 해당 계약을 삭제하시겠습니까?');">
+							                  onsubmit="return confirm('${contract.mName}님과의 계약을 삭제하시겠습니까?');">
 							                <input type="hidden" name="ptContractId" value="${contract.ptContractId}">
 							                <button type="submit" class="dropdown-item text-danger">계약 삭제</button>
 							            </form>

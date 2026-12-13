@@ -162,6 +162,44 @@ public class RoutineRepository {
             throw e;
         } finally {sqlSession.close();}
     }
+
+    /* routine 수정*/
+    public int updateRoutine(RoutineDTO routine, List<RoutineItemDTO> itemList, List<Integer> deleteItemIds) {
+        SqlSession sqlSession = sqlSessionFactory.openSession();
+        RoutineMapper mapper = sqlSession.getMapper(RoutineMapper.class);
+        try {
+            // 루틴 기본 정보 update
+            int result = mapper.updateRoutine(routine);
+            if (result <= 0) {
+                sqlSession.rollback();
+                return 0;
+            }
+            // 삭제된 운동 delete
+            for (Integer itemId : deleteItemIds) {
+
+                if (mapper.countItemReferences(itemId) > 0) {
+                    throw new IllegalStateException("운동 계획이나 수행 기록이 있는 운동은 삭제할 수 없습니다.");
+                }
+                mapper.deleteRoutineItem(Map.of("routineItemId", itemId));
+            }
+            
+            int sequence = 1;
+            for (RoutineItemDTO item : itemList) {
+                if (item.getRoutineItemId() == null) { // 신규 운동 insert
+                    mapper.createRoutineItem(sequence++, routine.getRoutineId(), item.getExerciseId());
+
+                } else { // 기존 운동 sequence update
+                    mapper.updateRoutineItemSequence(sequence++, item.getRoutineItemId());
+                }
+            }
+
+            sqlSession.commit();
+            return result;
+        } catch(Exception e) {
+            sqlSession.rollback();
+            throw e;
+        } finally {sqlSession.close();}
+    }
     
     /*plan - item - routine 삭제*/
     public int deleteRoutine(int routineId, String creatorId) {

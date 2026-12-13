@@ -51,7 +51,7 @@
 				                
 				                	<div class="mb-3">
 		                            <label for="createDate" class="form-label">생성 날짜</label>
-		                            <input type="date" id="createDate" name="createDate" value="<c:out value='${createDate}' />" class="form-control" required>
+		                            <input type="date" id="createdDate" name="createdDate" value="<c:out value='${createdDate}' />" class="form-control" required>
 		                        </div>
 		                        
 				                <div>
@@ -98,11 +98,11 @@
 												            </c:forEach>
 												        </ul>
 												    </div>
-													    <button type="button" class="btn btn-outline-secondary"
-													            data-move="-1" onclick="moveExercise(this, -1)" aria-label="운동 위로 이동">↑</button>
-													    <button type="button" class="btn btn-outline-secondary"
-													            data-move="1" onclick="moveExercise(this, 1)" aria-label="운동 아래로 이동">↓</button>
-													    <button type="button" class="btn btn-outline-danger"
+												    <button type="button" class="btn btn-outline-secondary"
+												            data-move="-1" onclick="moveExercise(this, -1)" aria-label="운동 위로 이동">↑</button>
+												    <button type="button" class="btn btn-outline-secondary"
+												            data-move="1" onclick="moveExercise(this, 1)" aria-label="운동 아래로 이동">↓</button>
+												    <button type="button" class="btn btn-outline-danger"
 													            data-remove onclick="removeExercise(this)" aria-label="운동 삭제">×</button>
 												</div>
 					                        </c:forEach>

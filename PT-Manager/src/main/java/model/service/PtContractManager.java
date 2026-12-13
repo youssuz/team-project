@@ -34,16 +34,11 @@ public class PtContractManager {
     }
     // 생성
     public int create(PtContractDTO contract) throws SQLException {
-        return contractRepo.createContract(contract);
+        return contractRepo.create(contract);
     }
     // 삭제; plan 삭제
     public int delete(int ptContractId) throws SQLException {
-        routineRepo.deleteRoutinePlans(Map.of("ptContractId", ptContractId));
-        int deleted = contractRepo.deleteContract(ptContractId);
-        if (deleted == 0) {
-            throw new IllegalStateException("PT 계약 삭제 실패");
-        }
-        return deleted;
+        return contractRepo.delete(ptContractId);
     }
     
     // 계약 하나

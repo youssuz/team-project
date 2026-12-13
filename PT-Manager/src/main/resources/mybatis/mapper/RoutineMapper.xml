@@ -16,6 +16,7 @@
 
 	<select id="getAllRoutineItems" resultType="RoutineItemDTO">
 		SELECT ri."routineItemId", 
+			e."exerciseId",
 			e."eName", 
 			LISTAGG("bName", ',') WITHIN GROUP(ORDER BY "bName") AS "bNames"
 		FROM "RoutineItem" ri
@@ -23,7 +24,7 @@
 			LEFT JOIN "ExerciseTarget" et ON ri."exerciseId" = et."exerciseId"
 			LEFT JOIN "BodyPart" bp ON et."bodyPartId" = bp."bodyPartId"
 		WHERE ri."routineId" = #{routineId}
-		GROUP BY ri."routineItemId", ri."sequence", e."eName" 
+		GROUP BY ri."routineItemId", ri."sequence", e."eName", e."exerciseId"
 		ORDER BY ri."sequence"
 	</select>
 	
@@ -79,6 +80,12 @@
 		ORDER BY "eName"
 	</select>
 	
+	<select id="countItemReferences" resultType="int">
+		SELECT count(*)
+		FROM "RoutineItemPlan" rip LEFT OUTER JOIN "PerformedSet" p ON ("routineItemId")
+		WHERE rip."routineItemId" = #{routineItemId}
+	</select>
+	
 	<!-- 생성 -->
 	<insert id="createRoutine" parameterType="RoutineDTO">
 		<selectKey keyProperty="routineId" resultType="int" order="BEFORE">
@@ -97,6 +104,19 @@
 		INSERT INTO "RoutineItemPlan" ("personalTrainingId", "routineItemId", "targetWeight", "targetReps", "targetSets")
 		VALUES (#{ptContractId}, #{plan.routineItemId}, #{plan.targetWeight, jdbcType=NUMERIC}, #{plan.targetReps, jdbcType=NUMERIC}, #{plan.targetSets, jdbcType=NUMERIC})
 	</insert>
+	
+	<!-- 수정 -->
+	<update id="updateRoutine" parameterType="RoutineDTO">
+		UPDATE "Routine"
+		SET "routineName" = #{routineName}, "note" = #{note}
+		WHERE "routineId" = #{routineId} AND "creatorId" = #{creatorId}
+	</update>
+	
+	<update id="updateRoutineItemSequence">
+		UPDATE "RoutineItem"
+		SET "sequence" = #{sequence}
+		WHERE "routineItemId" = #{routineItemId}
+	</update>
 	
 	<!-- 삭제 -->
 	<delete id="deleteRoutine" parameterType="map">
