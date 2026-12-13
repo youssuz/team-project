@@ -54,9 +54,9 @@ public class PtContractManager {
         return contractRepo.countPtRelation(trainerId, memberId);
     }
     
-    public TrainerDTO getTrainerInfo(String trainerId) throws SQLException {
-        return contractRepo.getTrainerInfo(trainerId);
-    }
+    public TrainerDTO findTrainer(String trainerId) {
+		return contractRepo.getTrainerById(trainerId);
+	}
     
     public LocalDateTime findNextClassDate(String dayOfTheWeek, LocalDateTime time) {
         DayOfWeek targetDay = getParseDayofWeek(dayOfTheWeek);

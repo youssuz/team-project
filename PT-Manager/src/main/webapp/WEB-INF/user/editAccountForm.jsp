@@ -150,7 +150,7 @@
 		<div class="main">
 			<div class="content">
 				<div class="top">
-					<h2>회원 정보 수정</h2>
+					<h2 class="fw-bold">회원 정보 수정</h2>
 					<p>내 정보를 확인하고 수정할 수 있습니다.</p>
 				</div>
 		

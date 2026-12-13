@@ -16,14 +16,15 @@
 
 	<select id="getAllRoutineItems" resultType="RoutineItemDTO">
 		SELECT ri."routineItemId", 
-		"eName", 
-		LISTAGG("bName", ',') WITHIN GROUP(ORDER BY "bName") AS "bNames"
+			e."eName", 
+			LISTAGG("bName", ',') WITHIN GROUP(ORDER BY "bName") AS "bNames"
 		FROM "RoutineItem" ri
-		JOIN "Exercise" e ON ri."exerciseId" = e."exerciseId" 
-		LEFT JOIN "ExerciseTarget" et ON ri."exerciseId" = et."exerciseId"
-		LEFT JOIN "BodyPart" bp ON et."bodyPartId" = bp."bodyPartId"
-		WHERE "routineId" = #{routineId}
-		GROUP BY ri."routineItemId", "sequence", "eName" ORDER BY "sequence"
+			JOIN "Exercise" e ON ri."exerciseId" = e."exerciseId" 
+			LEFT JOIN "ExerciseTarget" et ON ri."exerciseId" = et."exerciseId"
+			LEFT JOIN "BodyPart" bp ON et."bodyPartId" = bp."bodyPartId"
+		WHERE ri."routineId" = #{routineId}
+		GROUP BY ri."routineItemId", ri."sequence", e."eName" 
+		ORDER BY ri."sequence"
 	</select>
 	
 	<select id="getAllRoutinePlans" resultType="RoutinePlanDTO">

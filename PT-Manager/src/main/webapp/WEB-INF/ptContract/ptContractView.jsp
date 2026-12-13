@@ -6,7 +6,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>담당 회원 상세 | PT 관리 시스템</title>
+    <title>내 트레이너 · PT 현황 | PT 관리 시스템</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
     		*{box-sizing:border-box;margin:0;font-family:'Pretendard',-apple-system,'Noto Sans KR',sans-serif}
@@ -83,33 +83,59 @@
                     </c:forEach>
 	            </div>
 			    <div class="col-lg-5">
-		            <section class="card border-0 rounded-4 shadow-sm">
-			            <c:choose>
-			         		<c:when test="${not empty nextContract}">
-				                <div class="card-body p-4">
-				                    <div>
-					                    <p class="small text-muted mb-3">담당 트레이너</p>
-					                    <h2 class="h4 fw-bold mb-1"><c:out value="${trainer.name}"/></h2>
-				                    		<p class="small text-decoration-none text-secondary"><c:out value="${trainer.phone}" /></p>
-				                    		<p class="small text-decoration-none text-secondary"><c:out value="${trainer.email}" /></p>
-				                    </div>
-				                    <section class="border-top mt-4 pt-3" aria-labelledby="member-records-title">
-					                    <dl class="row mb-0">
-						                    <dt class="col-sm-3 mb-3">경력</dt>
-						                    <dd class="col-sm-9"><c:out value="${trainer.careerYear} 년" default="—" /></dd>
-						                    <dt class="col-sm-3 mb-3">소개</dt>
-						                    <dd class="col-sm-9"><c:out value="${trainer.introduction}" default="—" /></dd>
-					                    </dl>
-				                    </section>
-			                    </div>
-	                    		</c:when>
-	                    		<c:otherwise>
-								<div class="p-4 d-flex align-items-center text-start">
-									<p class="text-muted mb-0">현재 배정된 담당 트레이너가 없습니다.</p>
-								</div>
-					    		</c:otherwise>
-	                    </c:choose>
-		            </section>
+		            <c:choose>
+						<c:when test="${not empty nextContract}">
+					        <section class="card border-0 rounded-4 shadow-sm mb-4">
+					            <div class="card-body p-4">
+					                <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-4">
+					                    <div>
+					                        <span class="badge bg-primary-subtle text-primary mb-2">전담 트레이너</span>
+					                        <h2 class="h4 fw-bold mb-0"><c:out value="${trainer.name}" /> 트레이너</h2>
+					                    </div>
+					                    <div class="text-end">
+					                        <span class="badge bg-dark fs-6 px-3 py-2">경력 ${trainer.careerYear}년</span>
+					                    </div>
+					                </div>
+					
+					                <div class="row g-3 mb-4">
+					                    <div class="col-md-6">
+					                        <div class="p-3 rounded-3 bg-light">
+					                            <div class="small text-muted mb-1">연락처 (전화번호)</div>
+					                            <div class="fw-semibold">
+					                                <c:out value="${not empty trainer.phone ? trainer.phone : '등록된 번호 없음'}" />
+					                            </div>
+					                        </div>
+					                    </div>
+					                    <div class="col-md-6">
+					                        <div class="p-3 rounded-3 bg-light">
+					                            <div class="small text-muted mb-1">이메일</div>
+					                            <div class="fw-semibold">
+					                                <c:out value="${not empty trainer.email ? trainer.email : '등록된 이메일 없음'}" />
+					                            </div>
+					                        </div>
+					                    </div>
+					                </div>
+					
+					                <div>
+					                    <h3 class="h6 fw-bold text-secondary mb-2">트레이너 소개 및 전문 분야</h3>
+					                    <div class="p-3 rounded-3 bg-light">
+					                        <c:choose>
+					                            <c:when test="${not empty trainer.introduction}">
+					                                <c:out value="${trainer.introduction}" /></c:when>
+					                            <c:otherwise><span class="text-muted">아직 작성된 자기소개가 없습니다.</span></c:otherwise>
+					                        </c:choose>
+					                    </div>
+					                </div>
+					            </div>
+					        </section>
+					    </c:when>
+					
+					    <c:otherwise>
+					        <div class="card border-0 rounded-4 shadow-sm p-5 text-center">
+					            <p class="text-muted mb-0">현재 배정된 담당 트레이너 정보를 찾을 수 없습니다.</p>
+					        </div>
+					    </c:otherwise>
+					</c:choose>
 		        </div>
 	        </div>
         </main>

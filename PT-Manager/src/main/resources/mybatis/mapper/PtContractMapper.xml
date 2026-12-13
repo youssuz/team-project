@@ -64,7 +64,7 @@
 		WHERE "trainerId" = #{trainerId} AND "memberId" = #{memberId}
 	</select>
 	
-	<select id="getTrainerInfo" resultType="TrainerDTO">
+	<select id="selectTrainerById" parameterType="string" resultType="TrainerDTO">
 		SELECT t."trainerId",
 				a."name",
 				a."phone",

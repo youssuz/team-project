@@ -27,7 +27,7 @@ public class ViewPtContractController implements Controller {
         String userId = UserSessionUtils.getLoginUserId(session); // PTMEMBER
         request.setAttribute("curUserId", userId);
         PtContractManager manager = PtContractManager.getInstance();
-        
+
         try {
             List<PtContractDTO> contractList = manager.findContractList(null, userId); // memberId로 조회
             
@@ -35,7 +35,7 @@ public class ViewPtContractController implements Controller {
             if (contractList != null && !contractList.isEmpty()) {
                 PtContractDTO first = contractList.getFirst();
              // 트레이너 정보
-                TrainerDTO trainer = manager.getTrainerInfo(first.getTrainerId());
+                TrainerDTO trainer = manager.findTrainer(first.getTrainerId());
                 request.setAttribute("trainer", trainer);
                 if ("ACTIVE".equals(first.getStatus())) {
                     PtContractDTO nextContract = first;
