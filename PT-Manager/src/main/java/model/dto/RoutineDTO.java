@@ -1,21 +1,25 @@
 package model.dto;
 
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.List;
 
 public class RoutineDTO {
 	private int routineId = 0;
 	private String routineName = null;
 	private LocalDate createdDate = null;
+    private String creatorId = null;
 	private String creatorName = null;
     private String note = null;
     
-	private String creatorId = null;
 
+    private String totalBodyPartNames = null;
+    private int itemCount = 0;
     private List<RoutineItemDTO> items;
     private List<RoutinePlanDTO> plans;
     
-	public RoutineDTO() {
+
+    public RoutineDTO() {
 		super();
 		// TODO Auto-generated constructor stub
 	}
@@ -92,6 +96,14 @@ public class RoutineDTO {
         this.creatorId = creatorId;
     }
 
+   public int getItemCount() {
+        return itemCount;
+    }
+
+    public void setItemCount(int itemCount) {
+        this.itemCount = itemCount;
+    }
+
    public List<RoutineItemDTO> getItems() {
         return items;
     }
@@ -107,7 +119,24 @@ public class RoutineDTO {
     public void setPlans(List<RoutinePlanDTO> plans) {
         this.plans = plans;
     }
+    public String getTotalBodyPartNames() {
+        return totalBodyPartNames;
+    }
 
+    public void setTotalBodyPartNames(String totalBodyPartNames) {
+        this.totalBodyPartNames = totalBodyPartNames;
+    }
+
+    public List<String> getTotalBodyPartList() {
+        if (totalBodyPartNames == null || totalBodyPartNames.isBlank()) {
+            return List.of();
+        }
+        return Arrays.stream(totalBodyPartNames.split(","))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .distinct()
+                .toList();
+    }
 	@Override
 	public String toString() {
 		return "RoutineDTO [routineId=" + routineId + ", routineName=" + routineName + ", createdDate=" + createdDate

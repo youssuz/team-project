@@ -81,7 +81,7 @@
 				                                <input type="hidden" name="routineItemId" value="<c:out value='${item.routineItemId}' />">
 				                                <div class="col text-break">
 				                                    <div class="fw-semibold text-nowrap">
-				                                        <c:out value="${item.eName}" />
+				                                        <c:out value="${item.exerciseName}" />
 				                                    </div>
 				                                    <c:if test="${not empty item.bodyPartList}">
 				                                        <div class="small text-body-secondary mt-1 text-nowrap">

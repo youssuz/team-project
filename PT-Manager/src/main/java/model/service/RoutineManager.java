@@ -1,13 +1,12 @@
 package model.service;
 
 import java.sql.SQLException;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import model.dao.mybatis.RoutineRepository;
-import model.dto.ExerciseCandidateDTO;
+import model.dto.ExerciseDTO;
 import model.dto.RoutineDTO;
 import model.dto.RoutineItemDTO;
 import model.dto.RoutinePlanDTO;
@@ -90,19 +89,11 @@ public class RoutineManager {
     // 루틴 아이템 조회
     public List<RoutineItemDTO> findRoutineItems(int routineId) throws SQLException {
         List<RoutineItemDTO>items = routineRepo.getAllRoutineItems(routineId);
-        for (RoutineItemDTO item : items) {
-            if (item.getbNames() != null)
-                item.setBodyPartList(Arrays.asList(item.getbNames().split(",")));
-        }
         return items;
     }
     // 루틴 계획 조회
     public List<RoutinePlanDTO> findRoutinePlans(int routineId, int personalTrainingId) throws SQLException {
         List<RoutinePlanDTO> plans = routineRepo.getAllRoutinePlans(routineId, personalTrainingId);
-        for (RoutinePlanDTO plan : plans) {
-            if (plan.getbNames() != null)
-            	    plan.setBodyPartList(Arrays.asList(plan.getbNames().split(",")));
-        }
         return plans;
     }
     
@@ -127,12 +118,8 @@ public class RoutineManager {
     }
     
     // 모든 운동 조회
-    public List<ExerciseCandidateDTO>getAllExcerises() throws SQLException {
-        List<ExerciseCandidateDTO> exerciseList = routineRepo.getAllExcerises();
-        for (ExerciseCandidateDTO exercise : exerciseList) {
-            if (exercise.getbNames() != null)
-                exercise.setBodyPartList(Arrays.asList(exercise.getbNames().split(",")));
-        }
+    public List<ExerciseDTO>getAllExcerises() throws SQLException {
+        List<ExerciseDTO> exerciseList = routineRepo.getAllExcerises();
         return exerciseList;
     }
 }

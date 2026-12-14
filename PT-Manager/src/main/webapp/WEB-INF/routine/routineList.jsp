@@ -86,16 +86,16 @@
                                         </td>
                                         <td class="text-nowrap">
                                             <c:choose>
-                                                <c:when test="${itemCounts[routine.routineId] ne null}"><c:out value="${itemCounts[routine.routineId]}" />개</c:when>
+                                                <c:when test="${itemCount ne 0}"><c:out value="${routine.itemCount}" />개</c:when>
                                                 <c:otherwise><span class="text-muted">—</span></c:otherwise>
                                             </c:choose>
                                         </td>
                                         <td>
                                             <div class="d-flex flex-wrap gap-1">
-                                                <c:forEach var="part" items="${bodyPartsByRoutine[routine.routineId]}">
+                                                <c:forEach var="part" items="${routine.totalBodyPartList}">
                                                     <span class="badge bg-primary-subtle text-primary-emphasis fw-normal"><c:out value="${part}" /></span>
                                                 </c:forEach>
-                                                <c:if test="${empty bodyPartsByRoutine[routine.routineId]}"><span class="text-muted">—</span></c:if>
+                                                <c:if test="${empty routine.totalBodyPartList}"><span class="text-muted">—</span></c:if>
                                             </div>
                                         </td>
                                         <td><c:out value="${routine.creatorName}" default="—" /></td>

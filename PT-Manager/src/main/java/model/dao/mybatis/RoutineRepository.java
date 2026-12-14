@@ -11,7 +11,7 @@ import org.apache.ibatis.session.SqlSessionFactory;
 import org.apache.ibatis.session.SqlSessionFactoryBuilder;
 
 import model.dao.mybatis.mapper.RoutineMapper;
-import model.dto.ExerciseCandidateDTO;
+import model.dto.ExerciseDTO;
 import model.dto.RoutineDTO;
 import model.dto.RoutineItemDTO;
 import model.dto.RoutinePlanDTO;
@@ -97,7 +97,7 @@ public class RoutineRepository {
     }
     
     /*모든 운동 리스트 반환*/
-    public List<ExerciseCandidateDTO> getAllExcerises(){
+    public List<ExerciseDTO> getAllExcerises(){
        SqlSession sqlSession = sqlSessionFactory.openSession();
         
         try {

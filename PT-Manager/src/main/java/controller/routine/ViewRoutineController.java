@@ -41,7 +41,7 @@ public class ViewRoutineController implements Controller {
             
             List<Map<String, Object>> memberList = Collections.emptyList();
             Map<Integer, RoutinePlanDTO> planMap = new HashMap<>();
-            if ("PTMEMBER".equals(role)) {
+            if ("PTMEMBER".equals(role) && !userId.equals(routine.getCreatorId())) {
                 Integer ptContractId = routineMan.findRoutineMemberContractId(routineId, userId);
                 if (ptContractId != null) {
                     planMap = routineMan.findRoutinePlanMap(routineId, ptContractId);

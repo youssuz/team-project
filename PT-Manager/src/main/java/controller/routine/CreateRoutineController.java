@@ -12,7 +12,7 @@ import controller.utils.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import model.dto.ExerciseCandidateDTO;
+import model.dto.ExerciseDTO;
 import model.dto.RoutineDTO;
 import model.service.RoutineManager;
 
@@ -20,7 +20,7 @@ public class CreateRoutineController implements Controller {
     private static final Logger log = LoggerFactory.getLogger(CreateRoutineController.class);
     private String loadForm(HttpServletRequest request, String userId) throws Exception {
         RoutineManager routineMan = RoutineManager.getInstance();
-        List<ExerciseCandidateDTO> exerciseList = routineMan.getAllExcerises();
+        List<ExerciseDTO> exerciseList = routineMan.getAllExcerises();
 
         LocalDate now = LocalDate.now();
         request.setAttribute("createdDate", now);

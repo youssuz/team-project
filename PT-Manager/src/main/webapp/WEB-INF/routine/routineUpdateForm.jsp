@@ -71,7 +71,7 @@
 												<input type="hidden" name="routineItemId" value="${item.routineItemId}">
 											    <input type="hidden" name="exerciseId" data-field="exerciseId" value="${item.exerciseId}">
 							                    <span class="form-control text-truncate">
-									                 <c:out value="${item.eName}" />
+									                 <c:out value="${item.exerciseName}" />
 									             </span>
 											    <button type="button" class="btn btn-outline-secondary"
 											            data-move="-1" onclick="moveExercise(this, -1)" aria-label="운동 위로 이동">↑</button>
@@ -103,7 +103,7 @@
 											                    			onclick="selectExercise(this)"
 											                            data-exercise-id="<c:out value='${exercise.exerciseId}' />">
 											                        <span class="d-block">
-											                            <span class="exercise-option-name fw-semibold"><c:out value="${exercise.EName}" /></span>
+											                            <span class="exercise-option-name fw-semibold"><c:out value="${exercise.exerciseName}" /></span>
 											                            <c:if test="${not empty exercise.bodyPartList}">
 											                                <span class="badge text-bg-light"><c:out value="${exercise.bodyPartList}" /></span>
 											                            </c:if>

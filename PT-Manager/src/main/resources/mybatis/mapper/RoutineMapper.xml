@@ -17,8 +17,8 @@
 	<select id="getAllRoutineItems" resultType="RoutineItemDTO">
 		SELECT ri."routineItemId", 
 			e."exerciseId",
-			e."eName", 
-			LISTAGG("bName", ',') WITHIN GROUP(ORDER BY "bName") AS "bNames"
+			e."eName" AS "exerciseName", 
+			LISTAGG("bName", ',') WITHIN GROUP(ORDER BY "bName") AS "bodyPartNames"
 		FROM "RoutineItem" ri
 			JOIN "Exercise" e ON ri."exerciseId" = e."exerciseId" 
 			LEFT JOIN "ExerciseTarget" et ON ri."exerciseId" = et."exerciseId"
@@ -30,35 +30,41 @@
 	
 	<select id="getAllRoutinePlans" resultType="RoutinePlanDTO">
 		SELECT ri."routineItemId", 
-		"eName", 
-		LISTAGG("bName", ',') WITHIN GROUP(ORDER BY "bName") AS "bNames" , 
+		"eName" AS "exerciseName", 
+		LISTAGG("bName", ',') WITHIN GROUP(ORDER BY "bName") AS "bodyPartName" , 
 		rip."targetWeight", rip."targetReps", rip."targetSets" 
 		FROM "RoutineItem" ri JOIN "Exercise" e ON ri."exerciseId" = e."exerciseId" 
 		JOIN "RoutineItemPlan" rip ON ri."routineItemId" = rip."routineItemId" 
 		LEFT JOIN "ExerciseTarget" et ON ri."exerciseId" = et."exerciseId" 
 		LEFT JOIN "BodyPart" bp ON et."bodyPartId" = bp."bodyPartId" 
 		WHERE "routineId" = #{routineId} AND "personalTrainingId" = #{personalTrainingId}
-		GROUP BY ri."routineItemId", "sequence", "eName", rip."targetWeight", rip."targetReps", rip."targetSets" 
+		GROUP BY ri."routineItemId", "sequence", e."eName", rip."targetWeight", rip."targetReps", rip."targetSets" 
 		ORDER BY ri."sequence" ASC
 	</select>
 	
 	<select id="getAllRoutinesByRole" resultType="RoutineDTO">
-		SELECT DISTINCT "routineId", "routineName", "createdDate", "creatorName", "note", "creatorId"
-		FROM "RoutineDetail"
+		SELECT DISTINCT r."routineId", r."routineName", r."createdDate", r."creatorName", r."note", r."creatorId",
+			COUNT(DISTINCT ri."routineItemId") AS "itemCount",
+			LISTAGG(bp."bName", ',') WITHIN GROUP(ORDER BY bp."bName") AS "totalBodyPartNames"
+		FROM "RoutineDetail" r LEFT JOIN "RoutineItem" ri ON r."routineId" = ri."routineId"
+			LEFT JOIN "ExerciseTarget" et ON ri."exerciseId" = et."exerciseId"
+			LEFT JOIN "BodyPart" bp ON et."bodyPartId" = bp."bodyPartId"
 		<where>
 			<choose>
 				<when test="role == 'PTMEMBER'">
-					AND "memberId" = #{userId}</when>
+					AND r."memberId" = #{userId}
+					OR r."creatorId" = #{userId}</when>
 				<when test="role == 'TRAINER' or role == 'MEMBER'">
-					AND "creatorId" = #{userId}</when>
+					AND r."creatorId" = #{userId}</when>
 				<otherwise>
 					AND 1 = 0
 				</otherwise>
 			</choose>
 			<if test="keyword != null and keyword != ''">
-			    AND LOWER("routineName") LIKE '%' || LOWER(#{keyword}) || '%'
+			    AND LOWER(r."routineName") LIKE '%' || LOWER(#{keyword}) || '%'
 			</if>
 		</where>
+		GROUP BY r."routineId", r."routineName", r."createdDate", r."creatorName", r."note", r."creatorId"
 		ORDER BY "routineName"
 	</select>
 	
@@ -74,13 +80,14 @@
 		WHERE "routineId" = #{routineId} AND "memberId" = #{memberId}
 	</select>
 	
-	<select id="getAllExcerises" resultType="ExerciseCandidateDTO">
-		SELECT e."exerciseId", e."eName", e."description", LISTAGG(bp."bName", ',') WITHIN GROUP(ORDER BY "bName") AS "bNames"
+	<select id="getAllExcerises" resultType="ExerciseDTO">
+		SELECT e."exerciseId", e."eName" AS "exerciseName",
+			 e."description", LISTAGG(bp."bName", ',') WITHIN GROUP(ORDER BY "bName") AS "bodyPartNames"
 		FROM "Exercise" e 
 		LEFT JOIN "ExerciseTarget" et ON e."exerciseId" = et."exerciseId"
 		LEFT JOIN "BodyPart" bp ON et."bodyPartId" = bp."bodyPartId"
 		GROUP BY e."exerciseId", e."eName", e."description"
-		ORDER BY "eName"
+		ORDER BY e."eName"
 	</select>
 	
 	<select id="countItemReferences" resultType="int">

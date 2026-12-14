@@ -1,14 +1,14 @@
 package model.dto;
 
+import java.util.Arrays;
 import java.util.List;
 
 public class RoutineItemDTO {
     private Integer routineItemId = null;
     private int exerciseId = 0;
     private int sequence = 0;
-    private String eName = null;  
-    private String bNames = null;
-    private List<String> bodyPartList;
+    private String exerciseName = null;  
+    private String bodyPartNames = null;
     
     public RoutineItemDTO() {
         super();
@@ -16,18 +16,13 @@ public class RoutineItemDTO {
     }
     public RoutineItemDTO(String eName) {
         super();
-        this.eName = eName;
-    }
-    public RoutineItemDTO(String eName, List<String> bodyPartList) {
-        super();
-        this.eName = eName;
-        this.bodyPartList = bodyPartList;
+        this.exerciseName = eName;
     }
     public RoutineItemDTO(int routineItemId, String eName, String bNames) {
         super();
         this.routineItemId = routineItemId;
-        this.eName = eName;
-        this.bNames = bNames;
+        this.exerciseName = eName;
+        this.bodyPartNames = bNames;
     }
     public Integer getRoutineItemId() {
         return routineItemId;
@@ -48,26 +43,30 @@ public class RoutineItemDTO {
     public void setSequence(int sequence) {
         this.sequence = sequence;
     }
-    public String geteName() {
-        return eName;
+    public String getExerciseName() {
+        return exerciseName;
     }
-    public void seteName(String eName) {
-        this.eName = eName;
+    public void setExerciseName(String eName) {
+        this.exerciseName = eName;
     }
-    public String getbNames() {
-        return bNames;
+    public String getBodyPartNames() {
+        return bodyPartNames;
     }
-    public void setbNames(String bNames) {
-        this.bNames = bNames;
+    public void setBodyPartNames(String bodyPartNames) {
+        this.bodyPartNames = bodyPartNames;
     }
     public List<String> getBodyPartList() {
-        return bodyPartList;
-    }
-    public void setBodyPartList(List<String> bodyPartList) {
-        this.bodyPartList = bodyPartList;
+        if (bodyPartNames == null || bodyPartNames.isBlank()) {
+            return List.of();
+        }
+        return Arrays.stream(bodyPartNames.split(","))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .distinct()
+                .toList();
     }
     @Override
     public String toString() {
-        return "RoutineItemDTO [eName=" + eName + ", bNames=" + bodyPartList + "]";
+        return "RoutineItemDTO [eName=" + exerciseName + ", bNames=" + bodyPartNames + "]";
     }
 }

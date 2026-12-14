@@ -13,10 +13,8 @@ import controller.utils.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import model.dto.AccountDTO;
 import model.dto.PtContractDTO;
 import model.service.PtContractManager;
-import model.service.UserManager;
 
 public class UpdatePtContractController implements Controller {
     private static final Logger log = LoggerFactory.getLogger(UpdatePtContractController.class);

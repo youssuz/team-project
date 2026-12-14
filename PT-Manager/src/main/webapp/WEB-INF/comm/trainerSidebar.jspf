@@ -20,12 +20,13 @@
 		<li><a href="<c:url value='/main/trainerMain' />" 
 			   class="nav-link ${fn:startsWith(uri, '/main/') ? 'active' : 'text-white'}">홈 (대시보드)</a></li>
         <li><a href="<c:url value='/ptContract/list'/>" 
-        		   class="nav-link ${fn:startsWith(uri, '/ptContract/') ? 'active' : 'text-white'}">담당 회원 관리</a></li>
-        <li><a href="#" class="nav-link text-white">오늘의 PT 일정</a></li>
+        		   class="nav-link ${fn:startsWith(uri, '/ptContract/') or 
+        		   		fn:startsWith(uri, '/bodyRecord/') or fn:startsWith(uri, '/exerciseRecord/') or
+        		   		fn:startsWith(uri, '/dietRecord/') ? 'active' : 'text-white'}">담당 회원 관리</a></li>
         <li><a href="<c:url value='/routine/list'/>" 
         		   class="nav-link ${fn:startsWith(uri, '/routine/') ? 'active' : 'text-white'}">루틴 관리</a></li>
-        <li><a href="#" class="nav-link text-white">루틴 템플릿</a></li>
-        <li><a href="#" class="nav-link text-white">운동 종목 조회</a></li>
+        <li><a href="<c:url value='/exercise/list'/>" 
+        			class="nav-link ${fn:startsWith(uri, '/exercise/') ? 'active' : 'text-white'}">운동 종목 조회</a></li>
     </ul>
     <div class="dropdown mt-auto">
         <a href="#" class="text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown">

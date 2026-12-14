@@ -2,6 +2,7 @@ package model.dto;
 
 import java.sql.Date;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /*
@@ -65,11 +66,7 @@ public class ExerciseCandidateDTO {
 	
 	// Exercise domain과 통합
 	private String bNames = null; // LISTAGG ,로 구분한 bodyPart 이름들
-	private List<String> bodyPartList = null;
 	private String description = null;
-	
-	public ExerciseCandidateDTO() {
-	}
 
 	public ExerciseCandidateDTO(int exerciseId, String eName, int bodyPartId, String bName, Date lastDate) {
 		this.exerciseId = exerciseId;
@@ -92,7 +89,7 @@ public class ExerciseCandidateDTO {
 		this.exerciseId = exerciseId;
 	}
 
-	public String getEName() { // EL ${exercise.eName} 으로 불러오지 못함
+	public String getEName() {
 		return eName;
 	}
 
@@ -141,10 +138,7 @@ public class ExerciseCandidateDTO {
         this.bNames = bNames;
     }
     public List<String> getBodyPartList() {
-        return bodyPartList;
-    }
-    public void setBodyPartList(List<String> bodyPartList) {
-        this.bodyPartList = bodyPartList;
+        return Arrays.asList(bNames.split(","));
     }
 
 	@Override

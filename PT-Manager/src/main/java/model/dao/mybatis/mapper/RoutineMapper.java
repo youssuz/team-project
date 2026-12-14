@@ -5,7 +5,7 @@ import java.util.Map;
 
 import org.apache.ibatis.annotations.Param;
 
-import model.dto.ExerciseCandidateDTO;
+import model.dto.ExerciseDTO;
 import model.dto.RoutineDTO;
 import model.dto.RoutineItemDTO;
 import model.dto.RoutinePlanDTO;
@@ -31,7 +31,7 @@ public interface RoutineMapper {
             @Param("routineId") int routineId,
             @Param("memberId") String memberId);
     
-    List<ExerciseCandidateDTO> getAllExcerises();
+    List<ExerciseDTO> getAllExcerises();
     
     int countItemReferences(int routineItemId);
     

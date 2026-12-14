@@ -86,7 +86,7 @@
 												                    			onclick="selectExercise(this)"
 												                            data-exercise-id="<c:out value='${exercise.exerciseId}' />">
 												                        <span class="d-block">
-												                            <span class="exercise-option-name fw-semibold"><c:out value="${exercise.EName}" /></span>
+												                            <span class="exercise-option-name fw-semibold"><c:out value="${exercise.exerciseName}" /></span>
 												                            <c:if test="${not empty exercise.bodyPartList}">
 												                                <span class="badge text-bg-light"><c:out value="${exercise.bodyPartList}" /></span>
 												                            </c:if>
