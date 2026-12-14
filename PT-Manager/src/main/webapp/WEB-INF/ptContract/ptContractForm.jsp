@@ -84,6 +84,9 @@
             </header>
             
 			<form name="contractForm" method="POST" action="<c:url value='/ptContract/create' />">
+         		<c:if test="${not empty exception}">
+            			<div class="alert alert-danger" role="alert"><c:out value="${exception.message}" /></div>
+         		</c:if>
          		<section class="card border-0 rounded-4 shadow-sm mb-3">
 	                <div class="card-body p-4">
 	                    <div class="row g-3">
@@ -104,7 +107,7 @@
 							  				<span><c:out value="${foundMember.phone}"/></span>
 							  				<button type="button" name="memberSelelctBtn" class="btn btn-sm btn-outline-primary ms-2" aria-pressed="false" onclick="selectMember(this)">선택</button>
 							    			</c:when>
-							    			<c:when test="${not empty exception}"><c:out value='${exception.message}'/></c:when>
+							    			<c:when test="${not empty memberException}"><c:out value='${memberException.message}'/></c:when>
 							    			<c:otherwise>회원 ID를 입력하고 검색하세요.</c:otherwise>
 						    			</c:choose>
 							    </div>
@@ -125,14 +128,28 @@
 							    <input type="date" id="endDate" name="endDate" value="<c:out value='${form.endDate}' />" class="form-control" required>
 							</div>
 	                        <fieldset class="col-12">
-	                            <legend class="fs-6">PT 요일 *</legend>
-	                            <div class="form-check form-check-inline"><input type="radio" id="day0" name="dayOfTheWeek" value="MON" class="form-check-input" ><label for="day0" class="form-check-label">월</label></div>
-	                            <div class="form-check form-check-inline"><input type="radio" id="day1" name="dayOfTheWeek" value="TUE" class="form-check-input" ><label for="day1" class="form-check-label">화</label></div>
-	                            <div class="form-check form-check-inline"><input type="radio" id="day2" name="dayOfTheWeek" value="WED" class="form-check-input" ><label for="day2" class="form-check-label">수</label></div>
-	                            <div class="form-check form-check-inline"><input type="radio" id="day3" name="dayOfTheWeek" value="THU" class="form-check-input" ><label for="day3" class="form-check-label">목</label></div>
-	                            <div class="form-check form-check-inline"><input type="radio" id="day4" name="dayOfTheWeek" value="FRI" class="form-check-input" ><label for="day4" class="form-check-label">금</label></div>
-	                            <div class="form-check form-check-inline"><input type="radio" id="day5" name="dayOfTheWeek" value="SAT" class="form-check-input" ><label for="day5" class="form-check-label">토</label></div>
-	                            <div class="form-check form-check-inline"><input type="radio" id="day6" name="dayOfTheWeek" value="SUN" class="form-check-input" ><label for="day6" class="form-check-label">일</label></div>
+             	               	<legend class="fs-6">PT 요일 *</legend>
+	                            <div class="form-check form-check-inline">
+	                            		<input type="radio" id="day0" name="dayOfTheWeek" value="MON" class="form-check-input" >
+	                            		<label for="day0" class="form-check-label">월</label></div>
+	                            <div class="form-check form-check-inline">
+	                            		<input type="radio" id="day1" name="dayOfTheWeek" value="TUE" class="form-check-input" >
+	                            		<label for="day1" class="form-check-label">화</label></div>
+	                            <div class="form-check form-check-inline">
+	                            		<input type="radio" id="day2" name="dayOfTheWeek" value="WED" class="form-check-input" >
+	                            		<label for="day2" class="form-check-label">수</label></div>
+	                            <div class="form-check form-check-inline">
+	                            		<input type="radio" id="day3" name="dayOfTheWeek" value="THU" class="form-check-input" >
+	                            		<label for="day3" class="form-check-label">목</label></div>
+	                            <div class="form-check form-check-inline">
+	                            		<input type="radio" id="day4" name="dayOfTheWeek" value="FRI" class="form-check-input" >
+	                            		<label for="day4" class="form-check-label">금</label></div>
+	                            <div class="form-check form-check-inline">
+	                            		<input type="radio" id="day5" name="dayOfTheWeek" value="SAT" class="form-check-input" >
+	                            		<label for="day5" class="form-check-label">토</label></div>
+	                            <div class="form-check form-check-inline">
+	                            		<input type="radio" id="day6" name="dayOfTheWeek" value="SUN" class="form-check-input" >
+	                            		<label for="day6" class="form-check-label">일</label></div>
 	                        </fieldset>
 	                        <div class="col-md-6">
 	                            <label for="trainingAt" class="form-label">PT 시간 *</label>

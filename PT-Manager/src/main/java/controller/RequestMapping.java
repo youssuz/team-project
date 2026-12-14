@@ -9,13 +9,9 @@ import org.slf4j.LoggerFactory;
 import controller.bodyRecord.*;
 import controller.dietRecord.*;
 import controller.exerciseRecord.*;
-import controller.ptContract.CreatePtContractController;
-import controller.ptContract.DeletePtContractController;
-import controller.ptContract.ListPtContractController;
-import controller.ptContract.ViewPtContractController;
+import controller.ptContract.*;
 import controller.routine.*;
-import controller.trainer.EditTrainerProfileController;
-import controller.trainer.ViewMyTrainerController;
+import controller.trainer.*;
 import controller.user.*;
 
 public class RequestMapping {
@@ -88,7 +84,7 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
         mappings.put("/ptContract/list", new ListPtContractController());
         mappings.put("/ptContract/view", new ViewPtContractController());
         mappings.put("/ptContract/create", new CreatePtContractController()); // GET: 폼, POST: 등록
-//        mappings.put("/ptContract/update", new UpdatePtContractController());  // GET: 폼, POST: 수정
+        mappings.put("/ptContract/update", new UpdatePtContractController());  // GET: 폼, POST: 수정
         mappings.put("/ptContract/delete", new DeletePtContractController()); // POST
         
         logger.info("Initialized Request Mapping!");

@@ -91,6 +91,21 @@ public class PtContractRepository {
             throw e;
         } finally {sqlSession.close();}
     }
+    
+    public int update(PtContractDTO contract) {
+        SqlSession sqlSession = sqlSessionFactory.openSession();
+        
+        try {
+            int result = sqlSession.getMapper(PtContractMapper.class)
+                    .updateContract(contract);
+            sqlSession.commit();
+            return result;
+        }  catch(Exception e) {
+            sqlSession.rollback();
+            throw e;
+        } finally {sqlSession.close();}
+    }
+    
     /* routinePlan과 ptContract 함께 삭제*/
     public int delete(int ptContractId) {
         SqlSession sqlSession = sqlSessionFactory.openSession();

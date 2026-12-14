@@ -81,9 +81,15 @@
 	</select>
 	
 	<select id="countItemReferences" resultType="int">
-		SELECT count(*)
-		FROM "RoutineItemPlan" rip JOIN "PerformedSet" p ON rip."routineItemId" = p."routineItemId"
-		WHERE rip."routineItemId" = #{routineItemId}
+	    SELECT
+	        (SELECT COUNT(*)
+	         FROM "RoutineItemPlan"
+	         WHERE "routineItemId" = #{routineItemId})
+	        +
+	        (SELECT COUNT(*)
+	         FROM "PerformedSet"
+	         WHERE "routineItemId" = #{routineItemId}) AS cnt
+	    FROM DUAL
 	</select>
 	
 	<!-- 생성 -->

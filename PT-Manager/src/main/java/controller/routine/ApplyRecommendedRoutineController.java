@@ -1,5 +1,6 @@
 package controller.routine;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -7,6 +8,7 @@ import controller.Controller;
 import controller.utils.SessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import model.service.RoutineManager;
 
 /*
  * POST /routine/recommend/save (routineName, note, exerciseId 여러 개)
@@ -46,6 +48,9 @@ public class ApplyRecommendedRoutineController implements Controller {
         req.setAttribute("routineName", req.getParameter("routineName"));
         req.setAttribute("note", req.getParameter("note"));
         req.setAttribute("exerciseIds", exerciseIds);
+        
+        req.setAttribute("exerciseList", RoutineManager.getInstance().getAllExcerises());
+        req.setAttribute("createdDate", LocalDate.now());
         return ROUTINE_CREATE_FORM;
     }
 }

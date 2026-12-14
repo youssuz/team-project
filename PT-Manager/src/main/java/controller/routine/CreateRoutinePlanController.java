@@ -87,8 +87,8 @@ public class CreateRoutinePlanController implements Controller {
                 RoutinePlanDTO plan = new RoutinePlanDTO();
                 plan.setRoutineItemId(Integer.parseInt(routineItemIds[i]));
                 plan.setTargetWeight(weights[i].isBlank() ? 0.0 : Double.parseDouble(weights[i]));
-                plan.setTargetReps(reps[i].isBlank() ? 0 :Integer.parseInt(reps[i]));
-                plan.setTargetSets(sets[i].isBlank() ? 0 :Integer.parseInt(sets[i]));
+                plan.setTargetReps(reps[i].isBlank() ? 1 :Integer.parseInt(reps[i]));
+                plan.setTargetSets(sets[i].isBlank() ? 1 :Integer.parseInt(sets[i]));
                 planList.add(plan);
                 
                 log.debug("Create plan: {}", plan);

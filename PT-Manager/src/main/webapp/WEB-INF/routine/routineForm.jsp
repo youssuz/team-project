@@ -46,7 +46,7 @@
 				                <div class="mb-3">
 				                    <label for="routineName" class="form-label">루틴명</label>
 				                    <input id="routineName" name="routineName" class="form-control"
-				                           value="<c:out value='${form.routineName}' />" required>
+				                           value="<c:out value='${routineName}' />" placeholder="루틴명을 입력하세요." required>
 				                </div>
 				                
 				                	<div class="mb-3">
@@ -56,16 +56,17 @@
 		                        
 				                <div>
 				                    <label for="note" class="form-label">메모</label>
-				                    <textarea id="note" name="note" class="form-control" rows="4" placeholder="루틴 진행 시 참고사항"><c:out value="${form.note}" /></textarea>
+				                    <textarea id="note" name="note" class="form-control" rows="4" 
+				                    		placeholder="루틴 진행 시 참고사항"><c:out value="${note}" /></textarea>
 				                </div>
 							</section>
 				            <section class="col-12 col-lg-6">
 				                <fieldset>
 				                    <legend class="form-label fs-6 fw-normal lh-base float-none">운동 구성</legend>
-					                    <c:set var="itemCount" value="${fn:length(form.items)}" />
+					                    <c:set var="itemCount" value="${fn:length(exerciseIds)}" />
 					                    <div id="exerciseRows">
 					                        <c:forEach var="index" begin="0" end="${itemCount gt 3 ? itemCount - 1 : 2}">
-					                            <c:set var="selectedExerciseId" value="${index lt itemCount ? form.items[index].exerciseId : ''}" />
+					                            <c:set var="selectedExerciseId" value="${index lt itemCount ? exerciseIds[index] : ''}" />
 					                            <div class="exercise-row input-group input-group-sm flex-nowrap mb-2">
 												    <span class="row-number input-group-text">${index + 1}</span>
 													<input type="hidden" name="exerciseId" data-field="exerciseId" value="<c:out value='${selectedExerciseId}' />">
