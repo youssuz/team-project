@@ -5,9 +5,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import controller.Controller;
 import controller.utils.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
@@ -20,7 +17,6 @@ import model.dto.RoutinePlanDTO;
 
 
 public class ViewRoutineController implements Controller {
-    private static final Logger log = LoggerFactory.getLogger(DeleteRoutinePlanController.class);
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {          
         // 로그인 여부 확인
@@ -44,15 +40,11 @@ public class ViewRoutineController implements Controller {
             routine.setItems(items);
             
             List<Map<String, Object>> memberList = Collections.emptyList();
-            List<RoutinePlanDTO> planList = Collections.emptyList();
-            Map<Integer, RoutinePlanDTO> plans = new HashMap<>();
+            Map<Integer, RoutinePlanDTO> planMap = new HashMap<>();
             if ("PTMEMBER".equals(role)) {
                 Integer ptContractId = routineMan.findRoutineMemberContractId(routineId, userId);
                 if (ptContractId != null) {
-                    planList = routineMan.findRoutinePlans(routineId, ptContractId);
-                    for (RoutinePlanDTO plan: planList) {
-                        plans.put(plan.getRoutineItemId(), plan);
-                    }
+                    planMap = routineMan.findRoutinePlanMap(routineId, ptContractId);
                 }
                 
             } else if (role.equals("TRAINER")) {
@@ -61,20 +53,18 @@ public class ViewRoutineController implements Controller {
                 if (selectedContract != null) {
                     int selectedContractId = Integer.parseInt(selectedContract);
                     request.setAttribute("selectedContractId", selectedContractId);
-                    planList = routineMan.findRoutinePlans(routineId, selectedContractId);
-                    for (RoutinePlanDTO plan: planList) {
-                        plans.put(plan.getRoutineItemId(), plan);
-                    }
+                    planMap = routineMan.findRoutinePlanMap(routineId, selectedContractId);
                 }
             }
             
             request.setAttribute("curUserId", userId);
             request.setAttribute("routine", routine);       // 루틴 정보 저장
             request.setAttribute("memberList", memberList);
-            request.setAttribute("plans", plans);
+            request.setAttribute("planMap", planMap);
             
             return "/routine/routineView.jsp";              // 루틴 보기 화면으로 이동
-        } catch (Exception e) {              
+        } catch (Exception e) {                  
+            e.printStackTrace();
             return "redirect:/routine/list";
         }
     }

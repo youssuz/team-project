@@ -99,13 +99,13 @@
 		                                            <div class="col-4">
 		                                                <label for="reps-${row.index}" class="form-label small">반복 (회)</label>
 		                                                <input id="reps-${row.index}" name="targetReps"
-		                                                       class="form-control form-control-sm text-end" type="number" min="1" step="1" placeholder="0"
+		                                                       class="form-control form-control-sm text-end" type="number" min="1" step="1" placeholder="1"
 		                                                       value="<c:out value='${plan.targetReps}' />">
 		                                            </div>
 		                                            <div class="col-4">
 		                                                <label for="sets-${row.index}" class="form-label small">세트</label>
 		                                                <input id="sets-${row.index}" name="targetSets"
-		                                                       class="form-control form-control-sm text-end" type="number" min="1" step="1" placeholder="0"
+		                                                       class="form-control form-control-sm text-end" type="number" min="1" step="1" placeholder="1"
 		                                                       value="<c:out value='${plan.targetSets}' />">
 		                                            </div>
 		                                        </div>

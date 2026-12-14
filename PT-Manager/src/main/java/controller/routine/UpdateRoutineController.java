@@ -1,6 +1,5 @@
 package controller.routine;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -124,8 +123,8 @@ public class UpdateRoutineController implements Controller {
            log.debug("Update routine: {}", updateRoutine);
            return "redirect:/routine/view?routineId=" + routineId;
         } catch (Exception e) {
+            e.printStackTrace();
             log.error("Failed to update routine " + routineId, e);
-            
             request.setAttribute("exception", e);
             return loadUpdateForm(request, userId, items);
         }

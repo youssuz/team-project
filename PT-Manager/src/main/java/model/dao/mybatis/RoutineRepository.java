@@ -163,13 +163,13 @@ public class RoutineRepository {
         } finally {sqlSession.close();}
     }
 
-    /* routine 수정*/
-    public int updateRoutine(RoutineDTO routine, List<RoutineItemDTO> itemList, List<Integer> deleteItemIds) {
+    /* routine 수정 / 수정 루틴, 수정 아이템 리스트, 기존 운동에서 삭제된 아이템 리스트*/
+    public int updateRoutine(RoutineDTO updateRoutine, List<RoutineItemDTO> newItemList, List<Integer> deleteItemIds) {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         RoutineMapper mapper = sqlSession.getMapper(RoutineMapper.class);
         try {
             // 루틴 기본 정보 update
-            int result = mapper.updateRoutine(routine);
+            int result = mapper.updateRoutine(updateRoutine);
             if (result <= 0) {
                 sqlSession.rollback();
                 return 0;
@@ -184,9 +184,9 @@ public class RoutineRepository {
             }
             
             int sequence = 1;
-            for (RoutineItemDTO item : itemList) {
+            for (RoutineItemDTO item : newItemList) {
                 if (item.getRoutineItemId() == null) { // 신규 운동 insert
-                    mapper.createRoutineItem(sequence++, routine.getRoutineId(), item.getExerciseId());
+                    mapper.createRoutineItem(sequence++, updateRoutine.getRoutineId(), item.getExerciseId());
 
                 } else { // 기존 운동 sequence update
                     mapper.updateRoutineItemSequence(sequence++, item.getRoutineItemId());
@@ -199,6 +199,29 @@ public class RoutineRepository {
             sqlSession.rollback();
             throw e;
         } finally {sqlSession.close();}
+    }
+    
+    /* routineItemPlan 수정 */
+    public int updateRoutinePlan(int ptContractId, List<RoutinePlanDTO> newPlanList) {
+        SqlSession sqlSession = sqlSessionFactory.openSession();
+        RoutineMapper mapper = sqlSession.getMapper(RoutineMapper.class);
+        try {
+            int itemCount = 0;
+
+            for (RoutinePlanDTO plan : newPlanList) {
+                int updated = mapper.updateRoutinePlan(ptContractId, plan);
+                if (updated <= 0) {
+                    sqlSession.rollback();
+                    return 0;
+                }
+                itemCount += updated;
+            }
+            sqlSession.commit();
+            return itemCount;
+        } catch(Exception e) {
+            sqlSession.rollback();
+            throw e;
+        } finally {sqlSession.close();}        
     }
     
     /*plan - item - routine 삭제*/

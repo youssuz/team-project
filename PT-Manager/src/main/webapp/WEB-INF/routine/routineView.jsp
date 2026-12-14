@@ -35,7 +35,7 @@
 	            <div>
 	            		<p class="small fw-bold text-primary mb-2">ROUTINE MANAGEMENT</p>
 	                <h1 class="h2 fw-bold mb-2">루틴 상세보기</h1>
-	        			<p class="mb-0 text-muted">공통 루틴의 기본 정보와 운동 구성을 확인합니다.</p>
+	        			<p class="mb-0 text-muted">공통 루틴의 기본 정보와 운동 구성을 확인하세요.</p>
 	            </div>
             </header>
 			
@@ -81,12 +81,12 @@
 		                    </c:if>
 		            		</dl>
 	     				<c:set var="Editable" value="${routine.creatorId eq curUserId}"/>
-    						<div class="d-flex gap-2 border-top pt-3 mt-3 justify-content-end">
-		     				<c:choose>
-		     					<c:when test="${not empty selectedContractId}"> <!-- 배정 -->
+	     				<c:choose>
+	     					<c:when test="${not empty selectedContractId}"> <!-- 배정 -->
+						        <div class="d-flex gap-2 border-top pt-3 mt-3 justify-content-end">
 							        <c:url var="PlanModifyUrl" value="/routine/plan/update">
 			                        		<c:param name="routineId" value="${routine.routineId}" />
-			                        		<c:param name="ptContractId" value="${selectedContractid}" />
+			                        		<c:param name="ptContractId" value="${selectedContractId}" />
 			                        </c:url>
 							        <a href="<c:out value='${PlanModifyUrl}' />"
 							           class="btn btn-outline-secondary">배정 수정</a>
@@ -97,8 +97,10 @@
 										<input type="hidden" name="ptContractId" value="${selectedContractId}">
 										<button type="submit" class="btn btn-outline-danger">배정 취소</button>
 									</form>
-		     					</c:when>
-		     					<c:when test="${Editable}"> <!-- 루틴 -->
+								</div>
+	     					</c:when>
+	     					<c:when test="${Editable}"> <!-- 루틴 -->
+	     						<div class="d-flex gap-2 border-top pt-3 mt-3 justify-content-end">
 							        <c:url var="routineModifyUrl" value="/routine/update">
 			                        		<c:param name="routineId" value="${routine.routineId}" />
 			                        </c:url>
@@ -110,9 +112,9 @@
 										<input type="hidden" name="routineId" value="${routine.routineId}">
 										<button type="submit" class="btn btn-outline-danger">삭제</button>
 									</form>
-								</c:when>
-							</c:choose>
-			        		</div>
+								</div>
+							</c:when>
+						</c:choose>
 					    <c:if test="${not empty routineDeleteError}">
 			                <div class="alert alert-danger" role="alert">
 			                    <c:out value="${routineDeleteError}" />
@@ -142,8 +144,8 @@
 			                                        </div>
 			                                    </c:if>
 			                                </div>
-			                        			<c:set var="plan" value="${plans[item.routineItemId]}"/>
-			                                <c:if test="${not empty plans}">
+			                        			<c:set var="plan" value="${planMap[item.routineItemId]}"/>
+			                                <c:if test="${not empty plan}">
 									            <div class="col-12 col-sm-6 col-xl-5 d-flex text-end ms-auto mb-0">
 									                <dl class="col-4">
 									                    <dt class="small fw-normal text-body-secondary">중량</dt>
@@ -158,7 +160,7 @@
 									                    <dt class="small fw-normal text-body-secondary">반복</dt>
 									                    <dd class="small fw-semibold text-nowrap mb-0">
 									                        <c:choose>
-									                            <c:when test="${plan.targetWeight ne 0}"><c:out value="${plan.targetReps}" />회</c:when>
+									                            <c:when test="${plan.targetReps ne 0}"><c:out value="${plan.targetReps}" />회</c:when>
 									                            <c:otherwise>—</c:otherwise>
 									                        </c:choose>
 									                    </dd>
@@ -167,7 +169,7 @@
 									                    <dt class="small fw-normal text-body-secondary">세트</dt>
 									                    <dd class="small fw-semibold text-nowrap mb-0">
 									                        <c:choose>
-									                            <c:when test="${plan.targetWeight ne 0}"><c:out value="${plan.targetSets}" />세트</c:when>
+									                            <c:when test="${plan.targetSets ne 0}"><c:out value="${plan.targetSets}" />세트</c:when>
 									                            <c:otherwise>—</c:otherwise>
 									                        </c:choose>
 									                    </dd>
