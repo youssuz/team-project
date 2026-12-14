@@ -10,9 +10,12 @@ import controller.bodyRecord.*;
 import controller.dietRecord.*;
 import controller.exerciseRecord.*;
 import controller.ptContract.CreatePtContractController;
+import controller.ptContract.DeletePtContractController;
 import controller.ptContract.ListPtContractController;
 import controller.ptContract.ViewPtContractController;
 import controller.routine.*;
+import controller.trainer.EditTrainerProfileController;
+import controller.trainer.ViewMyTrainerController;
 import controller.user.*;
 
 public class RequestMapping {
@@ -34,6 +37,10 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
 		mappings.put("/user/delete", new DeleteUserController());
 		mappings.put("/user/logout", new LogoutController());
 		mappings.put("/user/changePW", new ChangePasswordController());
+		
+		// 트레이너 프로필
+		mappings.put("/trainer/viewProfile", new ViewMyTrainerController());
+		mappings.put("/trainer/editProfile", new EditTrainerProfileController());
 		
 		// 운동 기록
         mappings.put("/exerciseRecord/list", new ListExerciseRecordController());
@@ -62,10 +69,16 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
         mappings.put("/bodyRecord/update", new UpdateBodyRecordController());     // GET: 폼, POST: 수정
         mappings.put("/bodyRecord/delete", new DeleteBodyRecordController());     // POST
 
-        // 운동 루틴 추천
+        // 운동 루틴
         mappings.put("/routine/list", new ListRoutineController());
         mappings.put("/routine/view", new ViewRoutineController());
-
+        mappings.put("/routine/create", new CreateRoutineController()); // GET: 폼, POST: 등록
+        mappings.put("/routine/update", new UpdateRoutineController()); // GET: 폼, POST: 수정
+        mappings.put("/routine/delete", new DeleteRoutineController());
+        mappings.put("/routine/plan/create", new CreateRoutinePlanController()); // GET: 폼, POST: 등록
+        mappings.put("/routine/plan/delete", new DeleteRoutinePlanController());
+        
+        // 운동 루틴 추천
         mappings.put("/routine/recommend", new RecommendRoutineController());             // GET: 폼, POST: 추천
         mappings.put("/routine/recommend/save", new ApplyRecommendedRoutineController()); // POST
 
@@ -73,6 +86,8 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
         mappings.put("/ptContract/list", new ListPtContractController());
         mappings.put("/ptContract/view", new ViewPtContractController());
         mappings.put("/ptContract/create", new CreatePtContractController());
+        mappings.put("/ptContract/delete", new DeletePtContractController());
+        
         logger.info("Initialized Request Mapping!");
     }
     

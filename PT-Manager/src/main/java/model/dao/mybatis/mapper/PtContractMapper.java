@@ -5,19 +5,22 @@ import java.util.Map;
 
 import org.apache.ibatis.annotations.Param;
 
-import model.domain.Trainer;
 import model.dto.PtContractDTO;
+import model.dto.TrainerDTO;
 
 public interface PtContractMapper {
     PtContractDTO getPtContractByKey(Map<String, Object> param);
 
-    List<PtContractDTO> getAllContracts(String userId);
+    List<PtContractDTO> getAllContracts(
+            @Param("trainerId") String trainerId, 
+            @Param("memberId") String memberId);
     
     int countPtRelation (
             @Param("trainerId") String trainerId, 
             @Param("memberId") String memberId);
     
-    Trainer getTrainerInfo(String trainerId);
+	public TrainerDTO selectTrainerById(String trainerId);
     
     int createContract(PtContractDTO contract);
+    int deleteContract(int ptContractId);
 }

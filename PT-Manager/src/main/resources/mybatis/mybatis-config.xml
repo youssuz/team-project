@@ -12,7 +12,8 @@
 		<typeAlias type="model.dto.RoutineItemDTO" alias="RoutineItemDTO" />
 		<typeAlias type="model.dto.RoutinePlanDTO" alias="RoutinePlanDTO" />
 		<typeAlias type="model.dto.PtContractDTO" alias="PtContractDTO" />
-		<typeAlias type="model.domain.Trainer" alias="Trainer" />
+		<typeAlias type="model.dto.TrainerDTO" alias="TrainerDTO" />
+		<typeAlias type="model.dto.ExerciseCandidateDTO" alias="ExerciseCandidateDTO"/>
 	</typeAliases>
 	<environments default="development">
 		<environment id="development">
@@ -29,5 +30,6 @@
 		<mapper resource="mybatis/mapper/AccountMapper.xml" />
 		<mapper resource="mybatis/mapper/RoutineMapper.xml" />
 		<mapper resource="mybatis/mapper/PtContractMapper.xml" />
+		<mapper resource="mybatis/mapper/TrainerMapper.xml" />
 	</mappers>
 </configuration>

@@ -6,7 +6,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>담당 회원 상세 | PT 관리 시스템</title>
+    <title>내 트레이너 · PT 현황 | PT 관리 시스템</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
     		*{box-sizing:border-box;margin:0;font-family:'Pretendard',-apple-system,'Noto Sans KR',sans-serif}
@@ -32,66 +32,110 @@
                 <div>
 	                <p class="small fw-bold text-primary mb-2">MEBERSHIP MANAGEMENT</p>
 	                <h1 class="h2 fw-bold">내 트레이너 · PT 현황</h1>
-	                <p class="text-muted mb-0">내 트레이너의 정보와 PT 현황을 확인하세요.</p>
+	                <p class="text-muted mb-0">담당 트레이너의 정보와 PT 현황을 확인하세요.</p>
                 </div>
             </header>
             
             <div class="row g-4">
 	            <div class="col-lg-7">
-					<section class="card border-0 rounded-4 shadow-sm bg-primary text-white mb-4">
-				        <div class="card-body p-4 d-flex flex-column">
-				            <h2 class="h6 fw-semibold mb-2">다음 수업</h2>
-				            <p class="h3 fw-bold mb-2">
-				                <time datetime="${nextClassDate}">
-				                		<c:out value="${nextClassDateFormatted}"/>
-				                </time>
-				            </p>
-				            <p class="mb-0">
-								<c:out value="트레이너 ${contract.tName}" default="—"/>
-							</p>
-				        </div>
-				    </section>
-				    
-		            <section class="card border-0 rounded-4 shadow-sm mb-3">
-		                <div class="card-body p-4 d-flex flex-column">
-		                    <div class="d-flex justify-content-between align-items-center mb-3">
-		                        <h2 class="h5 fw-bold mb-0">PT Membership</h2>
-		                        <span class="badge text-bg-primary">
+		            <c:choose>
+		         		<c:when test="${not empty nextContract}">
+		         			<section class="card border-0 rounded-4 shadow-sm bg-primary text-white mb-4">
+						        <div class="card-body p-4 d-flex flex-column">
+						            <h2 class="h6 fw-semibold mb-2">다음 수업</h2>
+						            <p class="h3 fw-bold mb-2">
+						                <c:out value="${nextClassDateFormatted}"/>
+						            </p>
+						        </div>
+						    </section>
+		         		</c:when>
+						<c:when test="${not empty exception}">
+		            			<div class="alert alert-danger" role="alert"><c:out value="${exception.message}" /></div>
+		         		</c:when>
+		         		<c:otherwise>
+							<div class="alert alert-danger" role="alert">진행 중인 PT 계약이 없습니다.</div>
+					    </c:otherwise>
+				    </c:choose>
+				    <!-- 만료 포함 PT 계약 여러 개 있을 시 -->
+	                <c:forEach var="contract" items="${contractList}">
+		            		<section class="card border-0 rounded-4 shadow-sm mb-3">
+		                		<div class="card-body p-4 d-flex flex-column">
+				                <div class="d-flex justify-content-between align-items-center mb-3">
+			                        <h2 class="h5 fw-bold mb-0">${contract.tName} 트레이너 수업</h2>
 		                        		<c:choose>
-		                                 <c:when test="${contract.status eq 'ACTIVE'}">진행 중</c:when>
-		                                 <c:otherwise><span class="badge text-bg-secondary">만료</span></c:otherwise>
+		                                 <c:when test="${contract.status eq 'ACTIVE'}">
+		                                 	<span class="badge text-bg-primary">진행 중</span>
+	                                 	</c:when>
+		                                 <c:otherwise>
+		                                 	<span class="badge text-bg-secondary">만료</span>
+		                                 </c:otherwise>
 		                            	</c:choose>
-	                            </span>
+			                    </div>
+			                    <dl class="member-details mb-0">
+			                        <dt>계약 기간</dt>
+			                        <dd><c:out value="${contract.startDate} ~ ${contract.endDate}" default="—"/></dd>
+			
+			                        <dt>정기 수업</dt>
+			                        <dd><c:out value="매주 ${contract.dayOfWeekKo} ${contract.trainingTime}" default="—"/></dd>
+			                    </dl>
 		                    </div>
-		
-		                    <dl class="member-details mb-0">
-		                        <dt>계약 기간</dt>
-		                        <dd><c:out value="${contract.startDate} ~ ${contract.endDate}" default="—"/></dd>
-		
-		                        <dt>정기 수업</dt>
-		                        <dd><c:out value="매주 ${contract.dayOfWeekKo} ${contract.trainingTime}" default="—"/></dd>
-		                    </dl>
-		                </div>
-		            </section>
+		            		</section>
+                    </c:forEach>
 	            </div>
 			    <div class="col-lg-5">
-		            <section class="card border-0 rounded-4 shadow-sm">
-		                <div class="card-body p-4">
-		                    <div>
-			                    <p class="small text-muted mb-3">담당 트레이너</p>
-			                    <h2 class="h4 fw-bold mb-1"><c:out value="${contract.tName}"/></h2>
-		                    		<a href="tel:${contract.tPhone}" class="small text-decoration-none text-secondary"><c:out value="${contract.tPhone}" /></a>
-		                    </div>
-		                    <section class="border-top mt-4 pt-3" aria-labelledby="member-records-title">
-			                    <dl class="row mb-0">
-				                    <dt class="col-sm-3 mb-3">경력</dt>
-				                    <dd class="col-sm-9"><c:out value="${trainer.careerYear} 년" default="—" /></dd>
-				                    <dt class="col-sm-3 mb-3">소개</dt>
-				                    <dd class="col-sm-9"><c:out value="${trainer.introduction}" default="—" /></dd>
-			                    </dl>
-		                    </section>
-	                    </div>
-		            </section>
+		            <c:choose>
+						<c:when test="${not empty nextContract}">
+					        <section class="card border-0 rounded-4 shadow-sm mb-4">
+					            <div class="card-body p-4">
+					                <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-4">
+					                    <div>
+					                        <span class="badge bg-primary-subtle text-primary mb-2">전담 트레이너</span>
+					                        <h2 class="h4 fw-bold mb-0"><c:out value="${trainer.name}" /> 트레이너</h2>
+					                    </div>
+					                    <div class="text-end">
+					                        <span class="badge bg-dark fs-6 px-3 py-2">경력 ${trainer.careerYear}년</span>
+					                    </div>
+					                </div>
+					
+					                <div class="row g-3 mb-4">
+					                    <div class="col-md-6">
+					                        <div class="p-3 rounded-3 bg-light">
+					                            <div class="small text-muted mb-1">연락처 (전화번호)</div>
+					                            <div class="fw-semibold">
+					                                <c:out value="${not empty trainer.phone ? trainer.phone : '등록된 번호 없음'}" />
+					                            </div>
+					                        </div>
+					                    </div>
+					                    <div class="col-md-6">
+					                        <div class="p-3 rounded-3 bg-light">
+					                            <div class="small text-muted mb-1">이메일</div>
+					                            <div class="fw-semibold">
+					                                <c:out value="${not empty trainer.email ? trainer.email : '등록된 이메일 없음'}" />
+					                            </div>
+					                        </div>
+					                    </div>
+					                </div>
+					
+					                <div>
+					                    <h3 class="h6 fw-bold text-secondary mb-2">트레이너 소개 및 전문 분야</h3>
+					                    <div class="p-3 rounded-3 bg-light">
+					                        <c:choose>
+					                            <c:when test="${not empty trainer.introduction}">
+					                                <c:out value="${trainer.introduction}" /></c:when>
+					                            <c:otherwise><span class="text-muted">아직 작성된 자기소개가 없습니다.</span></c:otherwise>
+					                        </c:choose>
+					                    </div>
+					                </div>
+					            </div>
+					        </section>
+					    </c:when>
+					
+					    <c:otherwise>
+					        <div class="card border-0 rounded-4 shadow-sm p-5 text-center">
+					            <p class="text-muted mb-0">현재 배정된 담당 트레이너 정보를 찾을 수 없습니다.</p>
+					        </div>
+					    </c:otherwise>
+					</c:choose>
 		        </div>
 	        </div>
         </main>
@@ -100,8 +144,5 @@
 	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
 	integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
 	crossorigin="anonymous"></script>
-<script>
-	document.getElementById('deleteForm').addEventListener('submit', event => { if (!confirm('이 회원의 PT 계약을 삭제할까요? 회원 계정은 삭제하지 않습니다.')) event.preventDefault(); });
-</script>
 </body>
 </html>

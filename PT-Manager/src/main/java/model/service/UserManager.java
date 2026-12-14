@@ -54,6 +54,15 @@ public class UserManager {
 		return account;
 	}
 	
+	public AccountDTO findMemberAccount(String userId) throws SQLException, UserNotFoundException {
+		AccountDTO account = accRepo.getMemberById(userId);
+		
+		if (account == null) {
+			throw new UserNotFoundException(userId + "는 존재하지 않는 아이디입니다.");
+		}
+		return account;
+	}
+	
 	public boolean login(String userId, String password) throws SQLException, UserNotFoundException, PasswordMismatchException {
 		AccountDTO account = findAccount(userId);
 		
@@ -61,5 +70,9 @@ public class UserManager {
 			throw new PasswordMismatchException("비밀번호가 일치하지 않습니다.");
 		}
 		return true;
+	}
+	
+	public int updateRole(String userId) {
+		return accRepo.updateRole(userId);
 	}
 }
