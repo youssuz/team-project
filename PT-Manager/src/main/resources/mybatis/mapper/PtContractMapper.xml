@@ -85,8 +85,17 @@
 	<insert id="createContract" parameterType="PtContractDTO">
 		INSERT INTO "PersonalTraining" ("personalTrainingId", "membershipStartDate", "membershipEndDate",
 		"dayOfTheWeek", "trainingAt", "note", "trainerId", "memberId")
-		VALUES ("comm_seq".NEXTVAL, #{startDate, jdbcType=DATE}, #{endDate, jdbcType=DATE}, #{dayOfTheWeek, jdbcType=VARCHAR}, #{trainingAt, jdbcType=DATE}, #{note, jdbcType=VARCHAR}, #{trainerId}, #{memberId})
+		VALUES ("comm_seq".NEXTVAL, #{startDate, jdbcType=DATE}, #{endDate, jdbcType=DATE}, #{dayOfTheWeek, jdbcType=VARCHAR}, 
+			#{trainingAt, jdbcType=DATE}, #{note, jdbcType=VARCHAR}, #{trainerId}, #{memberId})
 	</insert>
+	
+	<update id="updateContract" parameterType="PtContractDTO">
+		UPDATE "PersonalTraining"
+		SET "membershipStartDate" = #{startDate, jdbcType=DATE}, "membershipEndDate" = #{endDate, jdbcType=DATE}, 
+			"dayOfTheWeek" = #{dayOfTheWeek, jdbcType=VARCHAR}, "trainingAt" = #{trainingAt, jdbcType=DATE}, "note" = #{note, jdbcType=VARCHAR}
+		WHERE "personalTrainingId" = #{ptContractId} AND "trainerId" = #{trainerId}
+	</update>
+	
 	<delete id="deleteContract" parameterType="int">
 		DELETE FROM "PersonalTraining"
 		WHERE "personalTrainingId" = #{ptContractId}

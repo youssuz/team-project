@@ -33,6 +33,12 @@ public class PtContractManager {
     public int create(PtContractDTO contract) throws SQLException {
         return contractRepo.create(contract);
     }
+    
+    // 수정
+    public int update(PtContractDTO contract) throws SQLException {
+        return contractRepo.update(contract);
+    }
+    
     // 삭제; plan 삭제
     public int delete(int ptContractId) throws SQLException {
         return contractRepo.delete(ptContractId);

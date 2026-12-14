@@ -16,6 +16,7 @@ import model.dto.AccountDTO;
 import model.dto.PtContractDTO;
 import model.service.PtContractManager;
 import model.service.UserManager;
+import model.service.exception.UserNotFoundException;
 
 public class CreatePtContractController implements Controller {
     private static final Logger log = LoggerFactory.getLogger(CreatePtContractController.class);
@@ -50,6 +51,8 @@ public class CreatePtContractController implements Controller {
                     request.setAttribute("foundMember", member);
                 }
 
+            } catch(UserNotFoundException e) {
+                request.setAttribute("memberException", e);
             } catch(Exception e) {
                 request.setAttribute("exception", e);
             }
@@ -67,13 +70,14 @@ public class CreatePtContractController implements Controller {
             startDate = LocalDate.parse(startDateStr);
             
             LocalDate endDate = LocalDate.parse(endDateStr);
-            LocalDateTime trainingAt = null;
             
+            LocalDateTime trainingAt = null;
             if (trainingAtStr != null && !trainingAtStr.isBlank())
                 trainingAt = startDate.atTime(LocalTime.parse(trainingAtStr));
-
-            System.out.println("PtContractDTO [ptContractId=" + 0 + ", dayOfTheWeek=" + dayOfTheWeek + ", startDate="
-                + startDate + ", endDate=" + endDate + ", trainingAt=" + trainingAt + ", note=" + note + "]");
+            
+            if (!startDate.isBefore(endDate)) {
+                throw new IllegalArgumentException("시작일은 종료일보다 빨라야 합니다.");
+            }
             PtContractDTO contract = new PtContractDTO(startDate, endDate, dayOfTheWeek, trainingAt, note, userId, memberId);
             log.debug("Create contract: {}", contract);
             
@@ -81,6 +85,8 @@ public class CreatePtContractController implements Controller {
             
             return "redirect:/ptContract/list";
         } catch (Exception e) {
+            e.printStackTrace();
+            
             request.setAttribute("exception", e);
             return "/ptContract/ptContractForm.jsp";
         }
