@@ -127,10 +127,19 @@
                         
                         <section class="border-top mt-4 pt-3" aria-labelledby="member-records-title">
 	                        <h3 id="member-records-title" class="h6 fw-semibold mb-3">회원 기록 열람</h3>
+	                        <c:url var="dietRecordUrl" value="/dietRecord/list">
+	                        		<c:param name="memberId" value="${contract.memberId}"/>
+                        		</c:url>
+                        		<c:url var="exerciseRecordUrl" value="/exerciseRecord/list">
+	                        		<c:param name="memberId" value="${contract.memberId}"/>
+                        		</c:url>
+                        		<c:url var="bodyRecordUrl" value="/bodyRecord/list">
+	                        		<c:param name="memberId" value="${contract.memberId}"/>
+                        		</c:url>
 	                        <div class="d-grid gap-2">
-	                            <button class="btn btn-outline-secondary" type="button" disabled>식단 기록</button>
-	                            <button class="btn btn-outline-secondary" type="button" disabled>운동 기록</button>
-	                            <button class="btn btn-outline-secondary" type="button" disabled>신체 변화 기록</button>
+	                            <a href="<c:out value='${dietRecordUrl}'/>" class="btn btn-outline-secondary">식단 기록</a>
+	                            <a href="<c:out value='${exerciseRecordUrl}'/>" class="btn btn-outline-secondary">운동 기록</a>
+	                            <a href="<c:out value='${bodyRecordUrl}'/>" class="btn btn-outline-secondary">신체 변화 기록</a>
 	                        </div>
                       	</section>
                     </section>

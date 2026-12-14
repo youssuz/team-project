@@ -2,9 +2,7 @@ package model.dao.jdbc;
 
 import java.sql.*;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import model.dto.RoutineDTO;
 import model.dto.RoutineItemDTO;
@@ -66,21 +64,13 @@ public class RoutineDAO {
         
         try {
             ResultSet rs = jdbcUtil.executeQuery();
-//          if (!rs.next())
-//				해당 루틴의 아이템이 테이블에 존재하지 않습니다.
+            
             List<RoutineItemDTO> itemList = new ArrayList<>();
             while (rs.next()) {
-            	RoutineItemDTO item = new RoutineItemDTO(rs.getString("eName"));
-            	
-                List<String> bodyPartList = new ArrayList<>();
-            	String[] parts = rs.getString("bNames").split(",");
-            	for (String part: parts) {
-                	bodyPartList.add(part);
-            	}
-            	item.setBodyPartList(bodyPartList);
-            	itemList.add(item);
+            	    RoutineItemDTO item = new RoutineItemDTO(rs.getString("eName"));
+            	    itemList.add(item);
             }
-
+            
             return itemList;
         } catch (Exception ex) {
             ex.printStackTrace();
@@ -115,17 +105,11 @@ public class RoutineDAO {
             while (rs.next()) {
             	RoutinePlanDTO plan = new RoutinePlanDTO();
                 
-            	plan.seteName(rs.getString("eName"));
+            	plan.setExerciseName(rs.getString("eName"));
             	plan.setTargetWeight(rs.getDouble("targetWeight"));
             	plan.setTargetReps(rs.getInt("targetReps"));
             	plan.setTargetSets(rs.getInt("targetSets"));
             	
-            	List<String> bodyPartList = new ArrayList<>();
-            	String[] parts = rs.getString("bNames").split(",");
-            	for (String part: parts) {
-                	bodyPartList.add(part);
-            	}
-            	plan.setBodyPartList(bodyPartList);
             	planList.add(plan);
             }
 
@@ -201,49 +185,6 @@ public class RoutineDAO {
                 }
             	
                 return routines;
-        } catch (Exception ex) {
-            ex.printStackTrace();
-        } finally {
-            jdbcUtil.close();
-        }
-        return null;
-    }
-    
-    // Routine id들에 대해 일괄 item 조회
-    public Map<Integer, List<RoutineItemDTO>> getAllRoutineItemsByIds (List<Integer> routineIds) throws SQLException {
-        Map<Integer, List<RoutineItemDTO>> itemsByRoutine = new HashMap<>();
-        if (routineIds.isEmpty())
-            return itemsByRoutine;
-        
-        StringBuffer query = new StringBuffer();
-        query.append("SELECT ri.\"routineId\", e.\"eName\", LISTAGG(bp.\"bName\", ',') WITHIN GROUP(ORDER BY bp.\"bName\") AS \"bNames\" ");
-        query.append("FROM \"RoutineItem\" ri ");
-        query.append("JOIN \"Exercise\" e ON ri.\"exerciseId\" = e.\"exerciseId\" ");
-        query.append("LEFT JOIN \"ExerciseTarget\" et ON e.\"exerciseId\" = et.\"exerciseId\" ");
-        query.append("LEFT JOIN \"BodyPart\" bp ON et.\"bodyPartId\" = bp.\"bodyPartId\" ");
-        query.append("WHERE ri.\"routineId\" = ? ");
-        query.append("GROUP BY ri.\"routineId\", ri.\"routineItemId\", ri.\"sequence\", e.\"eName\" ");
-        query.append("ORDER BY ri.\"routineId\", ri.\"sequence\", ri.\"routineItemId\" ASC");
-        // jdbcUtil.setSqlAndParameters(...);       // JDBCUtil에 질의문과 파라미터 설정   
-        jdbcUtil.setSqlAndParameters(query.toString(), new Object[] {1});
-        
-        try {
-            ResultSet rs = jdbcUtil.executeQuery();
-//          if (!rs.next())
-//              해당 루틴의 아이템이 테이블에 존재하지 않습니다.
-            while (rs.next()) {
-                int routineId = rs.getInt("routineId");
-                List<String> bodyPartList = new ArrayList<>();
-                String[] parts = rs.getString("bNames").split(",");
-                for (String part: parts) {
-                    bodyPartList.add(part);
-                }
-                RoutineItemDTO item = new RoutineItemDTO(rs.getString("eName"), bodyPartList);
-                itemsByRoutine.computeIfAbsent(routineId, id -> new ArrayList<>())
-                    .add(item);
-            }
-
-            return itemsByRoutine;
         } catch (Exception ex) {
             ex.printStackTrace();
         } finally {

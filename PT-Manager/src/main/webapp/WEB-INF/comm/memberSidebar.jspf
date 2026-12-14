@@ -19,7 +19,9 @@
 		<li><a href="<c:url value='/main/memberMain' />"
                class="nav-link ${fn:startsWith(uri, '/main/') ? 'active' : 'text-white'}">홈 (대시보드)</a></li>
         <li><a href="<c:url value='/routine/list' />"
-               class="nav-link ${fn:startsWith(uri, '/routine/list') ? 'active' : 'text-white'}">루틴 관리</a></li>
+               class="nav-link ${fn:startsWith(uri, '/routine/list') or
+               		fn:startsWith(uri, '/routine/view') or
+               		fn:startsWith(uri, '/routine/update') ? 'active' : 'text-white'}">루틴 관리</a></li>
         <li><a href="<c:url value='/routine/recommend'/>" 
                class="nav-link ${fn:startsWith(uri, '/routine/recommend') ? 'active' : 'text-white'}">루틴 추천</a></li>
         <li><a href="<c:url value='/exerciseRecord/list' />"
@@ -28,6 +30,8 @@
                class="nav-link ${fn:startsWith(uri, '/dietRecord/') ? 'active' : 'text-white'}">식단 기록</a></li>
         <li><a href="<c:url value='/bodyRecord/list' />"
                class="nav-link ${fn:startsWith(uri, '/bodyRecord/') ? 'active' : 'text-white'}">신체 변화 기록</a></li>
+        <li><a href="<c:url value='/exercise/list'/>" 
+			   class="nav-link ${fn:startsWith(uri, '/exercise/') ? 'active' : 'text-white'}">운동 종목 조회</a></li>
     </ul>
     
     <div class="dropdown mt-auto">

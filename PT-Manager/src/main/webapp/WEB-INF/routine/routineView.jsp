@@ -137,7 +137,10 @@
 			                            <li class="list-group-item d-flex align-items-baseline gap-3 px-0 py-3">
 			                                <div class="text-break">
 			                                    <div class="fw-semibold">
-			                                        <c:out value="${item.eName}" /></div>
+			                                    		<a href="<c:url value='/exercise/list#exercise-${item.exerciseId}'/>"
+			                                    			class="link-dark link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover fw-bold">
+			                                        <c:out value="${item.exerciseName}" /></a>
+		                                        </div>
 			                                    <c:if test="${not empty item.bodyPartList}">
 			                                        <div class="small text-body-secondary mt-1">
 			                                            <c:forEach var="part" items="${item.bodyPartList}" varStatus="partRow"><c:if test="${not partRow.first}"> · </c:if><c:out value="${part}" /></c:forEach>

@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 
 import controller.bodyRecord.*;
 import controller.dietRecord.*;
+import controller.exercise.ListExerciseController;
 import controller.exerciseRecord.*;
 import controller.ptContract.*;
 import controller.routine.*;
@@ -86,6 +87,9 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
         mappings.put("/ptContract/create", new CreatePtContractController()); // GET: 폼, POST: 등록
         mappings.put("/ptContract/update", new UpdatePtContractController());  // GET: 폼, POST: 수정
         mappings.put("/ptContract/delete", new DeletePtContractController()); // POST
+        
+        // 운동
+        mappings.put("/exercise/list", new ListExerciseController());
         
         logger.info("Initialized Request Mapping!");
     }

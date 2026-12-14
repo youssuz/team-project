@@ -1,12 +1,12 @@
 package model.dto;
 
+import java.util.Arrays;
 import java.util.List;
 
 public class RoutinePlanDTO {
     private int routineItemId = 0;
-    private String eName = null;   
-    private String bNames = null;
-    private List<String> bodyPartList;
+    private String exerciseName = null;   
+    private String bodyPartNames = null;
     private Double targetWeight;
     private int targetReps = 0;
     private int targetSets= 0;
@@ -16,11 +16,10 @@ public class RoutinePlanDTO {
         // TODO Auto-generated constructor stub
     }
 
-    public RoutinePlanDTO(String exerciseName, List<String> bodyPartList, Double targetWeight, int targetReps,
+    public RoutinePlanDTO(String exerciseName, Double targetWeight, int targetReps,
             int targetSets) {
         super();
-        this.eName = exerciseName;
-        this.bodyPartList = bodyPartList;
+        this.exerciseName = exerciseName;
         this.targetWeight = targetWeight;
         this.targetReps = targetReps;
         this.targetSets = targetSets;
@@ -42,28 +41,31 @@ public class RoutinePlanDTO {
         this.routineItemId = routineItemId;
     }
 
-    public String geteName() {
-        return eName;
+    public String getExerciseName() {
+        return exerciseName;
     }
 
-    public void seteName(String eName) {
-        this.eName = eName;
+    public void setExerciseName(String exerciseName) {
+        this.exerciseName = exerciseName;
     }
     
     public String getbNames() {
-        return bNames;
+        return bodyPartNames;
     }
 
-    public void setbNames(String bNames) {
-        this.bNames = bNames;
+    public void setBodyPartNames(String bodyPartNames) {
+        this.bodyPartNames = bodyPartNames;
     }
 
     public List<String> getBodyPartList() {
-        return bodyPartList;
-    }
-
-    public void setBodyPartList(List<String> bNames) {
-        this.bodyPartList = bNames;
+        if (bodyPartNames == null || bodyPartNames.isBlank()) {
+            return List.of();
+        }
+        return Arrays.stream(bodyPartNames.split(","))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .distinct()
+                .toList();
     }
 
     public Double getTargetWeight() {
@@ -92,7 +94,7 @@ public class RoutinePlanDTO {
 
     @Override
     public String toString() {
-        return "RoutinePlanDTO [exerciseName=" + eName + ", bodyPartList=" + bodyPartList + ", targetWeight="
+        return "RoutinePlanDTO [exerciseName=" + exerciseName + ", bodyPartNames=" + bodyPartNames + ", targetWeight="
                 + targetWeight + ", targetReps=" + targetReps + ", targetSets=" + targetSets + "]";
     }
 	

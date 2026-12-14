@@ -13,7 +13,7 @@ import controller.utils.UserSessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import model.dto.ExerciseCandidateDTO;
+import model.dto.ExerciseDTO;
 import model.dto.RoutineDTO;
 import model.dto.RoutineItemDTO;
 import model.service.RoutineManager;
@@ -31,7 +31,7 @@ public class UpdateRoutineController implements Controller {
         
         routine.setItems(items);
         
-        List<ExerciseCandidateDTO> exerciseList = routineMan.getAllExcerises();
+        List<ExerciseDTO> exerciseList = routineMan.getAllExcerises();
 
         request.setAttribute("routine", routine);
         request.setAttribute("exerciseList", exerciseList);
