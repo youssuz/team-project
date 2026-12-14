@@ -78,8 +78,8 @@ public class RoutineManager {
     }    
     
     // 역할에 따라 생성 혹은 배정 루틴 조회
-    public List<RoutineDTO> findRoutineList(String userId, String role) throws SQLException {
-        List<RoutineDTO> routines = routineRepo.getAllRoutinesByRole(userId, role);
+    public List<RoutineDTO> findRoutineList(String userId, String role, String keyword) throws SQLException {
+        List<RoutineDTO> routines = routineRepo.getAllRoutinesByRole(userId, role, keyword);
 
         for (RoutineDTO routine: routines) {
             routine.setItems(findRoutineItems(routine.getRoutineId()));
