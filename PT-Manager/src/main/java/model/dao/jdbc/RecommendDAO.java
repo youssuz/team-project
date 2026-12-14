@@ -3,16 +3,19 @@ package model.dao.jdbc;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 import model.dto.BodyPartCountDTO;
 import model.dto.ExerciseCandidateDTO;
 
 /*
  * 추천 흐름 (RecommendManager에서 조합):
- *   1. getBodyPartCounts()      → 최근 N일 부위별 수행 횟수 (적은 순)
- *   2. 횟수가 적은 부위부터 선택
- *   3. getCandidatesByBodyPart() → 그 부위 운동 중 오래 안 한 운동부터
- *   4. 결과를 RoutineItem 형태로 만들어 화면에 출력, [저장] 시 RoutineDAO로 insert
+ *   1. isActivePtMember()     → 일반/PT 회원 구분 (가중치·새 운동 허용 개수가 다름)
+ *   2. getBodyPartCounts()    → 최근 N일 부위별 수행 횟수 (부위부족도)
+ *   3. getRecentBodyPartIds() → 오늘·어제 한 부위 (후보 제외)
+ *   4. getAllCandidates()     → 전체 운동 + 경과일/친숙도/복합 여부/트레이너 지도 여부
+ *   5. Manager에서 후보마다 점수 → 제약 조건 지키며 상위 K개 선택
 */
 
 public class RecommendDAO {
@@ -69,32 +72,54 @@ public class RecommendDAO {
 	}
 
 	/*
-	 * 특정 부위의 추천 후보 운동 목록 (R35)
-	 * - 이 회원이 각 운동을 마지막으로 수행한 날짜를 함께 조회 (기간 제한 없음)
-	 * - 한 번도 안 한 운동(lastDate = null) → 오래전에 한 운동 → 최근 한 운동 순
+	 * 추천 후보 전체 (운동 1개 = 1행) + 점수 계산용 특징값
+	 * - targetCount  : ExerciseTarget 행 수 (2 이상 → 복합운동)
+	 * - partIds/bName: 자극 부위 id 목록 "1,4" / 이름 "가슴·삼두" (복합운동은 부위가 여러 개)
+	 * - lastDate, doneCount : 마지막 수행일, 누적 수행 횟수 (기간 제한 없음, 같은 기록 안 여러 세트는 1회)
+	 * - trainerTaught: 이 회원의 PT 계획(RoutineItemPlan)에 들어간 적 있는 운동이면 1
 	 */
-	public List<ExerciseCandidateDTO> getCandidatesByBodyPart(String memberId, int bodyPartId) {
+	public List<ExerciseCandidateDTO> getAllCandidates(String memberId) {
 		List<ExerciseCandidateDTO> list = new ArrayList<ExerciseCandidateDTO>();
 
 		StringBuffer query = new StringBuffer();
-		query.append("SELECT e.\"exerciseId\", e.\"eName\", bp.\"bodyPartId\", bp.\"bName\", ");
-		query.append("       h.\"lastDate\" ");
+		query.append("SELECT e.\"exerciseId\", e.\"eName\", t.\"targetCount\", t.\"bodyPartId\", t.\"partIds\", t.\"bName\", ");
+		query.append("       h.\"lastDate\", NVL(h.\"doneCount\", 0) AS \"doneCount\", ");
+		query.append("       CASE WHEN tp.\"exerciseId\" IS NULL THEN 0 ELSE 1 END AS \"trainerTaught\" ");
 		query.append("FROM \"Exercise\" e ");
-		query.append("JOIN \"ExerciseTarget\" et ON e.\"exerciseId\" = et.\"exerciseId\" ");
-		query.append("JOIN \"BodyPart\" bp ON et.\"bodyPartId\" = bp.\"bodyPartId\" ");
-		query.append("LEFT JOIN (SELECT p.\"exerciseId\", MAX(p.\"exerciseDate\") AS \"lastDate\" ");
+		// 운동별 자극 부위 (복합운동 판별)
+		query.append("JOIN (SELECT et.\"exerciseId\", COUNT(*) AS \"targetCount\", MIN(et.\"bodyPartId\") AS \"bodyPartId\", ");
+		query.append("             LISTAGG(et.\"bodyPartId\", ',') WITHIN GROUP (ORDER BY et.\"bodyPartId\") AS \"partIds\", ");
+		query.append("             LISTAGG(bp.\"bName\", '·') WITHIN GROUP (ORDER BY et.\"bodyPartId\") AS \"bName\" ");
+		query.append("      FROM \"ExerciseTarget\" et JOIN \"BodyPart\" bp ON et.\"bodyPartId\" = bp.\"bodyPartId\" ");
+		query.append("      GROUP BY et.\"exerciseId\") t ON e.\"exerciseId\" = t.\"exerciseId\" ");
+		// 경과일 + 친숙도
+		query.append("LEFT JOIN (SELECT p.\"exerciseId\", MAX(p.\"exerciseDate\") AS \"lastDate\", COUNT(*) AS \"doneCount\" ");
 		query.append("           FROM (" + PERFORMED_EXERCISES + ") p ");
 		query.append("           GROUP BY p.\"exerciseId\") h ON e.\"exerciseId\" = h.\"exerciseId\" ");
-		query.append("WHERE bp.\"bodyPartId\" = ? ");
-		query.append("ORDER BY h.\"lastDate\" ASC NULLS FIRST, e.\"exerciseId\" ASC");
+		// 트레이너가 PT 계획에 넣어 준 운동
+		query.append("LEFT JOIN (SELECT DISTINCT ri.\"exerciseId\" ");
+		query.append("           FROM \"RoutineItemPlan\" rip ");
+		query.append("           JOIN \"RoutineItem\" ri ON rip.\"routineItemId\" = ri.\"routineItemId\" ");
+		query.append("           JOIN \"PersonalTraining\" pt ON rip.\"personalTrainingId\" = pt.\"personalTrainingId\" ");
+		query.append("           WHERE pt.\"memberId\" = ?) tp ON e.\"exerciseId\" = tp.\"exerciseId\" ");
+		query.append("ORDER BY e.\"exerciseId\"");
 
-		jdbcUtil.setSqlAndParameters(query.toString(), new Object[] { memberId, bodyPartId });
+		jdbcUtil.setSqlAndParameters(query.toString(), new Object[] { memberId, memberId });
 
 		try {
 			ResultSet rs = jdbcUtil.executeQuery();
 			while (rs.next()) {
-				list.add(new ExerciseCandidateDTO(rs.getInt("exerciseId"), rs.getString("eName"),
-						rs.getInt("bodyPartId"), rs.getString("bName"), rs.getDate("lastDate")));
+				ExerciseCandidateDTO c = new ExerciseCandidateDTO(rs.getInt("exerciseId"), rs.getString("eName"),
+						rs.getInt("bodyPartId"), rs.getString("bName"), rs.getDate("lastDate"));
+				c.setTargetCount(rs.getInt("targetCount"));
+				c.setDoneCount(rs.getInt("doneCount"));
+				c.setTrainerTaught(rs.getInt("trainerTaught") == 1);
+				List<Integer> partIds = new ArrayList<Integer>();
+				for (String id : rs.getString("partIds").split(",")) {
+					partIds.add(Integer.valueOf(id.trim()));
+				}
+				c.setPartIds(partIds);
+				list.add(c);
 			}
 		} catch (Exception ex) {
 			ex.printStackTrace();
@@ -102,6 +127,52 @@ public class RecommendDAO {
 			jdbcUtil.close();
 		}
 		return list;
+	}
+
+	/*
+	 * 최근 recentDays일 안에 자극한 부위 id (휴식 필요 → 추천 후보에서 제외)
+	 * - recentDays = 1 → 오늘·어제 (exerciseDate가 날짜 단위로 저장되므로 '48시간' 대신 이렇게 계산)
+	 */
+	public Set<Integer> getRecentBodyPartIds(String memberId, int recentDays) {
+		Set<Integer> set = new HashSet<Integer>();
+
+		String query = "SELECT DISTINCT et.\"bodyPartId\" "
+				+ "FROM (" + PERFORMED_EXERCISES + " AND er.\"exerciseDate\" >= TRUNC(SYSDATE) - ?) p "
+				+ "JOIN \"ExerciseTarget\" et ON p.\"exerciseId\" = et.\"exerciseId\"";
+
+		jdbcUtil.setSqlAndParameters(query, new Object[] { memberId, recentDays });
+
+		try {
+			ResultSet rs = jdbcUtil.executeQuery();
+			while (rs.next()) {
+				set.add(rs.getInt("bodyPartId"));
+			}
+		} catch (Exception ex) {
+			ex.printStackTrace();
+		} finally {
+			jdbcUtil.close();
+		}
+		return set;
+	}
+
+	/* 현재 유효한 PT 계약이 있는지 (PtContractDetail 뷰의 ACTIVE 판정과 같은 기준) */
+	public boolean isActivePtMember(String memberId) {
+		boolean result = false;
+
+		String query = "SELECT COUNT(*) FROM \"PtContractDetail\" WHERE \"memberId\" = ? AND \"status\" = 'ACTIVE'";
+		jdbcUtil.setSqlAndParameters(query, new Object[] { memberId });
+
+		try {
+			ResultSet rs = jdbcUtil.executeQuery();
+			if (rs.next()) {
+				result = rs.getInt(1) > 0;
+			}
+		} catch (Exception ex) {
+			ex.printStackTrace();
+		} finally {
+			jdbcUtil.close();
+		}
+		return result;
 	}
 
 	/* 기간 내 운동 기록이 하나라도 있는지 (0이면 "기록 없음" → 기본 추천 루틴 제공) */

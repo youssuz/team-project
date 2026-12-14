@@ -19,6 +19,24 @@ public class RecommendResultDTO {
 	private List<ExerciseCandidateDTO> recommendedExercises = new ArrayList<ExerciseCandidateDTO>();
 	private BodyRecordDTO latestBodyRecord = null;
 	private String bodyNote = null;
+	private boolean ptMember = false;
+	private boolean restRelaxed = false;
+
+	public boolean isPtMember() {
+		return ptMember;
+	}
+
+	public void setPtMember(boolean ptMember) {
+		this.ptMember = ptMember;
+	}
+
+	public boolean isRestRelaxed() {
+		return restRelaxed;
+	}
+
+	public void setRestRelaxed(boolean restRelaxed) {
+		this.restRelaxed = restRelaxed;
+	}
 
 	public int getPeriodDays() {
 		return periodDays;
