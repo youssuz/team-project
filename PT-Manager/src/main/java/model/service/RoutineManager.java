@@ -2,6 +2,7 @@ package model.service;
 
 import java.sql.SQLException;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -35,19 +36,25 @@ public class RoutineManager {
         return routineMan;
     }
     
-    // 생성
+    /* 생성 */
+    // 루틴 + 루틴 아이템 생성
     public int createRoutine(RoutineDTO routine, List<Integer> exerciseList) throws SQLException {
         return routineRepo.createRoutine(routine, exerciseList);
     }
+    // 루틴 배정 생성
     public int createPlan(int ptContractId, List<RoutinePlanDTO> planList) throws SQLException {
         return routineRepo.createRoutinePlan(ptContractId, planList);
     }
     
-    // 수정
+    /* 수정 */
+    // 루틴 수정, 기존 아이템 삭제, 아이템 순서 변경, 새로운 아이템 생성
     public int updateRoutine(RoutineDTO updateRoutine, List<RoutineItemDTO> updateItemList, List<Integer> deleteItemIds) throws SQLException {
         return routineRepo.updateRoutine(updateRoutine, updateItemList, deleteItemIds);
     }
-    
+    // 루틴 배정 수정
+    public int updateRoutinePlan(int ptContractId, List<RoutinePlanDTO> planList) throws SQLException {
+        return routineRepo.updateRoutinePlan(ptContractId, planList);
+    }
     
     // 삭제
     public int deleteRoutine(int routineId, String userId) throws SQLException {
@@ -96,6 +103,18 @@ public class RoutineManager {
             if (plan.getbNames() != null)
             	    plan.setBodyPartList(Arrays.asList(plan.getbNames().split(",")));
         }
+        return plans;
+    }
+    
+    public Map<Integer, RoutinePlanDTO> findRoutinePlanMap(int routineId, int ptContractId) throws SQLException {
+
+        List<RoutinePlanDTO> planList = findRoutinePlans(routineId, ptContractId);
+        Map<Integer, RoutinePlanDTO> plans = new HashMap<>();
+
+        for (RoutinePlanDTO plan : planList) {
+            plans.put(plan.getRoutineItemId(), plan);
+        }
+
         return plans;
     }
     

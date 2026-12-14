@@ -76,7 +76,7 @@
                 <div class="card-body p-4">
                     <p id="panelEmpty" class="text-muted mb-0">목록에서 회원을 선택하세요.</p>
                     <c:forEach var="contract" items="${contractList}">
-                    <section id="member-${contract.ptContractId}" data-member-panel hidden>
+                    <section id="member-${contract.ptContractId}" data-member-panel =hidden>
                     		<div class="d-flex justify-content-between align-items-start">
 	                    		<div>
 		                        <h2 class="h5 fw-bold"><c:out value="${contract.mName}" /></h2>

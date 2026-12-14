@@ -25,7 +25,7 @@
 			LEFT JOIN "BodyPart" bp ON et."bodyPartId" = bp."bodyPartId"
 		WHERE ri."routineId" = #{routineId}
 		GROUP BY ri."routineItemId", ri."sequence", e."eName", e."exerciseId"
-		ORDER BY ri."sequence"
+		ORDER BY ri."sequence" ASC
 	</select>
 	
 	<select id="getAllRoutinePlans" resultType="RoutinePlanDTO">
@@ -82,7 +82,7 @@
 	
 	<select id="countItemReferences" resultType="int">
 		SELECT count(*)
-		FROM "RoutineItemPlan" rip LEFT OUTER JOIN "PerformedSet" p ON ("routineItemId")
+		FROM "RoutineItemPlan" rip JOIN "PerformedSet" p ON rip."routineItemId" = p."routineItemId"
 		WHERE rip."routineItemId" = #{routineItemId}
 	</select>
 	
@@ -116,6 +116,12 @@
 		UPDATE "RoutineItem"
 		SET "sequence" = #{sequence}
 		WHERE "routineItemId" = #{routineItemId}
+	</update>
+	
+	<update id="updateRoutinePlan">
+		UPDATE "RoutineItemPlan"
+		SET "targetWeight" = #{plan.targetWeight}, "targetReps" = #{plan.targetReps}, "targetSets" = #{plan.targetSets}
+		WHERE "routineItemId" = #{plan.routineItemId} AND "personalTrainingId" = #{ptContractId}
 	</update>
 	
 	<!-- 삭제 -->
