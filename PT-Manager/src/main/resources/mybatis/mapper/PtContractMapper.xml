@@ -64,6 +64,13 @@
 		WHERE "trainerId" = #{trainerId} AND "memberId" = #{memberId}
 	</select>
 	
+	<select id="getMemberNameByptContractId" resultType="string">
+		SELECT "mName"
+		FROM "PtContractDetail"
+		WHERE "personalTrainingId" = #{ptContractId}
+	</select>
+	
+	<!-- 중복 -->
 	<select id="selectTrainerById" parameterType="string" resultType="TrainerDTO">
 		SELECT t."trainerId",
 				a."name",

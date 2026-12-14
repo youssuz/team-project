@@ -2,9 +2,7 @@ package controller.routine;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,10 +13,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import model.dto.ExerciseCandidateDTO;
-import model.dto.PtContractDTO;
 import model.dto.RoutineDTO;
-import model.dto.RoutineItemDTO;
-import model.service.PtContractManager;
 import model.service.RoutineManager;
 
 public class CreateRoutineController implements Controller {

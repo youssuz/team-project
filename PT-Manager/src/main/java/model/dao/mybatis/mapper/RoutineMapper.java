@@ -48,6 +48,9 @@ public interface RoutineMapper {
     int updateRoutineItemSequence(
             @Param("sequence") int sequence,
             @Param("routineItemId") int routineItemId);
+    int updateRoutinePlan(
+            @Param("ptContractId") int ptContractId,
+            @Param("plan") RoutinePlanDTO plan);
     
     // 삭제
     int deleteRoutine(

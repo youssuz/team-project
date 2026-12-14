@@ -52,12 +52,19 @@ public class PtContractRepository {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         
         try {
-            int result = sqlSession.getMapper(PtContractMapper.class)
+            return sqlSession.getMapper(PtContractMapper.class)
                     .countPtRelation(trainerId, memberId);
-            return result;
         } finally {sqlSession.close();}
     }
-    
+
+    public String getMemberNameByptContractId(int ptContractId) {
+        SqlSession sqlSession = sqlSessionFactory.openSession();
+        
+        try {
+            return sqlSession.getMapper(PtContractMapper.class)
+                    .getMemberNameByptContractId(ptContractId);
+        } finally {sqlSession.close();}
+    }
     public TrainerDTO getTrainerById(String trainerId) {
 		SqlSession sqlSession = sqlSessionFactory.openSession();
 		try {

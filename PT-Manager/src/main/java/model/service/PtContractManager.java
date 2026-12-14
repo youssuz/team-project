@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.Map;
 
 import model.dao.mybatis.PtContractRepository;
-import model.dao.mybatis.RoutineRepository;
 import model.dto.PtContractDTO;
 import model.dto.TrainerDTO;
 import model.service.exception.PtContractNotFoundException;
@@ -18,12 +17,10 @@ import model.service.exception.PtContractNotFoundException;
 public class PtContractManager {
     private static PtContractManager contractMan = new PtContractManager();
     private PtContractRepository contractRepo;
-    private RoutineRepository routineRepo;
     
     public PtContractManager() {
             try {
                 contractRepo = new PtContractRepository();
-                routineRepo = new RoutineRepository();
         } catch (Exception e) {
             e.printStackTrace();
         }   
@@ -61,6 +58,9 @@ public class PtContractManager {
         return contractRepo.countPtRelation(trainerId, memberId);
     }
     
+    public String getMemberNameByptContractId(int ptContractId) throws SQLException {
+        return contractRepo.getMemberNameByptContractId(ptContractId);
+    }
     public TrainerDTO findTrainer(String trainerId) {
 		return contractRepo.getTrainerById(trainerId);
 	}
