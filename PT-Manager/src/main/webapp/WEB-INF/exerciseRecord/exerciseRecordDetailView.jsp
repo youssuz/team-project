@@ -64,7 +64,8 @@
 					</dl>
 
 					<div class="d-flex gap-2 border-top pt-3 mt-3">
-						<a href="<c:url value='/exerciseRecord/list' />" class="btn btn-outline-secondary">목록</a>
+						<a href="<c:url value='/exerciseRecord/list?memberId=${memberId}' />" class="btn btn-outline-secondary">목록</a>
+						<c:if test="${empty memberId}">	<%-- 트레이너는 수정/삭제 안 됨 --%>
 						<a href="<c:url value='/exerciseRecord/update?recordId=${exerciseRecord.exerciseRecordId}' />"
 							class="btn btn-dark">수정</a>
 						<form method="post" action="<c:url value='/exerciseRecord/delete' />" class="ms-auto"
@@ -72,6 +73,7 @@
 							<input type="hidden" name="recordId" value="${exerciseRecord.exerciseRecordId}">
 							<button type="submit" class="btn btn-outline-danger">삭제</button>
 						</form>
+						</c:if>
 					</div>
 				</div>
 			</div>
@@ -134,13 +136,14 @@
 													<input type="hidden" name="setIdx" value="${set.setIdx}">
 													<span class="badge text-bg-dark fw-normal me-1 mb-1">
 														${ss.count}세트 <fmt:formatNumber value="${set.weight}" pattern="#,##0.#" />kg × ${set.reps}회
-														<button type="submit" class="btn-close btn-close-white ms-1 align-middle" style="font-size: .5rem;" aria-label="삭제"></button>
+														<c:if test="${empty memberId}"><button type="submit" class="btn-close btn-close-white ms-1 align-middle" style="font-size: .5rem;" aria-label="삭제"></button></c:if>
 													</span>
 												</form>
 											</c:forEach>
 										</div>
 
 										<%-- 세트 추가 --%>
+										<c:if test="${empty memberId}">
 										<form method="post" action="<c:url value='/exerciseRecord/sets' />" class="input-group input-group-sm mt-2">
 											<input type="hidden" name="recordId" value="${exerciseRecord.exerciseRecordId}">
 											<input type="hidden" name="routineItemId" value="${item.routineItemId}">
@@ -150,6 +153,7 @@
 											<span class="input-group-text">회</span>
 											<button type="submit" class="btn btn-outline-dark">세트 추가</button>
 										</form>
+										</c:if>
 									</div>
 								</c:forEach>
 							</c:otherwise>

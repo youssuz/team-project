@@ -58,7 +58,8 @@
 					</dl>
 
 					<div class="d-flex gap-2 border-top pt-3 mt-3">
-						<a href="<c:url value='/dietRecord/list' />" class="btn btn-outline-secondary">목록</a>
+						<a href="<c:url value='/dietRecord/list?memberId=${memberId}' />" class="btn btn-outline-secondary">목록</a>
+						<c:if test="${empty memberId}">
 						<a href="<c:url value='/dietRecord/update?recordId=${dietRecord.dietRecordId}' />"
 							class="btn btn-dark">수정</a>
 						<form method="post" action="<c:url value='/dietRecord/delete' />" class="ms-auto"
@@ -66,6 +67,7 @@
 							<input type="hidden" name="recordId" value="${dietRecord.dietRecordId}">
 							<button type="submit" class="btn btn-outline-danger">삭제</button>
 						</form>
+						</c:if>
 					</div>
 				</div>
 			</div>
