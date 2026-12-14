@@ -1,13 +1,13 @@
 package model.dto;
 
 import java.sql.Date;
+import java.util.ArrayList;
 import java.util.List;
-
 
 /*
  * 추천 후보 운동 (R35)
- * - 특정 부위의 운동 종목 + 이 회원이 마지막으로 수행한 날짜
- * - lastDate가 null이면 한 번도 안 한 운동 → 우선 추천
+* - 운동 1개 + 점수 계산용 값 (마지막 수행일, 누적 횟수, 복합 여부, 트레이너 지도 여부)
+* - lastDate가 null / doneCount가 0이면 처음 해보는 운동
 */
 
 public class ExerciseCandidateDTO {
@@ -16,6 +16,52 @@ public class ExerciseCandidateDTO {
 	private int bodyPartId = 0;
 	private String bName = null;
 	private Date lastDate = null;
+	private int targetCount = 1;	// ExerciseTarget 행 수 (2 이상이면 복합운동)
+	private int doneCount = 0;		// 누적 수행 횟수 (0이면 처음 해보는 운동)
+	private boolean trainerTaught = false; // PT 계획에 포함된 적 있는 운동
+	private List<Integer> partIds = new ArrayList<Integer>(); // 자극 부위 id 전부
+	private double score = 0; 		// 추천 점수 (화면/디버깅용)
+	
+	public int getTargetCount() {
+		return targetCount;
+	}
+
+	public void setTargetCount(int targetCount) {
+		this.targetCount = targetCount;
+	}
+
+	public int getDoneCount() {
+		return doneCount;
+	}
+
+	public void setDoneCount(int doneCount) {
+		this.doneCount = doneCount;
+	}
+
+	public boolean isTrainerTaught() {
+		return trainerTaught;
+	}
+
+	public void setTrainerTaught(boolean trainerTaught) {
+		this.trainerTaught = trainerTaught;
+	}
+
+	public List<Integer> getPartIds() {
+		return partIds;
+	}
+
+	public void setPartIds(List<Integer> partIds) {
+		this.partIds = partIds;
+	}
+
+	public double getScore() {
+		return score;
+	}
+
+	public void setScore(double score) {
+		this.score = score;
+	}
+
 	
 	// Exercise domain과 통합
 	private String bNames = null; // LISTAGG ,로 구분한 bodyPart 이름들
@@ -78,6 +124,9 @@ public class ExerciseCandidateDTO {
 		this.lastDate = lastDate;
 	}
 
+	public boolean isCompound() { return targetCount >= 2; }
+	public boolean isNew() { return doneCount == 0; }
+	
 	// Exercise domain
     public String getDescription() {
         return description;

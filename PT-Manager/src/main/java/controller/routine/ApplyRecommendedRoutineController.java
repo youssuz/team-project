@@ -20,7 +20,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 public class ApplyRecommendedRoutineController implements Controller {
     /** TODO: 수지님이 만든 루틴 생성 폼 경로로 맞춰야함 (일단은 MVC설계서 기준으로 작성함 → /routine/createForm.jsp) */
-    private static final String ROUTINE_CREATE_FORM = "/WEB-INF/routine/createForm.jsp";
+    private static final String ROUTINE_CREATE_FORM = "/routine/routineForm.jsp";
 
     @Override
     public String execute(HttpServletRequest req, HttpServletResponse resp) throws Exception {
