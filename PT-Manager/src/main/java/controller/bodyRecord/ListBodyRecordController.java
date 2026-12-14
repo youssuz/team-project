@@ -6,6 +6,7 @@ import controller.utils.SessionUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import model.service.BodyRecordManager;
+import model.service.PtContractManager;
 
 /** GET /bodyRecord/list → bodyRecordList.jsp */
 public class ListBodyRecordController implements Controller {
@@ -16,6 +17,17 @@ public class ListBodyRecordController implements Controller {
         String userId = SessionUtils.getLoginUserId(req);
         if (userId == null) {
             return "redirect:/user/login";
+        }
+        // 트레이너가 담당 회원 기록 볼 때 (ptContract 목록에서 memberId 넘어옴)
+        String memberId = req.getParameter("memberId");
+        if (memberId != null && !memberId.equals("")) {
+            String role = (String) req.getSession().getAttribute("role");
+            if (!"TRAINER".equals(role)
+                    || PtContractManager.getInstance().countPtRelation(userId, memberId) == 0) {
+                return "redirect:/ptContract/list";
+            }
+            userId = memberId;
+            req.setAttribute("memberId", memberId);
         }
 
         Date startDate = null, endDate = null;
