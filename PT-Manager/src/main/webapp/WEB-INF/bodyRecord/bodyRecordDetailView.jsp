@@ -37,7 +37,7 @@
     <div class="flex-grow-1 p-4 overflow-auto bg-light">
 
         <div class="p-4 mb-4 rounded-4 bg-white shadow-sm">
-            <a href="${ctx}/bodyRecord/list" class="text-muted small text-decoration-none">&larr; 신체 기록 목록</a>
+            <a href="${ctx}/bodyRecord/list?memberId=${memberId}" class="text-muted small text-decoration-none">&larr; 신체 기록 목록</a>
             <h2 class="fw-bold mt-2 mb-1">신체 기록 상세</h2>
             <p class="mb-0 text-muted">${bodyRecord.measureDate} 측정 기록</p>
         </div>
@@ -99,12 +99,14 @@
                 <div class="card shadow-sm border-0 rounded-4">
                     <div class="card-body p-4 d-grid gap-2">
                         <h5 class="fw-bold mb-2">기록 관리</h5>
-                        <a href="${ctx}/bodyRecord/update?bodyId=${bodyRecord.bodyId}" class="btn btn-dark py-2 fw-bold rounded-3">수정</a>
-                        <form method="post" action="${ctx}/bodyRecord/delete" class="d-grid" onsubmit="return confirm('이 신체 기록을 삭제할까요? 삭제하면 되돌릴 수 없습니다.');">
-                            <input type="hidden" name="bodyId" value="${bodyRecord.bodyId}">
-                            <button type="submit" class="btn btn-outline-danger py-2 fw-bold rounded-3">삭제</button>
-                        </form>
-                        <a href="${ctx}/bodyRecord/list" class="btn btn-outline-secondary py-2 rounded-3">목록으로</a>
+                        <c:if test="${empty memberId}">
+                        	<a href="${ctx}/bodyRecord/update?bodyId=${bodyRecord.bodyId}" class="btn btn-dark py-2 fw-bold rounded-3">수정</a>
+                        	<form method="post" action="${ctx}/bodyRecord/delete" class="d-grid" onsubmit="return confirm('이 신체 기록을 삭제할까요? 삭제하면 되돌릴 수 없습니다.');">
+                            	<input type="hidden" name="bodyId" value="${bodyRecord.bodyId}">
+                            	<button type="submit" class="btn btn-outline-danger py-2 fw-bold rounded-3">삭제</button>
+                        	</form>
+                        </c:if>
+                        <a href="${ctx}/bodyRecord/list?memberId=${memberId}" class="btn btn-outline-secondary py-2 rounded-3">목록으로</a>
                     </div>
                 </div>
             </div>

@@ -40,9 +40,14 @@
         <div class="p-4 mb-4 rounded-4 bg-white shadow-sm d-flex justify-content-between align-items-center">
             <div>
                 <h2 class="fw-bold mb-1">신체 변화 기록</h2>
-                <p class="mb-0 text-muted">체중, 골격근량, 체지방률을 날짜별로 기록하고 변화를 확인하세요.</p>
+                <c:choose>
+    				<c:when test="${not empty memberId}"><p class="mb-0 text-muted"><c:out value="${memberId}" /> 회원의 신체 기록입니다.</p></c:when>
+    				<c:otherwise><p class="mb-0 text-muted">체중, 골격근량, 체지방률을 날짜별로 기록하고 변화를 확인하세요.</p></c:otherwise>
+				</c:choose>
             </div>
-            <a href="${ctx}/bodyRecord/register" class="btn btn-dark rounded-pill px-4 fw-bold">+ 기록 등록</a>
+            <c:if test="${empty memberId}">
+            	<a href="${ctx}/bodyRecord/register" class="btn btn-dark rounded-pill px-4 fw-bold">+ 기록 등록</a>
+            </c:if>
         </div>
 
         <!-- 요약 카드: 최근 기록 / 직전 대비 변화 -->
@@ -97,6 +102,7 @@
 
                         <!-- 기간 조회 -->
                         <form method="get" action="${ctx}/bodyRecord/list" class="row g-2 align-items-end mb-3">
+                        <input type="hidden" name="memberId" value="${memberId}">
                             <div class="col-sm-4">
                                 <label for="startDate" class="form-label small text-muted mb-1">시작일</label>
                                 <input type="date" id="startDate" name="startDate" class="form-control form-control-sm" value="${startDate}">
@@ -107,7 +113,7 @@
                             </div>
                             <div class="col-sm-4 d-flex gap-2">
                                 <button type="submit" class="btn btn-outline-dark btn-sm flex-grow-1">조회</button>
-                                <a href="${ctx}/bodyRecord/list" class="btn btn-outline-secondary btn-sm">전체</a>
+                                <a href="${ctx}/bodyRecord/list?memberId=${memberId}" class="btn btn-outline-secondary btn-sm">전체</a>
                             </div>
                         </form>
 
@@ -115,7 +121,9 @@
                             <c:when test="${empty bodyRecordList}">
                                 <div class="text-center text-muted py-5">
                                     <p class="mb-3">등록된 신체 기록이 없습니다.</p>
-                                    <a href="${ctx}/bodyRecord/register" class="btn btn-outline-dark btn-sm rounded-pill px-3">첫 기록 등록하기</a>
+                                    <c:if test="${empty memberId}">
+                                    	<a href="${ctx}/bodyRecord/register" class="btn btn-outline-dark btn-sm rounded-pill px-3">첫 기록 등록하기</a>
+                                    </c:if>
                                 </div>
                             </c:when>
                             <c:otherwise>
@@ -131,9 +139,9 @@
                                         </thead>
                                         <tbody>
                                             <c:forEach var="r" items="${bodyRecordList}">
-                                                <tr class="row-link" onclick="location.href='${ctx}/bodyRecord/view?bodyId=${r.bodyId}'">
+                                                <tr class="row-link" onclick="location.href='${ctx}/bodyRecord/view?bodyId=${r.bodyId}&memberId=${memberId}'">
                                                     <td>
-                                                        <a href="${ctx}/bodyRecord/view?bodyId=${r.bodyId}" class="text-dark text-decoration-none fw-semibold">${r.measureDate}</a>
+                                                        <a href="${ctx}/bodyRecord/view?bodyId=${r.bodyId}&memberId=${memberId}" class="text-dark text-decoration-none fw-semibold">${r.measureDate}</a>
                                                     </td>
                                                     <td class="text-end"><c:out value="${empty r.weight ? '-' : r.weight}" /></td>
                                                     <td class="text-end"><c:out value="${empty r.muscleMass ? '-' : r.muscleMass}" /></td>
