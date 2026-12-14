@@ -36,7 +36,7 @@ public class RoutineDAO {
             if (rs.next()) {
                 r.setRoutineId(routineId);
             	r.setRoutineName(rs.getString("routineName"));
-            	r.setCreatedDate(rs.getDate("createdDate"));
+            	r.setCreatedDate(rs.getDate("createdDate").toLocalDate());
             	r.setCreatorName(rs.getString("creatorName"));
             	r.setNote(rs.getString("note"));
             }
@@ -158,7 +158,7 @@ public class RoutineDAO {
             	RoutineDTO r = new RoutineDTO();
                 r.setRoutineId(rs.getInt("routineId"));
             	r.setRoutineName(rs.getString("routineName"));
-            	r.setCreatedDate(rs.getDate("createdDate"));
+            	r.setCreatedDate(rs.getDate("createDate").toLocalDate());
             	r.setCreatorName(rs.getString("creatorName"));
             	r.setNote(rs.getString("note"));
             	
@@ -193,7 +193,7 @@ public class RoutineDAO {
                     RoutineDTO r = new RoutineDTO();
                     r.setRoutineId(rs.getInt("routineId"));
                     r.setRoutineName(rs.getString("routineName"));
-                    r.setCreatedDate(rs.getDate("createdDate"));
+                    r.setCreatedDate(rs.getDate("createdDate").toLocalDate());
                     r.setCreatorName(rs.getString("creatorName"));
                     r.setNote(rs.getString("note"));
                 	

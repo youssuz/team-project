@@ -55,8 +55,8 @@
                                 </div>
                             </div>
                             <div class="mt-3">
-                                <button class="btn btn-outline-dark btn-sm rounded-pill px-3">운동 기록 추가</button>
-                                <button class="btn btn-outline-dark btn-sm rounded-pill px-3">식단 기록 추가</button>
+                                <button class="btn btn-outline-dark btn-sm rounded-pill px-3" onclick="location.href='<c:url value='/exerciseRecord/createForm' />'">운동 기록 추가</button>
+                                <button class="btn btn-outline-dark btn-sm rounded-pill px-3" onclick="location.href='<c:url value='/dietRecord/createForm' />'">식단 기록 추가</button>
                             </div>
                         </div>
                     </div>
@@ -98,7 +98,7 @@
                                 </div>
                             </div>
                             <div class="mt-3">
-                                <button class="btn btn-outline-dark btn-sm rounded-pill px-3">신체 기록 추가</button>
+                                <button class="btn btn-outline-dark btn-sm rounded-pill px-3" onclick="location.href='<c:url value='/bodyRecord/register' />'">신체 기록 추가</button>
                             </div>
                         </div>
                     </div>
@@ -139,7 +139,7 @@
                                 </table>
                             </div>
                             <div class="mt-3">
-                                <button class="btn btn-outline-dark btn-sm rounded-pill px-3">기간별 조회</button>
+                                <button class="btn btn-outline-dark btn-sm rounded-pill px-3" onclick="location.href='<c:url value='/exerciseRecord/list' />'">기간별 조회</button>
                             </div>
                         </div>
                     </div>

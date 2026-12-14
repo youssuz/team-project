@@ -62,6 +62,12 @@ public class ExerciseCandidateDTO {
 		this.score = score;
 	}
 
+	
+	// Exercise domain과 통합
+	private String bNames = null; // LISTAGG ,로 구분한 bodyPart 이름들
+	private List<String> bodyPartList = null;
+	private String description = null;
+	
 	public ExerciseCandidateDTO() {
 	}
 
@@ -72,7 +78,12 @@ public class ExerciseCandidateDTO {
 		this.bName = bName;
 		this.lastDate = lastDate;
 	}
-
+    public ExerciseCandidateDTO(int exerciseId, String eName, String description) {
+        super();
+        this.exerciseId = exerciseId;
+        this.eName = eName;
+        this.description = description;
+    }
 	public int getExerciseId() {
 		return exerciseId;
 	}
@@ -81,7 +92,7 @@ public class ExerciseCandidateDTO {
 		this.exerciseId = exerciseId;
 	}
 
-	public String getEName() {
+	public String getEName() { // EL ${exercise.eName} 으로 불러오지 못함
 		return eName;
 	}
 
@@ -116,6 +127,26 @@ public class ExerciseCandidateDTO {
 	public boolean isCompound() { return targetCount >= 2; }
 	public boolean isNew() { return doneCount == 0; }
 	
+	// Exercise domain
+    public String getDescription() {
+        return description;
+    }
+    public void setDescription(String description) {
+        this.description = description;
+    }
+    public String getbNames() {
+        return bNames;
+    }
+    public void setbNames(String bNames) {
+        this.bNames = bNames;
+    }
+    public List<String> getBodyPartList() {
+        return bodyPartList;
+    }
+    public void setBodyPartList(List<String> bodyPartList) {
+        this.bodyPartList = bodyPartList;
+    }
+
 	@Override
 	public String toString() {
 		return "ExerciseCandidateDTO [exerciseId=" + exerciseId + ", eName=" + eName + ", bodyPartId=" + bodyPartId

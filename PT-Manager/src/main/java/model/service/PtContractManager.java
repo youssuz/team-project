@@ -5,23 +5,25 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.ZoneId;
 import java.util.List;
 import java.util.Map;
 
 import model.dao.mybatis.PtContractRepository;
-import model.domain.Trainer;
+import model.dao.mybatis.RoutineRepository;
 import model.dto.PtContractDTO;
+import model.dto.TrainerDTO;
 import model.service.exception.PtContractNotFoundException;
 
 
 public class PtContractManager {
     private static PtContractManager contractMan = new PtContractManager();
     private PtContractRepository contractRepo;
+    private RoutineRepository routineRepo;
     
     public PtContractManager() {
             try {
                 contractRepo = new PtContractRepository();
+                routineRepo = new RoutineRepository();
         } catch (Exception e) {
             e.printStackTrace();
         }   
@@ -30,26 +32,38 @@ public class PtContractManager {
     public static PtContractManager getInstance() {
         return contractMan;
     }
+    // 생성
+    public int create(PtContractDTO contract) throws SQLException {
+        return contractRepo.create(contract);
+    }
+    // 삭제; plan 삭제
+    public int delete(int ptContractId) throws SQLException {
+        return contractRepo.delete(ptContractId);
+    }
     
+    // 계약 하나
     public PtContractDTO findPtContractByKey(Map<String, Object> param) throws SQLException, PtContractNotFoundException {
-        return contractRepo.getPtContractByKey(param);
+        PtContractDTO contract = contractRepo.getPtContractByKey(param);
+        if (contract == null)
+            throw new PtContractNotFoundException("해당 PT 계약이 없습니다.");
+        return contract;
     }
 
-    public List<PtContractDTO> findContracts(String userId) throws SQLException {
-        return contractRepo.getAllContracts(userId);
+    // 모든 계약
+    public List<PtContractDTO> findContractList(String trainer, String memberId) throws SQLException, PtContractNotFoundException {
+        List<PtContractDTO> contractList = contractRepo.getAllContracts(trainer, memberId);
+        if (contractList == null)
+            throw new PtContractNotFoundException("등록된 PT 계약이 없습니다.");
+        return contractList;
     }
     
     public int countPtRelation(String trainerId, String memberId) throws SQLException {
         return contractRepo.countPtRelation(trainerId, memberId);
     }
     
-    public Trainer getTrainerInfo(String trainerId) throws SQLException {
-        return contractRepo.getTrainerInfo(trainerId);
-    }
-    
-    public int create(PtContractDTO contract) throws SQLException {
-        return contractRepo.createContract(contract);
-    }
+    public TrainerDTO findTrainer(String trainerId) {
+		return contractRepo.getTrainerById(trainerId);
+	}
     
     public LocalDateTime findNextClassDate(String dayOfTheWeek, LocalDateTime time) {
         DayOfWeek targetDay = getParseDayofWeek(dayOfTheWeek);

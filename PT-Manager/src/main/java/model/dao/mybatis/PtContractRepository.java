@@ -8,9 +8,11 @@ import java.util.Map;
 import org.apache.ibatis.io.Resources;
 import org.apache.ibatis.session.*;
 
+import model.dao.mybatis.mapper.AccountMapper;
 import model.dao.mybatis.mapper.PtContractMapper;
-import model.domain.Trainer;
+import model.dao.mybatis.mapper.RoutineMapper;
 import model.dto.PtContractDTO;
+import model.dto.TrainerDTO;
 
 public class PtContractRepository {
     private SqlSessionFactory sqlSessionFactory = createSqlSessionFactory();
@@ -36,13 +38,13 @@ public class PtContractRepository {
         }finally {sqlSession.close();}
     }
 
-    public List<PtContractDTO> getAllContracts(String userId) {
+    public List<PtContractDTO> getAllContracts(String trainerId, String memberId) {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         
         try {
             // mapped statement에 parameter setting 질의 실행, 결과 객체 생성, 반환
             return sqlSession.getMapper(PtContractMapper.class)
-                    .getAllContracts(userId);
+                    .getAllContracts(trainerId, memberId);
         }finally {sqlSession.close();}
     }
     
@@ -56,23 +58,48 @@ public class PtContractRepository {
         } finally {sqlSession.close();}
     }
     
-    public Trainer getTrainerInfo(String trainerId) {
-        SqlSession sqlSession = sqlSessionFactory.openSession();
-        
-        try {
-            return sqlSession.getMapper(PtContractMapper.class)
-                    .getTrainerInfo(trainerId);
-        } finally {sqlSession.close();}
-    }
+    public TrainerDTO getTrainerById(String trainerId) {
+		SqlSession sqlSession = sqlSessionFactory.openSession();
+		try {
+			return sqlSession.getMapper(PtContractMapper.class).selectTrainerById(trainerId);
+		} finally {
+			sqlSession.close();
+		}
+	}
     
-    public int createContract(PtContractDTO contract) {
+    public int create(PtContractDTO contract) {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         
         try {
             int result = sqlSession.getMapper(PtContractMapper.class)
                     .createContract(contract);
-            if (result > 0) {sqlSession.commit();}
+            //회원 역할 변경
+            if (result > 0) {
+                sqlSession.getMapper(AccountMapper.class).updateRole(contract.getMemberId());
+                sqlSession.commit();}
+            else {sqlSession.rollback();}
             return result;
+        }  catch(Exception e) {
+            sqlSession.rollback();
+            throw e;
+        } finally {sqlSession.close();}
+    }
+    /* routinePlan과 ptContract 함께 삭제*/
+    public int delete(int ptContractId) {
+        SqlSession sqlSession = sqlSessionFactory.openSession();
+        
+        try {
+            // routinePlan 삭제
+            sqlSession.getMapper(RoutineMapper.class).deleteRoutineItemPlans(Map.of("ptContractId", ptContractId));
+            int result = sqlSession.getMapper(PtContractMapper.class)
+                    .deleteContract(ptContractId);
+            if (result > 0) {
+                sqlSession.commit();}
+            else {sqlSession.rollback();}
+            return result;
+        }  catch(Exception e) {
+            sqlSession.rollback();
+            throw e;
         } finally {sqlSession.close();}
     }
 }

@@ -8,21 +8,24 @@
 		"routineName", 
 		"createdDate", 
 		"creatorName", 
-		"note"
+		"note",
+		"creatorId"
 		FROM "RoutineDetail"
 		WHERE "routineId" = #{routineId}
 	</select>
 
 	<select id="getAllRoutineItems" resultType="RoutineItemDTO">
 		SELECT ri."routineItemId", 
-		"eName", 
-		LISTAGG("bName", ',') WITHIN GROUP(ORDER BY "bName") AS "bNames"
+			e."exerciseId",
+			e."eName", 
+			LISTAGG("bName", ',') WITHIN GROUP(ORDER BY "bName") AS "bNames"
 		FROM "RoutineItem" ri
-		JOIN "Exercise" e ON ri."exerciseId" = e."exerciseId" 
-		LEFT JOIN "ExerciseTarget" et ON ri."exerciseId" = et."exerciseId"
-		LEFT JOIN "BodyPart" bp ON et."bodyPartId" = bp."bodyPartId"
-		WHERE "routineId" = #{routineId}
-		GROUP BY ri."routineItemId", "sequence", "eName" ORDER BY "sequence"
+			JOIN "Exercise" e ON ri."exerciseId" = e."exerciseId" 
+			LEFT JOIN "ExerciseTarget" et ON ri."exerciseId" = et."exerciseId"
+			LEFT JOIN "BodyPart" bp ON et."bodyPartId" = bp."bodyPartId"
+		WHERE ri."routineId" = #{routineId}
+		GROUP BY ri."routineItemId", ri."sequence", e."eName", e."exerciseId"
+		ORDER BY ri."sequence"
 	</select>
 	
 	<select id="getAllRoutinePlans" resultType="RoutinePlanDTO">
@@ -40,24 +43,130 @@
 	</select>
 	
 	<select id="getAllRoutinesByRole" resultType="RoutineDTO">
-		SELECT DISTINCT "routineId", "routineName", "createdDate", "creatorName", "note"
+		SELECT DISTINCT "routineId", "routineName", "createdDate", "creatorName", "note", "creatorId"
 		FROM "RoutineDetail"
 		<where>
 			<choose>
 				<when test="role == 'PTMEMBER'">
-					"memberId" = #{userId}</when>
+					AND "memberId" = #{userId}</when>
 				<when test="role == 'TRAINER' or role == 'MEMBER'">
-					"creatorId" = #{userId}</when>
+					AND "creatorId" = #{userId}</when>
 				<otherwise>
 					AND 1 = 0
 				</otherwise>
 			</choose>
 		</where>
-		ORDER BY "routineId"
+		ORDER BY "routineName"
 	</select>
-		<select id="getRoutineMembers" resultType="String">
-		SELECT m."name"
+	
+	<select id="getRoutineMembers" resultType="map">
+		SELECT DISTINCT m."name" AS "name", r."personalTrainingId" As "ptContractId"
 		FROM "RoutineDetail" r JOIN "Account" m ON r."memberId" = m."userId"
-		WHERE "routineId" = #{routineId}
+		WHERE "routineId" = #{routineId} AND "trainerId" = #{trainerId}
 	</select>
+	
+	<select id="getRoutineMemberContractId" resultType="int">
+		SELECT DISTINCT "personalTrainingId" AS ptContractId
+		FROM "RoutineDetail"
+		WHERE "routineId" = #{routineId} AND "memberId" = #{memberId}
+	</select>
+	
+	<select id="getAllExcerises" resultType="ExerciseCandidateDTO">
+		SELECT e."exerciseId", e."eName", e."description", LISTAGG(bp."bName", ',') WITHIN GROUP(ORDER BY "bName") AS "bNames"
+		FROM "Exercise" e 
+		LEFT JOIN "ExerciseTarget" et ON e."exerciseId" = et."exerciseId"
+		LEFT JOIN "BodyPart" bp ON et."bodyPartId" = bp."bodyPartId"
+		GROUP BY e."exerciseId", e."eName", e."description"
+		ORDER BY "eName"
+	</select>
+	
+	<select id="countItemReferences" resultType="int">
+		SELECT count(*)
+		FROM "RoutineItemPlan" rip LEFT OUTER JOIN "PerformedSet" p ON ("routineItemId")
+		WHERE rip."routineItemId" = #{routineItemId}
+	</select>
+	
+	<!-- 생성 -->
+	<insert id="createRoutine" parameterType="RoutineDTO">
+		<selectKey keyProperty="routineId" resultType="int" order="BEFORE">
+			SELECT "comm_seq".NEXTVAL FROM DUAL
+		</selectKey>
+		INSERT INTO "Routine" ("routineId", "routineName", "createdDate", "note", "creatorId")
+		VALUES (#{routineId}, #{routineName, jdbcType=VARCHAR}, #{createdDate, jdbcType=DATE}, #{note, jdbcType=VARCHAR}, #{creatorId})
+	</insert>
+	
+	<insert id="createRoutineItem">
+		INSERT INTO "RoutineItem" ("routineItemId", "sequence", "routineId", "exerciseId")
+		VALUES ("comm_seq".NEXTVAL, #{sequence, jdbcType=NUMERIC}, #{routineId}, #{exerciseId})
+	</insert>
+	
+	<insert id="createRoutineItemPlan">
+		INSERT INTO "RoutineItemPlan" ("personalTrainingId", "routineItemId", "targetWeight", "targetReps", "targetSets")
+		VALUES (#{ptContractId}, #{plan.routineItemId}, #{plan.targetWeight, jdbcType=NUMERIC}, #{plan.targetReps, jdbcType=NUMERIC}, #{plan.targetSets, jdbcType=NUMERIC})
+	</insert>
+	
+	<!-- 수정 -->
+	<update id="updateRoutine" parameterType="RoutineDTO">
+		UPDATE "Routine"
+		SET "routineName" = #{routineName}, "note" = #{note}
+		WHERE "routineId" = #{routineId} AND "creatorId" = #{creatorId}
+	</update>
+	
+	<update id="updateRoutineItemSequence">
+		UPDATE "RoutineItem"
+		SET "sequence" = #{sequence}
+		WHERE "routineItemId" = #{routineItemId}
+	</update>
+	
+	<!-- 삭제 -->
+	<delete id="deleteRoutine" parameterType="map">
+		DELETE FROM "Routine"
+		WHERE "routineId" = #{routineId} AND "creatorId" = #{creatorId}
+	</delete>
+	
+	<delete id="deleteRoutineItem" parameterType="map">
+		DELETE FROM "RoutineItem"
+		<where>
+			<choose>
+				<when test="routineItemId != null">
+					"routineItemId"= #{routineItemId}
+				</when>
+				<when test="routineId != null">
+					"routineId" = #{routineId}
+				</when>
+				<otherwise>
+					1 = 0
+				</otherwise>
+			</choose>
+		</where>
+	</delete>
+	
+	<delete id="deleteRoutinePlanByItemId" parameterType="int">
+		DELETE FROM "RoutineItemPlan"
+		WHERE "routineItemId"= #{routineItemId}
+	</delete>
+	
+	<delete id="deleteRoutineItemPlans" parameterType="map">
+	    DELETE FROM "RoutineItemPlan"
+	    <where>
+	        <choose>
+	            <when test="routineId != null">
+	                "routineItemId" IN (
+	                    SELECT "routineItemId"
+	                    FROM "RoutineItem"
+	                    WHERE "routineId" = #{routineId}
+	                )
+	                <if test="ptContractId != null">
+	                    AND "personalTrainingId" = #{ptContractId}
+	                </if>
+	            </when>
+	            <when test="ptContractId != null">
+                		AND "personalTrainingId" = #{ptContractId}
+            		</when>
+	            <otherwise>
+	                1 = 0
+	            </otherwise>
+	        </choose>
+    		</where>
+	</delete>
 </mapper>

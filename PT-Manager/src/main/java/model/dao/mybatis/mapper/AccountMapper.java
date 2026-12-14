@@ -24,4 +24,8 @@ public interface AccountMapper {
 	public int deleteAccount(String userId);
 	
 	public int updateAccount(AccountDTO account);
+	
+	public int updateRole(String userId);
+	
+	public int insertTrainer(String userId);
 }
