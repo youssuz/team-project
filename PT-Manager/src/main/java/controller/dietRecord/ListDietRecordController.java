@@ -10,9 +10,10 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import model.service.DietRecordManager;
+import model.service.PtContractManager;
 import model.dto.DietRecordDTO;
 
-/* 식단 기록 목록 - GET /dietRecord/list?startDate=&endDate= */
+/* 식단 기록 목록 - GET /dietRecord/list?startDate=&endDate=&memberId= */
 public class ListDietRecordController implements Controller {
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
@@ -22,6 +23,18 @@ public class ListDietRecordController implements Controller {
 		}
 		String userId = UserSessionUtils.getLoginUserId(session);
 		request.setAttribute("curUserId", userId);
+
+		// 트레이너가 담당 회원 기록 볼 때 (ptContract 목록에서 memberId 넘어옴)
+		String memberId = request.getParameter("memberId");
+		if (memberId != null && !memberId.equals("")) {
+			String role = (String) session.getAttribute("role");
+			PtContractManager ptManager = PtContractManager.getInstance();
+			if (!"TRAINER".equals(role) || ptManager.countPtRelation(userId, memberId) == 0) {
+				return "redirect:/ptContract/list";	// 담당 회원 아니면 못 봄
+			}
+			userId = memberId;
+			request.setAttribute("memberId", memberId);
+		}
 
 		DietRecordManager manager = DietRecordManager.getInstance();
 		List<DietRecordDTO> dietRecordList;

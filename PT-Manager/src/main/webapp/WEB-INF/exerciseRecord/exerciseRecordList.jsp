@@ -33,9 +33,14 @@
 			<div class="p-4 mb-4 rounded-4 bg-white shadow-sm d-flex justify-content-between align-items-center">
 				<div>
 					<h2 class="fw-bold mb-1">운동 기록</h2>
-					<p class="mb-0 text-muted">날짜별 운동 기록을 확인하세요.</p>
+					<c:choose>
+						<c:when test="${not empty memberId}"><p class="mb-0 text-muted"><c:out value="${memberId}" /> 회원의 운동 기록입니다.</p></c:when>
+						<c:otherwise><p class="mb-0 text-muted">날짜별 운동 기록을 확인하세요.</p></c:otherwise>
+					</c:choose>
 				</div>
-				<a href="<c:url value='/exerciseRecord/createForm' />" class="btn btn-dark rounded-pill px-4">기록 추가</a>
+				<c:if test="${empty memberId}">	<%-- 트레이너는 조회만 --%>
+					<a href="<c:url value='/exerciseRecord/createForm' />" class="btn btn-dark rounded-pill px-4">기록 추가</a>
+				</c:if>
 			</div>
 
 			<c:if test="${searchFailed}">
@@ -45,6 +50,7 @@
 			<div class="card shadow-sm border-0 rounded-4 mb-4">
 				<div class="card-body p-4">
 					<form method="get" action="<c:url value='/exerciseRecord/list' />" class="row g-3 align-items-end">
+						<input type="hidden" name="memberId" value="<c:out value='${memberId}' />">
 						<div class="col-sm-4">
 							<label for="startDate" class="form-label small text-muted">시작일</label>
 							<input type="date" id="startDate" name="startDate" class="form-control"
@@ -57,7 +63,7 @@
 						</div>
 						<div class="col-sm-4 d-flex gap-2">
 							<button type="submit" class="btn btn-outline-dark">조회</button>
-							<a href="<c:url value='/exerciseRecord/list' />" class="btn btn-link text-muted">초기화</a>
+							<a href="<c:url value='/exerciseRecord/list?memberId=${memberId}' />" class="btn btn-link text-muted">초기화</a>
 						</div>
 					</form>
 				</div>
@@ -84,7 +90,7 @@
 									<tbody>
 										<c:forEach var="r" items="${exerciseRecordList}">
 											<tr>
-												<td><a href="<c:url value='/exerciseRecord/detail?recordId=${r.exerciseRecordId}' />"
+												<td><a href="<c:url value='/exerciseRecord/detail?recordId=${r.exerciseRecordId}&memberId=${memberId}' />"
 													class="fw-bold text-decoration-none"><fmt:formatDate value="${r.exerciseDate}" pattern="yyyy-MM-dd" /></a></td>
 												<td><c:choose>
 														<c:when test="${empty r.routineType}">-</c:when>
