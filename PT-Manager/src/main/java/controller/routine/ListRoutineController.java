@@ -36,8 +36,8 @@ public class ListRoutineController implements Controller {
         if (role.equals("PTMEMBER"))
                 canCreateRoutine = false;
         
-        List<RoutineDTO> routineList = manager.findRoutineList(userId, role); 
-        // List<User> userList = manager.findUserList(currentPage, countPerPage);
+        String keyword = request.getParameter("keyword");
+        List<RoutineDTO> routineList = manager.findRoutineList(userId, role, keyword); 
 
         Map<Integer, Integer> itemCounts = new HashMap<>(); // routine 당 item 갯수
         Map<Integer, List<String>> bodyPartsByRoutine = new HashMap<>(); // routine 당 운동 부위
@@ -57,7 +57,6 @@ public class ListRoutineController implements Controller {
             }
             bodyPartsByRoutine.put(routineId, List.copyOf(bodyParts));
         }
-        
 
         // userList 객체와 현재 로그인한 사용자 ID를 request에 저장하여 전달
         request.setAttribute("curUserId", userId);
@@ -66,8 +65,7 @@ public class ListRoutineController implements Controller {
         request.setAttribute("canCreateRoutine", canCreateRoutine);
         request.setAttribute("itemCounts", itemCounts);
         request.setAttribute("bodyPartsByRoutine", bodyPartsByRoutine);
-//        request.setAttribute("curUserId", 
-//                UserSessionUtils.getLoginUserId(request.getSession()));     
+        request.setAttribute("keyword", keyword);
 
         // 사용자 리스트 화면으로 이동(forwarding)
         return "/routine/routineList.jsp";        

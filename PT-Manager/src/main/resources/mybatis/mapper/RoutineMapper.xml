@@ -55,6 +55,9 @@
 					AND 1 = 0
 				</otherwise>
 			</choose>
+			<if test="keyword != null and keyword != ''">
+			    AND LOWER("routineName") LIKE '%' || LOWER(#{keyword}) || '%'
+			</if>
 		</where>
 		ORDER BY "routineName"
 	</select>

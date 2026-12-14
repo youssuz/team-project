@@ -21,7 +21,8 @@ public interface RoutineMapper {
     
     List<RoutineDTO> getAllRoutinesByRole(
             @Param("userId") String userId, 
-            @Param("role") String role);
+            @Param("role") String role,
+            @Param("keyword") String keyword);
     
     List<Map<String, Object>> getRoutineMembers(
             @Param("routineId") int routineId,

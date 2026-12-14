@@ -54,6 +54,9 @@
                             <input type="search" id="keyword" name="keyword" class="form-control" placeholder="루틴명 입력" value="<c:out value='${keyword}' />">
                         </div>
                         <div class="col-auto">
+                        		<c:if test="${not empty keyword}">
+						        <a href="<c:url value='/routine/list' />" class="btn btn-outline-secondary">초기화</a>
+							</c:if>
                             <button type="submit" class="btn btn-primary">검색</button>
                         </div>
                     </form>

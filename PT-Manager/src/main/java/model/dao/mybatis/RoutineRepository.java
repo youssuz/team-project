@@ -67,12 +67,12 @@ public class RoutineRepository {
     }
     
     /*role에 따라 루틴 반환*/
-    public List<RoutineDTO> getAllRoutinesByRole(String userId, String role) {
+    public List<RoutineDTO> getAllRoutinesByRole(String userId, String role, String keyword) {
         SqlSession sqlSession = sqlSessionFactory.openSession();
         
         try {
             // mapped statement에 parameter setting 질의 실행, 결과 객체 생성, 반환
-            return sqlSession.getMapper(RoutineMapper.class).getAllRoutinesByRole(userId, role);
+            return sqlSession.getMapper(RoutineMapper.class).getAllRoutinesByRole(userId, role, keyword);
         } finally {
         		sqlSession.close();
         	}
