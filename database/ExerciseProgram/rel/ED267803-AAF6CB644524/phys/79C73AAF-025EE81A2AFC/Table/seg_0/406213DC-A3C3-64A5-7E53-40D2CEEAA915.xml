@@ -1,0 +1,54 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev12c class="oracle.dbtools.crest.model.design.storage.oracle.v12c.TableProxyOraclev12c" name="Routine" directorySegmentName="seg_0" id="406213DC-A3C3-64A5-7E53-40D2CEEAA915">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:13:53 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="creatorId" id="13BCEF2F-A8F6-F20A-DF06-D4001BD86233">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:13:53 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="createdDate" id="7BAFF210-6E7C-70E3-4CD0-A27652755CD6">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:13:53 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<defaultValue>SYSDATE</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="note" id="A5C64602-6E5E-403D-C931-56099D14BC8B">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:13:53 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="routineId" id="B9A7B901-F38A-E7E9-E948-BFB6BE3566C4">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:13:53 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="routineName" id="D326B5D7-9F76-15E9-D952-69A39C73D61B">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:13:53 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="createRoutine" id="772B2786-5F74-23E6-8C85-352D3711C3C3">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:13:53 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="Routine_PK" id="CBFE8DC7-05E3-5350-8AB9-3B2184E9647D">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:13:53 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev12c>

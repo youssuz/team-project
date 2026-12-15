@@ -1,0 +1,119 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="BE347E71-FD4F-5B3B-FB72-8224591D24F6" name="BodyRecord">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 04:29:30 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="139D5E1C-8211-959D-02B9-BB719DE92CE2" value="false"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="bodyRecordId" id="7AA9BE5D-20F2-B154-4087-989A4C759A29">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 04:29:41 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="139D5E1C-8211-959D-02B9-BB719DE92CE2" value="false"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="mesureDate" id="E7E46415-467C-670D-B28A-0F507E8B8E88">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 04:30:37 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="139D5E1C-8211-959D-02B9-BB719DE92CE2" value="false"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="muscleMass" id="98B40985-487B-D78E-2DF9-2214F70E09E0">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 04:30:47 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="139D5E1C-8211-959D-02B9-BB719DE92CE2" value="false"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="bodyFatRate" id="AEECDA46-D202-2D5C-29E9-CA184D56E9C5">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 04:30:51 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="139D5E1C-8211-959D-02B9-BB719DE92CE2" value="false"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="weight" id="D47CEEC4-3E4C-19D6-A133-DDCE08029282">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 04:30:56 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="139D5E1C-8211-959D-02B9-BB719DE92CE2" value="false"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="userId" id="B5FCEE40-18BA-2996-A923-D3BFCDEF4F12">
+<createdBy>DWU</createdBy>
+<createdTime>2026-10-26 08:31:08 UTC</createdTime>
+<generatorID>5B622E5C-F0EC-6A17-10B3-4E2C5EE1526D</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="139D5E1C-8211-959D-02B9-BB719DE92CE2" value="false"/>
+</engineerTo>
+<referedAttribute>B2BFB592-8AAB-51A4-8049-B63E436A0E68</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="E9DF46BC-F5D3-5D66-4629-CD4B6E2AC5D4" name="BodyRecord PK">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 04:30:32 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="139D5E1C-8211-959D-02B9-BB719DE92CE2" value="false"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>7AA9BE5D-20F2-B154-4087-989A4C759A29</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

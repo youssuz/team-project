@@ -1,0 +1,43 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev12c class="oracle.dbtools.crest.model.design.storage.oracle.v12c.TableProxyOraclev12c" name="ExerciseTarget" directorySegmentName="seg_0" id="0D7457D8-82F2-C8DD-06A5-F78CD65812D0">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:13:53 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="exerciseId" id="3E2C7EC7-B6CE-46BC-0EF6-EED91B917137">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:13:53 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="bodyPartId" id="9C2279F9-B97B-0E50-6247-6568B5FA9BDF">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:13:53 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="ExerciseTarget_Exercise_FK" id="9061A454-B00D-BBBB-0DC8-6B4DD0B38BF4">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:13:53 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ForeignKey>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="ExerciseTarget_BodyPart_FK" id="A68C8160-4C2F-A252-FD8D-73DF7FF6FE95">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:13:53 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="ExerciseTarget_PK" id="353AF585-3F70-33B7-A024-4FD6D240DD1B">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:13:53 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev12c>

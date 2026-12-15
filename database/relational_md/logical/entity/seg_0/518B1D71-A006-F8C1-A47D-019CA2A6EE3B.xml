@@ -1,0 +1,125 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="518B1D71-A006-F8C1-A47D-019CA2A6EE3B" name="PersonalTraining">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 03:44:25 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+<engineerTo>
+<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="personalTrainingId" id="356B7659-17FA-A7C1-CCEB-EC65A1EE2FA4">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 04:00:26 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+<engineerTo>
+<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="membershipStartDate" id="D0C1D15C-0CD4-C2B3-60C7-CBB25520FAB5">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 04:15:01 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+<engineerTo>
+<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="membershipEndDate" id="6549311E-AAC2-108F-BD20-58ECDEF2FA36">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 04:15:15 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+<engineerTo>
+<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="dayOfTheWeek" id="55D0FCCA-7882-E2DE-C9E9-DCE3F6366E42">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 04:15:31 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+<engineerTo>
+<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="trainingTime" id="2B2B99DA-D0AB-74D4-5C08-3856E5156986">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 04:15:50 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+<engineerTo>
+<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="memberId" id="787EB2FE-BB5A-CB2C-DA71-A7FE89C5CA61">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 04:00:48 UTC</createdTime>
+<generatorID>E6160729-322B-6A02-0353-C7F04A7C8E61</generatorID>
+<ownerDesignName>relational_md</ownerDesignName>
+<engineerTo>
+<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="true"/>
+</engineerTo>
+<referedAttribute>6BCA76D6-A8FD-84CF-9F32-785B47DF6C27</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="trainerId" id="6E47CC3F-F69A-35F3-B3E4-D0723F8AF771">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 04:01:14 UTC</createdTime>
+<generatorID>B8CD6856-35BD-2CA1-0EB3-6B2D7AB4E01C</generatorID>
+<ownerDesignName>relational_md</ownerDesignName>
+<engineerTo>
+<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="true"/>
+</engineerTo>
+<referedAttribute>2CC80203-5BDB-42A0-86DA-9303FA290E1E</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="3FBB18C9-E28D-09BB-5778-BEE06C352CA6" name="PersonalTraining PK">
+<createdBy>USER</createdBy>
+<createdTime>2026-10-24 03:46:53 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+<engineerTo>
+<item key="909F6226-9F4F-3F38-FD30-ED48278E888F" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>356B7659-17FA-A7C1-CCEB-EC65A1EE2FA4</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

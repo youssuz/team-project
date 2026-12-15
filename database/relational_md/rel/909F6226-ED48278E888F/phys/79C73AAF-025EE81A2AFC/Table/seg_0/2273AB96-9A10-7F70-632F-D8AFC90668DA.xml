@@ -1,0 +1,64 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev12c class="oracle.dbtools.crest.model.design.storage.oracle.v12c.TableProxyOraclev12c" name="Account" directorySegmentName="seg_0" id="2273AB96-9A10-7F70-632F-D8AFC90668DA">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="name" id="26F732CE-D0EB-2A5E-9B13-5D56C57CD4E3">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="userId" id="5F786915-D80F-8F05-6384-98201F93744F">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+<defaultValue>user_id_seq.NEXTVAL</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="phone" id="80F5C9EB-2F46-4C95-6B20-A83BC86D2F44">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="password" id="95A880BD-C46E-62E8-6F9E-A725321C06D4">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="role" id="A61DE0BC-BCBF-84E1-7DAA-0B5B142DD705">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="height" id="AC435B4F-28E7-FBC0-5315-EF83A40D9A32">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="email" id="EAA78E58-F610-D95B-DC4E-320C7B5E310F">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<indexProxies>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="Account__UQ_email" id="D5F7065A-F43C-F398-2FD9-D6BCAAA6B0A3">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</IndexProxy>
+</indexProxies>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="Account_PK" id="7A221A3F-8F04-D6A8-2080-FA348B470D2D">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev12c>

@@ -1,0 +1,74 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="B7E4AB1D-B249-FBE0-6B96-4D33E415AB92" name="Exercise">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>0787E382-46AA-56FE-ED51-3671A5DAA1A7</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="exerciseId" id="F7974931-722C-0858-CA18-71C64719B973">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>464E26F6-34C6-00BA-F91A-4EA7F4E47BB0</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<defaultValue>exercise_id_seq.NEXTVAL</defaultValue>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="eName" id="D546FB4F-7926-ADCF-57EF-1A3CA667B42D">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>4BF9B829-29CF-3FB6-AB3E-60791732FB7D</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>60</dataTypeSize>
+<ownDataTypeParameters>60,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="description" id="6561E8B5-61B5-FDFD-25EF-45A507F91A80">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>C3AD3D79-7329-8527-20B8-81161D190130</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1000</dataTypeSize>
+<ownDataTypeParameters>1000,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="650664BE-CA9E-95A7-4DCB-A0335864142C" name="Exercise_PK">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 12:59:21 UTC</createdTime>
+<generatorID>A429C0B7-2CF4-40B7-B33C-632FFF418F34</generatorID>
+<ownerDesignName>database_pt</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="F7974931-722C-0858-CA18-71C64719B973"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="50B4E0E4-0EBA-BCF5-A51B-00E15251C0DD" name="Exercise_UQ_eName">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-25 14:32:30 UTC</createdTime>
+<ownerDesignName>database_pt</ownerDesignName>
+<indexState>Unique Plain Index</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D546FB4F-7926-ADCF-57EF-1A3CA667B42D"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

@@ -1,0 +1,44 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev12c class="oracle.dbtools.crest.model.design.storage.oracle.v12c.TableProxyOraclev12c" name="Exercise" directorySegmentName="seg_0" id="B7E4AB1D-B249-FBE0-6B96-4D33E415AB92">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="description" id="6561E8B5-61B5-FDFD-25EF-45A507F91A80">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="eName" id="D546FB4F-7926-ADCF-57EF-1A3CA667B42D">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="exerciseId" id="F7974931-722C-0858-CA18-71C64719B973">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+<defaultValue>exercise_id_seq.NEXTVAL</defaultValue>
+</ColumnProxy>
+</columnProxies>
+<indexProxies>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="Exercise_UQ_eName" id="50B4E0E4-0EBA-BCF5-A51B-00E15251C0DD">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+</IndexProxy>
+</indexProxies>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="Exercise_PK" id="650664BE-CA9E-95A7-4DCB-A0335864142C">
+<createdBy>SAMSUNG</createdBy>
+<createdTime>2026-10-26 00:24:19 UTC</createdTime>
+<ownerDesignName>relational_md</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev12c>

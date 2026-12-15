@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="CE1C064D-C456-335F-9C3D-524D576EA77F" containerWithKeyObject="27C514BB-D129-A38E-8BEC-0D123F13FBB8" localFKIndex="64006E66-6402-5486-1F1A-BB2F8D252BA0" name="ExerciseRecord_Account_FK">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>88C85465-B034-F862-06DB-7772746F2941</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<referredTableLongName>Account</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>FFE8EF6E-683D-AEFC-1A01-7881FAAB8480</referredTableID>
+<keyObject>037390A1-5B32-01A8-BC24-7059E70ADDF5</keyObject>
+<referredKeyID>037390A1-5B32-01A8-BC24-7059E70ADDF5</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>userId</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

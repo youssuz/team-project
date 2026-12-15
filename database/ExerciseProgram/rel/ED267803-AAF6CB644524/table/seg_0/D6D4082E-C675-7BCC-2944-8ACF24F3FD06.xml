@@ -1,0 +1,185 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="D6D4082E-C675-7BCC-2944-8ACF24F3FD06" name="PersonalTraining">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>518B1D71-A006-F8C1-A47D-019CA2A6EE3B</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="personalTrainingId" id="EA675A95-F468-A5C2-6690-FE136FBE365F">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>356B7659-17FA-A7C1-CCEB-EC65A1EE2FA4</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="membershipStartDate" id="B8E67877-B0B3-E9FB-56F9-19D306C40FBC">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>D0C1D15C-0CD4-C2B3-60C7-CBB25520FAB5</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<defaultValue>SYSDATE</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<defaultOntNull>true</defaultOntNull>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="membershipEndDate" id="01329515-6BF8-BD4F-E3A2-771D567BB507">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>6549311E-AAC2-108F-BD20-58ECDEF2FA36</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="dayOfTheWeek" id="B8AA2171-DE4A-2046-27EC-D0FF35D52A13">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>55D0FCCA-7882-E2DE-C9E9-DCE3F6366E42</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<listOfValues>
+<valueDef value="FRI" description="Friday"/>
+<valueDef value="MON" description="Monday"/>
+<valueDef value="SAT" description="Saturday"/>
+<valueDef value="SUN" description="Sunday"/>
+<valueDef value="THU" description="Thursday"/>
+<valueDef value="TUE" description="Tuesday"/>
+<valueDef value="WED" description="Wednesday"/>
+</listOfValues>
+<defaultValue>MON</defaultValue>
+<ownDataTypeParameters>10,,</ownDataTypeParameters>
+<defaultOntNull>true</defaultOntNull>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="trainingTime" id="143A8E65-2174-1950-1CA2-A51D2C9F417E">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>2B2B99DA-D0AB-74D4-5C08-3856E5156986</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT014</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="note" id="675C6A8E-3704-DDD9-4A66-645F5AD4AB7F">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>059DE473-EA10-D361-31D8-125233AAB93F</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>1000</dataTypeSize>
+<ownDataTypeParameters>1000,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="trainerId" id="86B7A6D9-0848-12A0-A238-ABF07CA105A0">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>FC621820-AEC5-ECA0-B107-6D19FEF016F6</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>40</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="7FAE0157-EAE5-A177-C16A-5F51B1877CC6" referredColumn="6609D3E6-9C54-BB93-58BA-1F1DBAF0C00E"/>
+</associations>
+</Column>
+<Column name="memberId" id="106F7BEE-3B2B-922B-85FA-39FAB832CCAE">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>769B22FE-9CD6-AF4A-CA53-60512455C9EB</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>40</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="F0153CC9-B9A3-1EE2-D5A5-6A54531C9DAF" referredColumn="F2349504-A5C9-9837-A7F6-7F6A4694EEF9"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="52AEB1CA-2CAF-975F-FE83-524AA59CF1AE" name="PersonalTraining_PK">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>3FBB18C9-E28D-09BB-5778-BEE06C352CA6</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="EA675A95-F468-A5C2-6690-FE136FBE365F"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="0B557525-49C6-1CD5-6FDF-73D01AA35054" name="PersonalTraining_trainerId_IDX">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:55:48 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="86B7A6D9-0848-12A0-A238-ABF07CA105A0"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="7DD80D26-4B18-0920-47C2-18AE72AF1875" name="PersonalTraining_memberId_IDX">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:55:48 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="106F7BEE-3B2B-922B-85FA-39FAB832CCAE"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="20CE029B-CF11-4864-F0FC-B494EE6ACAD3" name="PT_Member_FK">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>C5A2BAF4-6003-A1BC-280B-B0B374C9E920</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="106F7BEE-3B2B-922B-85FA-39FAB832CCAE"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="4BADED1B-6859-C850-9B70-9F7BBA6C4853" name="PT_Trainer_FK">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>B8CD6856-35BD-2CA1-0EB3-6B2D7AB4E01C</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="86B7A6D9-0848-12A0-A238-ABF07CA105A0"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

@@ -1,0 +1,129 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="A123ABF4-8243-1DB7-5A62-37511EB9143C" name="RoutineItemPlan">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>58D365FD-3E72-23B6-C43E-64B8345880E2</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="routineItemId" id="28A15837-81FF-C97C-E1E8-EB4161562D48">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>FE1FFCDE-CAEA-99EA-2545-B6628C73843E</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="9A30E501-83F1-9577-B72F-8CF983EEBDCC" referredColumn="EEE7050B-B743-0247-28F3-A4E80D0744D3"/>
+</associations>
+</Column>
+<Column name="targetWeight" id="AD8B948A-EA92-9793-3E4D-076357B457F5">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>D8357E8B-9DEA-04EF-D398-D0A6396FA7B5</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>4</dataTypePrecision>
+<dataTypeScale>1</dataTypeScale>
+<ownDataTypeParameters>,4,1</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="targetReps" id="163A1FC3-648B-48F6-B8F9-5A188B68E718">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>37D380FA-CCB7-3EB0-5A31-80B8F5591BFA</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,3,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="targetSets" id="B0B5ADDB-E865-E14E-FD3C-B2123CEA404F">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>EE6CF78A-3E1C-699C-B362-A088A648D777</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>2</dataTypePrecision>
+<ownDataTypeParameters>,2,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="personalTrainingId" id="57050E4D-A598-2E62-64C9-4FD9F537E5F1">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>A7D87F09-7CE0-B1B0-F3F2-2CFA0DD8DD50</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="30CA6D8F-EA52-123D-5E05-54D5B30B6D2B" referredColumn="EA675A95-F468-A5C2-6690-FE136FBE365F"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="5A409EC0-283C-17AD-8BB1-3FDD04B9AA22" name="RoutinePlan_PK">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>69076B05-AFE0-20F0-0538-07268398D802</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="28A15837-81FF-C97C-E1E8-EB4161562D48"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="A115192C-2666-41B0-24F5-A9FA1AC95CFB" name="RoutineItemPlan__IDX">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-05 16:56:09 UTC</createdTime>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="57050E4D-A598-2E62-64C9-4FD9F537E5F1"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="0B732129-3A42-9E4B-C6C1-162CCE059061" name="RoutineItemPlan_PT_FK">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>AA00EA58-23A6-C088-CBBA-DD403098E71A</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="57050E4D-A598-2E62-64C9-4FD9F537E5F1"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="1975D964-0C5C-EC18-47D4-06755B51D019" name="RoutineItemPlan_RoutineItem_FK">
+<createdBy>USER</createdBy>
+<createdTime>2026-11-03 12:38:10 UTC</createdTime>
+<generatorID>A2613653-BAE0-7024-6A19-A426A197C04A</generatorID>
+<ownerDesignName>ExerciseProgram</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="28A15837-81FF-C97C-E1E8-EB4161562D48"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>
