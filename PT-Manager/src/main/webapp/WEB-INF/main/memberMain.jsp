@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -19,7 +20,7 @@
         <div class="flex-grow-1 p-4 overflow-auto bg-light">
             <div class="p-4 mb-4 rounded-4 bg-white shadow-sm">
                 <h2 class="fw-bold">안녕하세요, ${loginUserName} 회원님!</h2>
-                <p class="mb-0 text-muted">추천 루틴 중 하나를 골라 오늘 운동을 시작해보세요.</p>
+                <p class="mb-0 text-muted">오늘의 기록과 내 루틴을 확인해보세요.</p>
             </div>
             <div class="row g-4 mb-4">
                 <div class="col-lg-6">
@@ -28,14 +29,8 @@
                             <h5 class="fw-bold mb-1">오늘 기록 현황</h5>
                             <div class=mb-3></div>
                             <div class="d-flex justify-content-between text-center">
-                                <div><small class="text-muted">섭취 칼로리</small>
-                                    <p class="fs-5 fw-bold mb-0 text-success">1,450 kcal</p>
-                                </div>
-                                <div><small class="text-muted">소모 칼로리</small>
-                                    <p class="fs-5 fw-bold mb-0 text-danger">450 kcal</p>
-                                </div>
                                 <div><small class="text-muted">운동 시간</small>
-                                    <p class="fs-5 fw-bold mb-0 text-primary">55분</p>
+                                    <p class="fs-5 fw-bold mb-0 text-primary">${todayMinutes}분</p>
                                 </div>
                             </div>
                             <div class="mt-3">
@@ -52,13 +47,13 @@
                             <p class="text-muted small mb-3">지난주 대비</p>
                             <div class="d-flex justify-content-between text-center">
                                 <div><small class="text-muted">체중</small>
-                                    <p class="fw-bold mb-0 text-danger">-0.5 kg</p>
+                                    <p class="fw-bold mb-0"><c:choose><c:when test="${empty weightDiff}">-</c:when><c:otherwise><fmt:formatNumber value="${weightDiff}" pattern="+0.0;-0.0" /> kg</c:otherwise></c:choose></p>
                                 </div>
                                 <div><small class="text-muted">골격근량</small>
-                                    <p class="fw-bold mb-0 text-primary">+0.3 kg</p>
+                                    <p class="fw-bold mb-0"><c:choose><c:when test="${empty muscleDiff}">-</c:when><c:otherwise><fmt:formatNumber value="${muscleDiff}" pattern="+0.0;-0.0" /> kg</c:otherwise></c:choose></p>
                                 </div>
                                 <div><small class="text-muted">체지방률</small>
-                                    <p class="fw-bold mb-0 text-danger">-0.4 %</p>
+                                    <p class="fw-bold mb-0"><c:choose><c:when test="${empty fatDiff}">-</c:when><c:otherwise><fmt:formatNumber value="${fatDiff}" pattern="+0.0;-0.0" /> %</c:otherwise></c:choose></p>
                                 </div>
                             </div>
                             <div class="mt-3">
@@ -73,16 +68,21 @@
                     <div class="card shadow-sm border-0 rounded-4 h-100">
                         <div class="card-body p-4">
                             <h5 class="fw-bold mb-1">내 루틴 목록</h5>
-                            <p class="text-muted small mb-3">이전에 생성한 모든 루틴</p>
+                            <p class="text-muted small mb-3">내가 만든 루틴 (최대 5개 표시)</p>
                             <ul class="list-group list-group-flush">
-                                <li class="list-group-item d-flex justify-content-between align-items-center py-3"><span>가슴·삼두 루틴</span><span><button class="btn btn-outline-dark btn-sm rounded-pill px-3">수정</button> <button class="btn btn-outline-dark btn-sm rounded-pill px-3">복사</button> <button class="btn btn-outline-danger btn-sm rounded-pill px-3">삭제</button> </span></li>
-                                <li
-                                class="list-group-item d-flex justify-content-between align-items-center py-3"><span>등·이두 루틴</span><span><button class="btn btn-outline-dark btn-sm rounded-pill px-3">수정</button> <button class="btn btn-outline-dark btn-sm rounded-pill px-3">복사</button> <button class="btn btn-outline-danger btn-sm rounded-pill px-3">삭제</button> </span></li>
-                                    <li
-                                    class="list-group-item d-flex justify-content-between align-items-center py-3"><span>어깨 루틴</span><span><button class="btn btn-outline-dark btn-sm rounded-pill px-3">수정</button> <button class="btn btn-outline-dark btn-sm rounded-pill px-3">복사</button> <button class="btn btn-outline-danger btn-sm rounded-pill px-3">삭제</button> </span></li>
+                                <c:forEach var="routine" items="${routineList}" end="4">
+                                	<li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                                		<a href="<c:url value='/routine/view?routineId=${routine.routineId}' />"><c:out value="${routine.routineName}" /></a>
+                                		<a href="<c:url value='/routine/update?routineId=${routine.routineId}' />" class="btn btn-outline-dark btn-sm rounded-pill px-3">수정</a>
+                                	</li>
+                                </c:forEach>
+                                <c:if test="${empty routineList}">
+                                	<li class="list-group-item text-center text-muted py-4">등록된 루틴이 없습니다.</li>
+                                </c:if>
                             </ul>
                             <div class="mt-3">
-                                <button class="btn btn-dark btn-sm rounded-pill px-3">+ 새 루틴</button>
+                                <a href="<c:url value='/routine/create' />" class="btn btn-dark btn-sm rounded-pill px-3">+ 새 루틴</a>
+                                <a href="<c:url value='/routine/list' />" class="btn btn-outline-dark btn-sm rounded-pill px-3">전체 보기</a>
                             </div>
                         </div>
                     </div>
@@ -102,21 +102,18 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr>
-                                            <td>11/28</td>
-                                            <td>가슴·삼두 루틴</td>
-                                            <td>55분</td>
-                                        </tr>
-                                        <tr>
-                                            <td>11/26</td>
-                                            <td>등·이두 루틴</td>
-                                            <td>60분</td>
-                                        </tr>
-                                        <tr>
-                                            <td>11/24</td>
-                                            <td>어깨 루틴</td>
-                                            <td>45분</td>
-                                        </tr>
+                                    	<c:forEach var="record" items="${exerciseRecordList}" end="2">
+                                    		<tr>
+                                    			<td><c:out value="${record.exerciseDate}" /></td>
+                                    			<td><c:out value="${record.routineName}" default="루틴 없음" /></td>
+                                    			<td><c:choose><c:when test="${empty record.duration}">-</c:when><c:otherwise>${record.duration}분</c:otherwise></c:choose></td>
+                                    		</tr>
+                                    	</c:forEach>
+                                    	<c:if test="${empty exerciseRecordList}">
+                                    		<tr>
+                                    			<td colspan="3" class="text-center text-muted py-4">운동 기록이 없습니다.</td>
+                                    		</tr>
+                                    	</c:if>
                                     </tbody>
                                 </table>
                             </div>

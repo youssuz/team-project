@@ -10,6 +10,7 @@ import controller.bodyRecord.*;
 import controller.dietRecord.*;
 import controller.exercise.ListExerciseController;
 import controller.exerciseRecord.*;
+import controller.main.MemberMainController;
 import controller.main.PtMemberMainController;
 import controller.main.TrainerMainController;
 import controller.ptContract.*;
@@ -27,7 +28,7 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
     public void initMapping() {
     	mappings.put("/main/mainHome", new ForwardController("/main/mainHome.jsp"));
     	mappings.put("/main/trainerMain", new TrainerMainController());
-		mappings.put("/main/memberMain", new ForwardController("/main/memberMain.jsp"));
+		mappings.put("/main/memberMain", new MemberMainController());
 		mappings.put("/main/ptMemberMain", new PtMemberMainController());
 		
     	mappings.put("/user/login", new LoginController());
