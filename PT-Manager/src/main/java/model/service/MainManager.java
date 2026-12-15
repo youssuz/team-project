@@ -1,6 +1,7 @@
 package model.service;
 
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.util.List;
 
 import model.dao.mybatis.MainRepository;
@@ -8,12 +9,12 @@ import model.dao.mybatis.PtContractRepository;
 import model.dto.PtContractDTO;
 import model.service.exception.PtContractNotFoundException;
 
-public class TrainerMainManager {
-	private static TrainerMainManager mainMan = new TrainerMainManager();
+public class MainManager {
+	private static MainManager mainMan = new MainManager();
 	private MainRepository mainRepo;
 	private PtContractRepository contractRepo;
 	
-	private TrainerMainManager() {
+	private MainManager() {
 		try {
 			mainRepo = new MainRepository();
 			contractRepo = new PtContractRepository();
@@ -22,7 +23,7 @@ public class TrainerMainManager {
 		}
 	}
 	
-	public static TrainerMainManager getInstance() {
+	public static MainManager getInstance() {
 		return mainMan;
 	}
 	
@@ -38,4 +39,30 @@ public class TrainerMainManager {
     	}
     	return activeContractList;
     }
+    
+    public int getCountWithoutAnyRoutine(String trainerId) {
+    	return mainRepo.getCountWithoutAnyRoutine(trainerId);
+    }
+    
+    public int countExpiringSoonMembers(List<PtContractDTO> activeContractList) {
+    	if (activeContractList == null || activeContractList.isEmpty()) {
+    		return 0;
+    	}
+    	
+    	LocalDate today = LocalDate.now();
+    	LocalDate sevenDaysLater = today.plusDays(7);
+    	int expiringSoonCount = 0;
+    	
+    	for (PtContractDTO contract : activeContractList) {
+    		LocalDate endDate = contract.getEndDate();
+    		
+    		if (endDate != null && !endDate.isBefore(today) && !endDate.isAfter(sevenDaysLater)) {
+    			expiringSoonCount++;
+    		}
+    	}
+    	
+    	return expiringSoonCount;
+    }
+    
+    
 }

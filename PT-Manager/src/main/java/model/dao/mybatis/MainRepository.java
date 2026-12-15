@@ -9,6 +9,7 @@ import org.apache.ibatis.session.SqlSessionFactory;
 import org.apache.ibatis.session.SqlSessionFactoryBuilder;
 
 import model.dao.mybatis.mapper.MainMapper;
+import model.dao.mybatis.mapper.RoutineMapper;
 
 public class MainRepository {
 	private SqlSessionFactory sqlSessionFactory;
@@ -32,4 +33,13 @@ public class MainRepository {
 			sqlSession.close();
 		}
 	}
-}
+	
+	public int getCountWithoutAnyRoutine(String trainerId) {
+		SqlSession sqlSession = sqlSessionFactory.openSession();
+		try {
+			return sqlSession.getMapper(RoutineMapper.class).getCountWithoutAnyRoutine(trainerId);
+		} finally {
+			sqlSession.close();
+		}
+	}
+} 

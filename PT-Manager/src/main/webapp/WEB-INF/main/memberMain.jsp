@@ -22,23 +22,7 @@
                 <p class="mb-0 text-muted">추천 루틴 중 하나를 골라 오늘 운동을 시작해보세요.</p>
             </div>
             <div class="row g-4 mb-4">
-                <div class="col-lg-7">
-                    <div class="card shadow-sm border-0 rounded-4 h-100">
-                        <div class="card-body p-4">
-                            <h5 class="fw-bold mb-1">오늘의 추천 루틴</h5>
-                            <p class="text-muted small mb-3">운동 기록을 분석한 시스템 추천 항목 중 선택해서 수행하세요.</p>
-                            <div class="alert alert-warning py-2 small">최근 2주간 <b>하체</b> 수행 빈도가 낮아 하체 종목을 우선 추천합니다. (신체 정보 참고)</div>
-                            <ul class="list-group list-group-flush mb-3">
-                                <li class="list-group-item d-flex justify-content-between py-3"><span>스쿼트</span><span class="badge bg-secondary">4세트 × 10회 · 60kg</span></li>
-                                <li class="list-group-item d-flex justify-content-between py-3"><span>레그 프레스</span><span class="badge bg-secondary">3세트 × 12회 · 100kg</span></li>
-                                <li class="list-group-item d-flex justify-content-between py-3"><span>레그 컬</span><span class="badge bg-secondary">3세트 × 15회 · 30kg</span></li>
-                            </ul>
-                            <button class="btn btn-dark btn-sm rounded-pill px-3">이 루틴 수행하기</button>
-                            <button class="btn btn-outline-dark btn-sm rounded-pill px-3">내 루틴으로 저장</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-5">
+                <div class="col-lg-6">
                     <div class="card shadow-sm border-0 rounded-4 h-100">
                         <div class="card-body p-4">
                             <h5 class="fw-bold mb-1">오늘 기록 현황</h5>
@@ -57,26 +41,6 @@
                             <div class="mt-3">
                                 <button class="btn btn-outline-dark btn-sm rounded-pill px-3" onclick="location.href='<c:url value='/exerciseRecord/createForm' />'">운동 기록 추가</button>
                                 <button class="btn btn-outline-dark btn-sm rounded-pill px-3" onclick="location.href='<c:url value='/dietRecord/createForm' />'">식단 기록 추가</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row g-4 mb-4">
-                <div class="col-lg-6">
-                    <div class="card shadow-sm border-0 rounded-4 h-100">
-                        <div class="card-body p-4">
-                            <h5 class="fw-bold mb-1">내 루틴 목록</h5>
-                            <p class="text-muted small mb-3">이전에 생성한 모든 루틴</p>
-                            <ul class="list-group list-group-flush">
-                                <li class="list-group-item d-flex justify-content-between align-items-center py-3"><span>가슴·삼두 루틴</span><span><button class="btn btn-outline-dark btn-sm rounded-pill px-3">수정</button> <button class="btn btn-outline-dark btn-sm rounded-pill px-3">복사</button> <button class="btn btn-outline-danger btn-sm rounded-pill px-3">삭제</button> </span></li>
-                                <li
-                                class="list-group-item d-flex justify-content-between align-items-center py-3"><span>등·이두 루틴</span><span><button class="btn btn-outline-dark btn-sm rounded-pill px-3">수정</button> <button class="btn btn-outline-dark btn-sm rounded-pill px-3">복사</button> <button class="btn btn-outline-danger btn-sm rounded-pill px-3">삭제</button> </span></li>
-                                    <li
-                                    class="list-group-item d-flex justify-content-between align-items-center py-3"><span>어깨 루틴</span><span><button class="btn btn-outline-dark btn-sm rounded-pill px-3">수정</button> <button class="btn btn-outline-dark btn-sm rounded-pill px-3">복사</button> <button class="btn btn-outline-danger btn-sm rounded-pill px-3">삭제</button> </span></li>
-                            </ul>
-                            <div class="mt-3">
-                                <button class="btn btn-dark btn-sm rounded-pill px-3">+ 새 루틴</button>
                             </div>
                         </div>
                     </div>
@@ -105,7 +69,25 @@
                 </div>
             </div>
             <div class="row g-4 mb-4">
-                <div class="col-lg-12">
+                <div class="col-lg-6">
+                    <div class="card shadow-sm border-0 rounded-4 h-100">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-1">내 루틴 목록</h5>
+                            <p class="text-muted small mb-3">이전에 생성한 모든 루틴</p>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between align-items-center py-3"><span>가슴·삼두 루틴</span><span><button class="btn btn-outline-dark btn-sm rounded-pill px-3">수정</button> <button class="btn btn-outline-dark btn-sm rounded-pill px-3">복사</button> <button class="btn btn-outline-danger btn-sm rounded-pill px-3">삭제</button> </span></li>
+                                <li
+                                class="list-group-item d-flex justify-content-between align-items-center py-3"><span>등·이두 루틴</span><span><button class="btn btn-outline-dark btn-sm rounded-pill px-3">수정</button> <button class="btn btn-outline-dark btn-sm rounded-pill px-3">복사</button> <button class="btn btn-outline-danger btn-sm rounded-pill px-3">삭제</button> </span></li>
+                                    <li
+                                    class="list-group-item d-flex justify-content-between align-items-center py-3"><span>어깨 루틴</span><span><button class="btn btn-outline-dark btn-sm rounded-pill px-3">수정</button> <button class="btn btn-outline-dark btn-sm rounded-pill px-3">복사</button> <button class="btn btn-outline-danger btn-sm rounded-pill px-3">삭제</button> </span></li>
+                            </ul>
+                            <div class="mt-3">
+                                <button class="btn btn-dark btn-sm rounded-pill px-3">+ 새 루틴</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
                     <div class="card shadow-sm border-0 rounded-4 h-100">
                         <div class="card-body p-4">
                             <h5 class="fw-bold mb-1">최근 운동 기록</h5>

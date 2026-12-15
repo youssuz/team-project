@@ -74,6 +74,17 @@
 		WHERE "routineId" = #{routineId} AND "trainerId" = #{trainerId}
 	</select>
 	
+	<select id="getCountWithoutAnyRoutine" parameterType="string" resultType="int">
+	    SELECT COUNT(DISTINCT c."memberId") AS cnt
+	    FROM "PtContractDetail" c
+	    LEFT JOIN "RoutineDetail" r 
+	     	ON c."memberId" = r."memberId"
+	    	AND r."creatorId" = #{trainerId}
+	    WHERE c."trainerId" = #{trainerId}
+	      	AND c."status" = 'ACTIVE'
+	      	AND r."routineId" IS NULL
+	</select>
+	
 	<select id="getRoutineMemberContractId" resultType="int">
 		SELECT DISTINCT "personalTrainingId" AS ptContractId
 		FROM "RoutineDetail"

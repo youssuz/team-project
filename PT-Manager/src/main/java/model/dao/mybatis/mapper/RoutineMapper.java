@@ -31,6 +31,9 @@ public interface RoutineMapper {
             @Param("routineId") int routineId,
             @Param("memberId") String memberId);
     
+    int getCountWithoutAnyRoutine(
+    		@Param("trainerId") String trainerId);
+    
     List<ExerciseDTO> getAllExcerises();
     
     int countItemReferences(int routineItemId);

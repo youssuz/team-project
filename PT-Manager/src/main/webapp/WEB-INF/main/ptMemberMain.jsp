@@ -27,9 +27,11 @@
                         <div class="card-body p-4">
                             <h5 class="fw-bold mb-1">내 담당 트레이너</h5>
                             <div class=mb-3></div>
-                            <p class="fs-5 fw-bold mb-1">김트레이너</p>
-                            <p class="text-muted small mb-3">010-0000-0000 · 세종 보람동로 13</p>
-                            <button class="btn btn-outline-dark btn-sm rounded-pill px-3">트레이너 정보</button>
+                            <p class="fs-5 fw-bold mb-1">${trainer.name }</p>
+                            <p class="text-muted small mb-3">${trainer.phone } · ${trainer.email }</p>
+                            <button class="btn btn-outline-dark btn-sm rounded-pill px-3" onclick="location.href='${pageContext.request.contextPath}/ptContract/view'">
+                            	트레이너 정보
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -39,11 +41,11 @@
                             <h5 class="fw-bold mb-1">PT 이용 현황</h5>
                             <div class=mb-3></div>
                             <div class="d-flex justify-content-between text-center">
-                                <div><small class="text-muted">남은 횟수</small>
-                                    <p class="fs-3 fw-bold mb-0 text-primary">7회</p>
+                                <div><small class="text-muted">시작일</small>
+                                    <p class="fs-5 fw-bold mb-0 mt-2 ">${activeContract.startDate }</p>
                                 </div>
                                 <div><small class="text-muted">만료일</small>
-                                    <p class="fs-5 fw-bold mb-0 mt-2">2026-12-31</p>
+                                    <p class="fs-3 fw-bold mb-0 text-primary">${activeContract.endDate }</p>
                                 </div>
                             </div>
                         </div>
@@ -54,34 +56,21 @@
                         <div class="card-body p-4">
                             <h5 class="fw-bold mb-1">다음 PT 수업</h5>
                             <div class=mb-3></div>
-                            <p class="fs-5 fw-bold mb-1">내일(11/30) 19:00</p>
-                            <p class="text-muted small mb-0">김트레이너 · 하체 집중</p>
+                            <c:choose>
+                            	<c:when test="${not empty nextClassFormatted }">
+                            		<p class="fs-5 fw-bold mb-1">${nextClassFormatted }</p>
+                            		<p class="text-muted small mb-0">
+                            			${activeContract.tName }
+                            			<c:if test="${not empty activeContract.note }">${activeContract.note }</c:if>
+                            		</p>
+                            	</c:when>
+                            </c:choose>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="row g-4 mb-4">
-                <div class="col-lg-7">
-                    <div class="card shadow-sm border-0 rounded-4 h-100">
-                        <div class="card-body p-4">
-                            <h5 class="fw-bold mb-1">오늘의 배정 루틴</h5>
-                            <p class="text-muted small mb-3">김트레이너가 배정한 루틴입니다.</p>
-                            <ul class="list-group list-group-flush">
-                                <li class="list-group-item d-flex justify-content-between align-items-center py-3">
-                                    <label class="d-flex align-items-center gap-2 mb-0">
-                                        <input class="form-check-input mt-0" type="checkbox"><span>바벨 스쿼트</span></label><span class="badge bg-secondary">4세트 × 10회 · 60kg</span></li>
-                                <li class="list-group-item d-flex justify-content-between align-items-center py-3">
-                                    <label class="d-flex align-items-center gap-2 mb-0">
-                                        <input class="form-check-input mt-0" type="checkbox"><span>레그 프레스</span></label><span class="badge bg-secondary">3세트 × 12회 · 100kg</span></li>
-                                <li class="list-group-item d-flex justify-content-between align-items-center py-3">
-                                    <label class="d-flex align-items-center gap-2 mb-0">
-                                        <input class="form-check-input mt-0" type="checkbox"><span>런지</span></label><span class="badge bg-secondary">3세트 × 12회 · 20kg</span></li>
-                            </ul>
-                            <p class="text-muted small mt-3 mb-0">✔ 완료 체크한 운동은 운동 기록으로 자동 저장됩니다.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-5">
+                <div class="col-lg-6">
                     <div class="card shadow-sm border-0 rounded-4 h-100">
                         <div class="card-body p-4">
                             <h5 class="fw-bold mb-1">오늘 기록 현황</h5>
@@ -104,12 +93,34 @@
                         </div>
                     </div>
                 </div>
+                <div class="col-lg-6">
+                    <div class="card shadow-sm border-0 rounded-4 h-100">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-1">신체 변화 (주간)</h5>
+                            <p class="text-muted small mb-3">지난주 대비</p>
+                            <div class="d-flex justify-content-between text-center">
+                                <div><small class="text-muted">체중</small>
+                                    <p class="fw-bold mb-0 text-danger">-0.5 kg</p>
+                                </div>
+                                <div><small class="text-muted">골격근량</small>
+                                    <p class="fw-bold mb-0 text-primary">+0.3 kg</p>
+                                </div>
+                                <div><small class="text-muted">체지방률</small>
+                                    <p class="fw-bold mb-0 text-danger">-0.4 %</p>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <button class="btn btn-outline-dark btn-sm rounded-pill px-3">신체 기록 추가</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="row g-4 mb-4">
                 <div class="col-lg-6">
                     <div class="card shadow-sm border-0 rounded-4 h-100">
                         <div class="card-body p-4">
-                            <h5 class="fw-bold mb-1">배정받은 루틴 목록</h5>
+                            <h5 class="fw-bold mb-1">루틴 목록</h5>
                             <div class=mb-3></div>
                             <div class="table-responsive">
                                 <table class="table align-middle mb-0">
@@ -145,45 +156,6 @@
                                     </tbody>
                                 </table>
                             </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="card shadow-sm border-0 rounded-4 h-100">
-                        <div class="card-body p-4">
-                            <h5 class="fw-bold mb-1">신체 변화 (주간)</h5>
-                            <p class="text-muted small mb-3">지난주 대비</p>
-                            <div class="d-flex justify-content-between text-center">
-                                <div><small class="text-muted">체중</small>
-                                    <p class="fw-bold mb-0 text-danger">-0.5 kg</p>
-                                </div>
-                                <div><small class="text-muted">골격근량</small>
-                                    <p class="fw-bold mb-0 text-primary">+0.3 kg</p>
-                                </div>
-                                <div><small class="text-muted">체지방률</small>
-                                    <p class="fw-bold mb-0 text-danger">-0.4 %</p>
-                                </div>
-                            </div>
-                            <div class="mt-3">
-                                <button class="btn btn-outline-dark btn-sm rounded-pill px-3">신체 기록 추가</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row g-4 mb-4">
-                <div class="col-lg-6">
-                    <div class="card shadow-sm border-0 rounded-4 h-100">
-                        <div class="card-body p-4">
-                            <h5 class="fw-bold mb-1">시스템 추천 루틴</h5>
-                            <p class="text-muted small mb-3">참고용 추천입니다. 수행은 배정 루틴 위주로 진행됩니다.</p>
-                            <div class="alert alert-warning py-2 small">최근 2주간 <b>하체</b> 수행 빈도가 낮아 하체 종목을 우선 추천합니다. (신체 정보 참고)</div>
-                            <ul class="list-group list-group-flush mb-3">
-                                <li class="list-group-item d-flex justify-content-between py-3"><span>스쿼트</span><span class="badge bg-secondary">4세트 × 10회 · 60kg</span></li>
-                                <li class="list-group-item d-flex justify-content-between py-3"><span>레그 프레스</span><span class="badge bg-secondary">3세트 × 12회 · 100kg</span></li>
-                                <li class="list-group-item d-flex justify-content-between py-3"><span>레그 컬</span><span class="badge bg-secondary">3세트 × 15회 · 30kg</span></li>
-                            </ul>
-                            <button class="btn btn-outline-dark btn-sm rounded-pill px-3">추천 루틴 보기</button>
                         </div>
                     </div>
                 </div>
