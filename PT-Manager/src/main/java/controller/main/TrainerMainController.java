@@ -1,7 +1,6 @@
 package controller.main;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -17,7 +16,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import model.dto.PtContractDTO;
 import model.dto.RoutineDTO;
-import model.service.PtContractManager;
 import model.service.RoutineManager;
 import model.service.MainManager;
 import model.service.exception.PtContractNotFoundException;
@@ -33,7 +31,6 @@ public class TrainerMainController implements Controller {
 		String memberId = UserSessionUtils.getLoginUserId(session);
 		
 		MainManager manager = MainManager.getInstance();
-		PtContractManager contractManager = PtContractManager.getInstance();
 		RoutineManager routineManager = RoutineManager.getInstance();
 	
 		request.setAttribute("ptMemberCount", manager.getPtMemberCount(memberId));
@@ -43,26 +40,28 @@ public class TrainerMainController implements Controller {
 			List<PtContractDTO> activeContractList = manager.findActiveContractList(memberId, null);
 			request.setAttribute("activeContractList", activeContractList);
 			
-			LocalDate today = LocalDate.now();
-			DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
-			
+			String todayShort = LocalDate.now().getDayOfWeek().name().substring(0, 3);
+
 			List<Map<String, String>> todayScheduleList = new ArrayList<>();
-			
+
 			for (PtContractDTO contract : activeContractList) {
-				if (contract.getDayOfTheWeek() != null && contract.getTrainingAt() != null) {
-					LocalDateTime nextClassDate = contractManager.findNextClassDate(contract.getDayOfTheWeek(), contract.getTrainingAt());
-					
-					if (nextClassDate != null && nextClassDate.toLocalDate().equals(today)) {
-						Map<String, String> schedule = new HashMap<>();
-						schedule.put("time", nextClassDate.format(timeFormatter));
-						schedule.put("memberName", contract.getmName());
-						todayScheduleList.add(schedule);
-					}
-				}
+			    String contractDay = contract.getDayOfTheWeek(); 
+
+			    if (contractDay != null && contractDay.toUpperCase().contains(todayShort)) {
+			        Map<String, String> schedule = new HashMap<>();
+			        
+			        String timeStr = "-";
+			        if (contract.getTrainingAt() != null) {
+			            timeStr = contract.getTrainingAt().format(DateTimeFormatter.ofPattern("HH:mm"));
+			        }
+			        
+			        schedule.put("time", timeStr);
+			        schedule.put("memberName", contract.getmName());
+			        todayScheduleList.add(schedule);
+			    }
 			}
-			
-			todayScheduleList.sort(Comparator.comparing(s->s.get("time")));
-			
+			todayScheduleList.sort(Comparator.comparing(s -> s.get("time")));
+
 			request.setAttribute("todayScheduleList", todayScheduleList);
 			request.setAttribute("todayClassCount", todayScheduleList.size());
 			

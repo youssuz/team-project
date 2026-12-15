@@ -8,11 +8,4 @@
 		FROM "PtContractDetail"
 		WHERE "trainerId" = #{trainerId} AND "status" = 'ACTIVE'
 	</select>
-	
-	<!-- 오늘 PT 수업 수 조회 -->
-	<select id="selectTodayPTCount" parameterType="string" resultType="int">
-		
-	</select>
-	
-	<!-- 루틴 미배정 회원 수 조회 -->
 </mapper>

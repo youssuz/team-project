@@ -1,7 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -20,7 +21,7 @@
         <div class="flex-grow-1 p-4 overflow-auto bg-light">
             <div class="p-4 mb-4 rounded-4 bg-white shadow-sm">
                 <h2 class="fw-bold">안녕하세요, ${loginUserName} 회원님!</h2>
-                <p class="mb-0 text-muted">오늘의 기록과 내 루틴을 확인해보세요.</p>
+                <p class="mb-0 text-muted">추천 루틴 중 하나를 골라 오늘 운동을 시작해보세요.</p>
             </div>
             <div class="row g-4 mb-4">
                 <div class="col-lg-6">
@@ -29,8 +30,13 @@
                             <h5 class="fw-bold mb-1">오늘 기록 현황</h5>
                             <div class=mb-3></div>
                             <div class="d-flex justify-content-between text-center">
-                                <div><small class="text-muted">운동 시간</small>
-                                    <p class="fs-5 fw-bold mb-0 text-primary">${todayMinutes}분</p>
+                                <div>
+                                	<small class="text-muted">섭취 칼로리</small>
+									<p class="fs-5 fw-bold mb-0 text-success"><fmt:formatNumber value="${not empty intakeCalorie ? intakeCalorie : 0}" pattern="#,###" /> kcal</p>                               
+								</div>
+                                <div>
+                                	<small class="text-muted">운동 시간</small>
+                                    <p class="fs-5 fw-bold mb-0 text-primary">${totalDuration }분</p>
                                 </div>
                             </div>
                             <div class="mt-3">
@@ -45,17 +51,50 @@
                         <div class="card-body p-4">
                             <h5 class="fw-bold mb-1">신체 변화 (주간)</h5>
                             <p class="text-muted small mb-3">지난주 대비</p>
-                            <div class="d-flex justify-content-between text-center">
-                                <div><small class="text-muted">체중</small>
-                                    <p class="fw-bold mb-0"><c:choose><c:when test="${empty weightDiff}">-</c:when><c:otherwise><fmt:formatNumber value="${weightDiff}" pattern="+0.0;-0.0" /> kg</c:otherwise></c:choose></p>
-                                </div>
-                                <div><small class="text-muted">골격근량</small>
-                                    <p class="fw-bold mb-0"><c:choose><c:when test="${empty muscleDiff}">-</c:when><c:otherwise><fmt:formatNumber value="${muscleDiff}" pattern="+0.0;-0.0" /> kg</c:otherwise></c:choose></p>
-                                </div>
-                                <div><small class="text-muted">체지방률</small>
-                                    <p class="fw-bold mb-0"><c:choose><c:when test="${empty fatDiff}">-</c:when><c:otherwise><fmt:formatNumber value="${fatDiff}" pattern="+0.0;-0.0" /> %</c:otherwise></c:choose></p>
-                                </div>
-                            </div>
+                            <c:choose>
+                            	<c:when test="${not empty bodyChange }">
+                            		<div class="d-flex justify-content-between text-center">
+		                                <div>
+		                                	<small class="text-muted">체중</small>
+		                                    <p class="fw-bold mb-0 ${bodyChange.weightDiff <= 0 ? 'text-danger' : 'text-primary'}">
+						                        <c:choose>
+						                            <c:when test="${not empty bodyChange.weightDiff}">
+						                                ${bodyChange.weightDiff > 0 ? '+' : ''}${bodyChange.weightDiff} kg
+						                            </c:when>
+						                            <c:otherwise>-</c:otherwise>
+						                        </c:choose>
+						                    </p>
+		                                </div>
+		                                <div>
+		                                	<small class="text-muted">골격근량</small>
+		                                	<p class="fw-bold mb-0 ${bodyChange.muscleDiff >= 0 ? 'text-primary' : 'text-danger'}">
+						                        <c:choose>
+						                            <c:when test="${not empty bodyChange.muscleDiff}">
+						                                ${bodyChange.muscleDiff > 0 ? '+' : ''}${bodyChange.muscleDiff} kg
+						                            </c:when>
+						                            <c:otherwise>-</c:otherwise>
+						                        </c:choose>
+						                    </p>
+		                                </div>
+		                                <div>
+		                                	<small class="text-muted">체지방률</small>
+			                                	<p class="fw-bold mb-0 ${bodyChange.fatDiff <= 0 ? 'text-danger' : 'text-primary'}">
+							                        <c:choose>
+							                            <c:when test="${not empty bodyChange.fatDiff}">
+							                                ${bodyChange.fatDiff > 0 ? '+' : ''}${bodyChange.fatDiff} %
+							                            </c:when>
+							                            <c:otherwise>-</c:otherwise>
+							                        </c:choose>
+							                    </p>
+		                                </div>
+		                            </div>
+                            	</c:when>
+                            	<c:otherwise>
+						            <p class="text-muted small text-center py-3 mb-0">
+						                지난주와 비교할 신체 기록이 부족합니다.
+						            </p>
+						        </c:otherwise>
+                            </c:choose>
                             <div class="mt-3">
                                 <button class="btn btn-outline-dark btn-sm rounded-pill px-3" onclick="location.href='<c:url value='/bodyRecord/register' />'">신체 기록 추가</button>
                             </div>
@@ -68,21 +107,49 @@
                     <div class="card shadow-sm border-0 rounded-4 h-100">
                         <div class="card-body p-4">
                             <h5 class="fw-bold mb-1">내 루틴 목록</h5>
-                            <p class="text-muted small mb-3">내가 만든 루틴 (최대 5개 표시)</p>
-                            <ul class="list-group list-group-flush">
-                                <c:forEach var="routine" items="${routineList}" end="4">
-                                	<li class="list-group-item d-flex justify-content-between align-items-center py-3">
-                                		<a href="<c:url value='/routine/view?routineId=${routine.routineId}' />"><c:out value="${routine.routineName}" /></a>
-                                		<a href="<c:url value='/routine/update?routineId=${routine.routineId}' />" class="btn btn-outline-dark btn-sm rounded-pill px-3">수정</a>
-                                	</li>
-                                </c:forEach>
-                                <c:if test="${empty routineList}">
-                                	<li class="list-group-item text-center text-muted py-4">등록된 루틴이 없습니다.</li>
-                                </c:if>
-                            </ul>
-                            <div class="mt-3">
-                                <a href="<c:url value='/routine/create' />" class="btn btn-dark btn-sm rounded-pill px-3">+ 새 루틴</a>
-                                <a href="<c:url value='/routine/list' />" class="btn btn-outline-dark btn-sm rounded-pill px-3">전체 보기</a>
+                            <div class=mb-3></div>
+                            <div class="table-responsive">
+                                <table class="table align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>루틴</th>
+                                            <th>생성일</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <c:choose>
+                                        	<c:when test="${not empty myRoutineList }">
+                                        		<c:forEach var="routine" items="${myRoutineList }">
+                                        			<tr>
+                                        				<td>${routine.routineName }</td>
+                                        				<td>
+                                        					<c:choose>
+                                        						<c:when test="${not empty routine.createdDate }">
+                                        							${fn:substring(routine.createdDate, 5, 7)}/${fn:substring(routine.createdDate, 8, 10)}
+                                        						</c:when>
+                                        						<c:otherwise>-</c:otherwise>
+                                        					</c:choose>
+                                        				</td>
+                                        				<td>
+                                        					<button type="button" class="btn btn-outline-dark btn-sm rounded-pill px-3"
+						                                            onclick="location.href='<c:url value='/routine/view?routineId=${routine.routineId}'/>'">
+						                                        상세 보기
+						                                    </button>
+                                        				</td>
+                                        			</tr>
+                                        		</c:forEach>
+                                        	</c:when>
+                                        	<c:otherwise>
+						                        <tr>
+						                            <td colspan="3" class="text-center text-muted py-4">
+						                                배정받은 루틴이 없습니다.
+						                            </td>
+						                        </tr>
+						                    </c:otherwise>
+                                        </c:choose>
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
                     </div>
@@ -102,18 +169,32 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                    	<c:forEach var="record" items="${exerciseRecordList}" end="2">
-                                    		<tr>
-                                    			<td><c:out value="${record.exerciseDate}" /></td>
-                                    			<td><c:out value="${record.routineName}" default="루틴 없음" /></td>
-                                    			<td><c:choose><c:when test="${empty record.duration}">-</c:when><c:otherwise>${record.duration}분</c:otherwise></c:choose></td>
-                                    		</tr>
-                                    	</c:forEach>
-                                    	<c:if test="${empty exerciseRecordList}">
-                                    		<tr>
-                                    			<td colspan="3" class="text-center text-muted py-4">운동 기록이 없습니다.</td>
-                                    		</tr>
-                                    	</c:if>
+                                    <c:choose>
+						                    <c:when test="${not empty recentExerciseList}">
+						                        <c:forEach var="record" items="${recentExerciseList}">
+						                            <tr>
+						                                <td>
+						                                    <fmt:formatDate value="${record.exerciseDate}" pattern="MM/dd" />
+						                                </td>
+						                                <td>
+						                                    <c:choose>
+						                                        <c:when test="${not empty record.routineName}">${record.routineName}</c:when>
+						                                        <c:when test="${not empty record.routineType}">${record.routineType}</c:when>
+						                                        <c:otherwise>자유 운동</c:otherwise>
+						                                    </c:choose>
+						                                </td>
+						                                <td>${record.duration}분</td>
+						                            </tr>
+						                        </c:forEach>
+						                    </c:when>
+						                    <c:otherwise>
+						                        <tr>
+						                            <td colspan="3" class="text-center text-muted py-4">
+						                                최근 운동 기록이 없습니다.
+						                            </td>
+						                        </tr>
+						                    </c:otherwise>
+						                </c:choose>
                                     </tbody>
                                 </table>
                             </div>
