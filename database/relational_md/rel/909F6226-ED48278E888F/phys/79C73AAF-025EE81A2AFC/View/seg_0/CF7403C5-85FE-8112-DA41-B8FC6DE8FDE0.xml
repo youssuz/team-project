@@ -1,6 +1,0 @@
-<?xml version = '1.0' encoding = 'UTF-8'?>
-<TableViewProxyOraclev10g class="oracle.dbtools.crest.model.design.storage.oracle.v10g.TableViewProxyOraclev10g" name="routineDetail" directorySegmentName="seg_0" id="CF7403C5-85FE-8112-DA41-B8FC6DE8FDE0">
-<createdBy>SAMSUNG</createdBy>
-<createdTime>2026-10-26 00:24:19 UTC</createdTime>
-<ownerDesignName>relational_md</ownerDesignName>
-</TableViewProxyOraclev10g>
