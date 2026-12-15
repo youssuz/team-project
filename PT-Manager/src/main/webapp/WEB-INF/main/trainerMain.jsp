@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <!DOCTYPE html> 
 <html>
 <head>
@@ -24,8 +25,8 @@
             <div class="row g-4 mb-4">
                 <div class="col-6 col-lg-3">
                     <div class="card border-0 shadow-sm rounded-4">
-                        <div class="card-body"><small class="text-muted">담당 PT 회원</small>
-                            <p class="fs-3 fw-bold mb-0 ">12명</p>
+                        <div class="card-body"><small class="text-muted">현재 담당 PT 회원</small>
+                            <p class="fs-3 fw-bold mb-0 ">${ptMemberCount}명</p>
                         </div>
                     </div>
                 </div>
@@ -62,40 +63,25 @@
                                     <thead>
                                         <tr>
                                             <th>이름</th>
-                                            <th>남은 횟수</th>
+                                            <th>시작일</th>
                                             <th>만료일</th>
                                             <th>최근 운동</th>
                                             <th></th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr>
-                                            <td>박지민</td>
-                                            <td>7회</td>
-                                            <td>12/31</td>
-                                            <td>어제</td>
-                                            <td>
-                                                <button class="btn btn-outline-dark px-3" onClick="#">자세히 보기</button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>이서준</td>
-                                            <td>2회</td>
-                                            <td>12/05</td>
-                                            <td>3일 전</td>
-                                            <td>
-                                                <button class="btn btn-outline-dark px-3" onClick="#">자세히 보기</button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>최하은</td>
-                                            <td>15회</td>
-                                            <td>02/28</td>
-                                            <td>오늘</td>
-                                            <td>
-                                                <button class="btn btn-outline-dark px-3" onClick="#">자세히 보기</button>
-                                            </td>
-                                        </tr>
+                                        <c:choose>
+                                        	<c:when test="${not empty activeContractList }">
+                                        		<c:forEach var="contract" items="${activeContractList }">
+                                        			<tr>
+                                        				<td>${contract.mName }</td>
+                                        				<td>${contract.startDate }</td>
+                                        				<td>${contract.endDate }</td>
+                                        				<td>${not empty contract.trainingAt ? fn:replace(contract.trainingAt, 'T', ' ') : '기록 없음' }</td>
+                                        			</tr>
+                                        		</c:forEach>
+                                        	</c:when>
+                                        </c:choose>
                                     </tbody>
                                 </table>
                             </div>

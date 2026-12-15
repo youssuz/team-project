@@ -58,6 +58,35 @@
 			"personalTrainingId" DESC
 	</select>
 	
+	<!-- 현재 active 상태인 회원만 조회 -->
+	<select id="getAllActiveContracts" resultType="PtContractDTO">
+	    SELECT DISTINCT "personalTrainingId" AS "ptContractId", 
+	                    "membershipStartDate" AS "startDate",
+	                    "membershipEndDate" AS "endDate",
+	                    "dayOfTheWeek", 
+	                    "trainingAt", 
+	                    "note", 
+	                    "status",
+	                    "trainerId", "tName", "tPhone", 
+	                    "memberId", "mName", "mPhone"
+	    FROM "PtContractDetail"
+	    <where>
+	        AND "status" = 'ACTIVE'
+	        <choose>
+	            <when test="trainerId != null">
+	                AND "trainerId" = #{trainerId}
+	            </when>
+	            <when test="memberId != null">
+	                AND "memberId" = #{memberId}
+	            </when>
+	            <otherwise>
+	                AND 1 = 0
+	            </otherwise>
+	        </choose>
+	    </where>
+	    ORDER BY "personalTrainingId" DESC
+	</select>
+	
 	<select id="countPtRelation" resultType="int">
 		SELECT COUNT(*) 
 		FROM "PersonalTraining" 

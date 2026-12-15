@@ -32,5 +32,6 @@
 		<mapper resource="mybatis/mapper/RoutineMapper.xml" />
 		<mapper resource="mybatis/mapper/PtContractMapper.xml" />
 		<mapper resource="mybatis/mapper/TrainerMapper.xml" />
+		<mapper resource="mybatis/mapper/MainMapper.xml" />
 	</mappers>
 </configuration>

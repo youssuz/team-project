@@ -10,6 +10,7 @@ import controller.bodyRecord.*;
 import controller.dietRecord.*;
 import controller.exercise.ListExerciseController;
 import controller.exerciseRecord.*;
+import controller.main.TrainerMainController;
 import controller.ptContract.*;
 import controller.routine.*;
 import controller.trainer.*;
@@ -24,7 +25,7 @@ private static final Logger logger = LoggerFactory.getLogger(DispatcherServlet.c
 	// 각 uri에 대응되는 controller 객체를 생성 및 저장
     public void initMapping() {
     	mappings.put("/main/mainHome", new ForwardController("/main/mainHome.jsp"));
-    	mappings.put("/main/trainerMain", new ForwardController("/main/trainerMain.jsp"));
+    	mappings.put("/main/trainerMain", new TrainerMainController());
 		mappings.put("/main/memberMain", new ForwardController("/main/memberMain.jsp"));
 		mappings.put("/main/ptMemberMain", new ForwardController("/main/ptMemberMain.jsp"));
 		

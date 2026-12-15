@@ -19,8 +19,8 @@ public class PtContractManager {
     private PtContractRepository contractRepo;
     
     public PtContractManager() {
-            try {
-                contractRepo = new PtContractRepository();
+        try {
+        	contractRepo = new PtContractRepository();
         } catch (Exception e) {
             e.printStackTrace();
         }   
