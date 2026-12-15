@@ -141,7 +141,7 @@
 							                        <span class="fw-semibold">${routine.routineName}</span>
 							                    </div>
 								                <button type="button" class="btn btn-outline-dark btn-sm rounded-pill px-3"
-								                        onclick="location.href='${pageContext.request.contextPath}/routine/view?routineId=${routine.routineId}'"> 상세 보기</button>
+								                        onclick="location.href='<c:url value='/routine/view?routineId=${routine.routineId}'/>'"> 상세 보기</button>
 							                </li>
 							            </c:forEach>
 							        </c:when>
