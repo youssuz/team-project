@@ -1,8 +1,0 @@
-<?xml version = '1.0' encoding = 'UTF-8'?>
-<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="relational_md" id="A324ABCF-CEC4-420C-4447-AF3783FB6B3C" version="3.5">
-<createdBy>USER</createdBy>
-<createdTime>2026-10-24 03:03:28 UTC</createdTime>
-<ownerDesignName>PersonalTrainingProgram</ownerDesignName>
-<capitalNames>false</capitalNames>
-<designId>A324ABCF-CEC4-420C-4447-AF3783FB6B3C</designId>
-</OSDM_Design>
